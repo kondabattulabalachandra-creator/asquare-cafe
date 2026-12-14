@@ -1,0 +1,594 @@
+<!doctype html>
+<html lang="en" class="is-loading js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>A² CAFÉ — Not Just Another Café · Kapra, Hyderabad</title>
+  <meta name="description" content="A² Café, Kapra — great food, thoughtful design and beautiful moments. Explore the signature menu, step inside the 360° room and find your way to the second floor.">
+  <meta property="og:title" content="A² CAFÉ — Your Next Favourite Place">
+  <meta property="og:description" content="Good people. Good food. Better moments. A café in the sky in Kapra, Hyderabad.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photos/interior-hero.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/photos/interior-hero.webp" as="image">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/pannellum.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">A<sup>2</sup></div>
+      <div class="loader-word">CAFÉ <span>·</span> HYDERABAD</div>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="A² Café home">
+      <span class="brand-mark">A<sup>2</sup></span>
+      <span class="brand-meta">
+        <span class="brand-name">CAFÉ</span>
+        <span class="brand-loc">KAPRA · HYDERABAD</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="#experience">EXPERIENCE</a>
+      <a href="#menu">MENU</a>
+      <a href="#story">OUR STORY</a>
+      <a href="#gallery">GALLERY</a>
+    </nav>
+
+    <a class="visit-cta" href="#visit"><span class="status-dot" aria-hidden="true"></span> VISIT A² <span class="arrow" aria-hidden="true">↗</span></a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-main">
+      <p class="micro champagne">A² CAFÉ · HYDERABAD</p>
+      <nav aria-label="Mobile navigation">
+        <a href="#experience"><span>01</span> EXPERIENCE</a>
+        <a href="#menu"><span>02</span> MENU</a>
+        <a href="#story"><span>03</span> OUR STORY</a>
+        <a href="#gallery"><span>04</span> GALLERY</a>
+        <a href="#visit"><span>05</span> VISIT A²</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>2nd Floor, SR Towers<br>Hi-Tension Road, Kapra<br>Hyderabad 500094</p>
+        <div class="mobile-menu-actions">
+          <a class="btn btn-gold" href="#visit">PLAN YOUR VISIT <span>↗</span></a>
+          <a class="mobile-menu-social" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">GOOGLE PROFILE <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <figure class="mobile-menu-image">
+      <img src="assets/photos/interior-neon.webp" alt="The green interior of A² Café at night" width="1800" height="1350" loading="lazy" decoding="async">
+      <figcaption>THE GREEN ROOM · A²</figcaption>
+    </figure>
+  </div>
+
+  <main id="main">
+    <!-- ——————————————————————— HERO ——————————————————————— -->
+    <section class="hero" id="top" aria-label="A² Café introduction">
+      <div class="hero-media" data-parallax>
+        <img src="assets/photos/interior-hero.webp" alt="The warm, plant-filled interior of A² Café in Kapra, Hyderabad" width="1672" height="941" fetchpriority="high" decoding="async">
+      </div>
+      <div class="hero-tint" aria-hidden="true"></div>
+      <div class="hero-frame" aria-hidden="true"></div>
+
+      <div class="hero-content">
+        <p class="eyebrow eyebrow-light hero-eyebrow"><span class="rule"></span> A² CAFÉ · KAPRA, HYDERABAD</p>
+        <h1 class="hero-title">
+          <span class="line"><span>NOT JUST ANOTHER CAFE.</span></span>
+          <span class="line"><span>YOUR NEXT <em>FAVOURITE</em> PLACE.</span></span>
+        </h1>
+        <div class="hero-lower">
+          <p class="hero-copy">Discover a space where great food, thoughtful design and beautiful moments come together.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="#menu">EXPLORE THE MENU <span class="arrow">↗</span></a>
+            <a class="btn btn-ghost" href="#inside"><span class="icon-360" aria-hidden="true">◎</span> STEP INSIDE A²</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-seal-wrap" aria-hidden="true">
+        <svg class="hero-seal" viewBox="0 0 150 150">
+          <defs>
+            <path id="sealPath" d="M75,75 m-56,0 a56,56 0 1,1 112,0 a56,56 0 1,1 -112,0"/>
+          </defs>
+          <text class="seal-text">
+            <textPath href="#sealPath" startOffset="0" textLength="351" lengthAdjust="spacing">GOOD PEOPLE · GOOD FOOD · BETTER MOMENTS · </textPath>
+          </text>
+          <circle cx="75" cy="75" r="32" fill="none" stroke="rgba(197,163,106,.45)" stroke-width=".7"/>
+          <text x="75" y="83" text-anchor="middle" class="seal-mark">A<tspan font-size="15" dy="-11">2</tspan></text>
+        </svg>
+      </div>
+
+      <div class="hero-foot">
+        <a class="scroll-cue" href="#experience"><span class="scroll-line" aria-hidden="true"></span> SCROLL TO DISCOVER</a>
+        <div class="hero-foot-meta">
+          <span class="open-line"><span class="status-dot" aria-hidden="true"></span> <span data-open-status>OPEN DAILY · 11 AM — 11:30 PM</span></span>
+          <span class="foot-sep" aria-hidden="true"></span>
+          <span class="hero-rating">5.0 <span class="star" aria-hidden="true">★</span> <span class="muted">GOOGLE · 9 REVIEWS</span></span>
+        </div>
+        <span class="hero-coords">17°29′N / 78°33′E</span>
+      </div>
+    </section>
+
+    <div class="marquee" aria-hidden="true">
+      <div class="marquee-track">
+        <span>GOOD PEOPLE <i>✳</i> GOOD FOOD <i>✳</i> BETTER MOMENTS <i>✳</i> SLOW MORNINGS <i>✳</i> LATE CONVERSATIONS <i>✳</i> THE SECOND FLOOR <i>✳</i> </span>
+        <span>GOOD PEOPLE <i>✳</i> GOOD FOOD <i>✳</i> BETTER MOMENTS <i>✳</i> SLOW MORNINGS <i>✳</i> LATE CONVERSATIONS <i>✳</i> THE SECOND FLOOR <i>✳</i> </span>
+      </div>
+    </div>
+
+    <!-- ——————————————————————— 01 EXPERIENCE ——————————————————————— -->
+    <section class="experience section" id="experience">
+      <div class="section-meta" data-reveal>
+        <span>01 / THE FEELING</span>
+        <span class="meta-center">SECOND FLOOR, ABOVE THE NOISE</span>
+        <span>EST. HYDERABAD</span>
+      </div>
+
+      <div class="exp-head">
+        <div class="exp-title" data-reveal>
+          <p class="eyebrow"><span class="rule"></span> MORE THAN A CAFÉ</p>
+          <h2 class="display-xl">A ROOM THAT<br>FEELS LIKE<br><em>YOURS.</em></h2>
+        </div>
+        <div class="exp-copy" data-reveal>
+          <p class="lead">A² is a café in the sky: green walls, warm light and a room that invites you to stay a little longer.</p>
+          <p>Come for a slow lunch, settle in for a long conversation, or find a quiet corner with coffee. The city is right outside; up here, time moves a little differently.</p>
+          <a class="text-arrow" href="#story">READ OUR STORY <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="exp-collage">
+        <figure class="exp-main img-reveal" data-reveal>
+          <div class="img-wrap" data-parallax>
+            <img src="assets/photos/interior-blue.webp" alt="The A² Café interior with its living wall and blue evening light" width="2000" height="1500" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>THE GREEN ROOM</span><span>KAPRA · HYDERABAD</span></figcaption>
+        </figure>
+
+        <figure class="exp-side img-reveal" data-reveal>
+          <div class="img-wrap" data-parallax>
+            <img src="assets/photos/interior-neon.webp" alt="The neon-lit green interior of A² Café" width="1800" height="1350" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>AFTER DARK</span><span>02</span></figcaption>
+        </figure>
+
+        <div class="exp-quote" data-reveal>
+          <span class="quote-mark" aria-hidden="true">“</span>
+          <p>The green wall. The window light. The table you don’t want to leave.</p>
+          <span class="quote-note">A² IN THREE DETAILS</span>
+        </div>
+
+        <div class="exp-rating" data-reveal aria-label="5.0 out of 5 on Google, 9 reviews">
+          <span class="rating-number">5.0</span>
+          <span class="rating-stars" aria-hidden="true">★★★★★</span>
+          <span class="rating-label">9 GOOGLE REVIEWS</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——————————————————————— 02 MENU ——————————————————————— -->
+    <section class="menu-section section" id="menu">
+      <div class="section-meta" data-reveal>
+        <span>02 / SIGNATURE MENU</span>
+        <span class="meta-center">A SELECTION FROM THE A² KITCHEN</span>
+        <span>ALL PRICES IN INR</span>
+      </div>
+
+      <div class="menu-head">
+        <div data-reveal>
+          <p class="eyebrow light"><span class="rule"></span> MADE FOR YOUR MOMENT</p>
+          <h2 class="display-xl">CHOOSE YOUR<br><em>MOMENT.</em></h2>
+        </div>
+        <div class="menu-intro" data-reveal>
+          <p>Familiar flavours, generous plates and something for every table. Browse a selection of the current menu, then come find your favourite.</p>
+          <p class="fine">A curated selection. The full menu is available in the café and on the <a href="menu.html">menu page</a>.</p>
+        </div>
+      </div>
+
+      <div class="menu-tabs" role="tablist" aria-label="Menu categories" data-reveal>
+        <button class="menu-tab is-active" role="tab" aria-selected="true" aria-controls="menuPanel" id="tab-small-plates" data-category="small-plates"><span>01</span> SMALL PLATES</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="menuPanel" id="tab-pizzas" data-category="pizzas"><span>02</span> PIZZAS</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="menuPanel" id="tab-rice" data-category="rice"><span>03</span> RICE &amp; NOODLES</button>
+        <button class="menu-tab" role="tab" aria-selected="false" aria-controls="menuPanel" id="tab-sandwiches" data-category="sandwiches"><span>04</span> SANDWICHES</button>
+      </div>
+
+      <div class="menu-body">
+        <figure class="menu-media" data-reveal>
+          <div class="menu-media-img">
+            <img id="menuImage" src="assets/photos/food-chicken.webp" alt="A plate from the A² Café kitchen" width="700" height="466" loading="lazy" decoding="async">
+          </div>
+          <span class="menu-media-badge" id="menuBadge">FROM THE A² KITCHEN</span>
+          <figcaption>
+            <span id="menuImageCaption">THE A² TABLE · 01</span>
+            <span class="menu-media-hint">SELECT A CATEGORY TO EXPLORE</span>
+          </figcaption>
+        </figure>
+
+        <div class="menu-panel" id="menuPanel" role="tabpanel" aria-labelledby="tab-small-plates" tabindex="0">
+          <div class="menu-panel-head">
+            <div>
+              <h3 id="menuTitle">SMALL PLATES</h3>
+              <p id="menuNote">Bites for the table — made to share, or not.</p>
+            </div>
+            <span class="menu-count" id="menuCount">06</span>
+          </div>
+
+          <div class="menu-list" id="menuList">
+            <div class="menu-item">
+              <div class="menu-item-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Nuggets</span><small>NON-VEG</small></div>
+              <span class="menu-item-price">₹349</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-name"><span class="diet nonveg" aria-hidden="true"></span><span>Crispy Chicken Strips</span><small>NON-VEG</small></div>
+              <span class="menu-item-price">₹349</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Wings / Drums</span><small>NON-VEG</small></div>
+              <span class="menu-item-price">₹379</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-name"><span class="diet nonveg" aria-hidden="true"></span><span>Mexican Cheesy Chicken Fries</span><small>NON-VEG</small></div>
+              <span class="menu-item-price">₹399</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Tender</span><small>NON-VEG</small></div>
+              <span class="menu-item-price">₹399</span>
+            </div>
+            <div class="menu-item">
+              <div class="menu-item-name"><span class="diet nonveg" aria-hidden="true"></span><span>Fish &amp; Chips</span><small>NON-VEG</small></div>
+              <span class="menu-item-price">₹399</span>
+            </div>
+          </div>
+
+          <div class="menu-panel-foot">
+            <span>PRICES AS LISTED AT A² · SELECTION MAY VARY</span>
+            <a href="menu.html">EXPLORE THE FULL MENU <span>↗</span></a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——————————————————————— 03 STEP INSIDE ——————————————————————— -->
+    <section class="inside section" id="inside">
+      <div class="inside-grid">
+        <div class="inside-copy">
+          <div class="section-meta inside-meta" data-reveal>
+            <span>03 / STEP INSIDE</span>
+            <span>INTERACTIVE 360°</span>
+          </div>
+          <p class="eyebrow light" data-reveal><span class="rule"></span> THE ROOM, BEFORE YOU ARRIVE</p>
+          <h2 class="display-xl" data-reveal>THE BEST WAY<br>TO EXPERIENCE A²?<br><em>STEP INSIDE.</em></h2>
+          <p class="inside-lead" data-reveal>Look around the room before you visit. Drag to explore the window tables, the living wall and the bar — all from where you are now.</p>
+          <div class="inside-actions" data-reveal>
+            <button class="btn btn-gold" type="button" data-open-tour>ENTER THE 360° TOUR <span class="arrow">↗</span></button>
+            <a class="text-link light" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">VIEW ON GOOGLE MAPS <span>↗</span></a>
+          </div>
+          <div class="inside-detail" data-reveal>
+            <div><span class="micro">THE VIEW</span><p>Window seats, green walls<br>and the city beyond.</p></div>
+            <div><span class="micro">THE TOUR</span><p>360° interior · drag<br>to look around.</p></div>
+          </div>
+        </div>
+
+        <div class="inside-visual" data-reveal>
+          <button class="tour-preview" type="button" data-open-tour aria-label="Open the A² Café 360 degree interior tour">
+            <img src="assets/photos/interior-360.webp" alt="A 360 degree view of the A² Café interior" width="2400" height="1200" loading="lazy" decoding="async">
+            <span class="tour-preview-tint" aria-hidden="true"></span>
+            <span class="tour-hud"><span>A² / 360°</span><span>INTERIOR · KAPRA</span></span>
+            <span class="tour-play"><span class="tour-play-ring"></span><span class="tour-play-icon" aria-hidden="true">▶</span><span class="tour-play-text">STEP<br>INSIDE</span></span>
+            <span class="tour-drag"><span aria-hidden="true">↔</span> DRAG TO LOOK AROUND</span>
+          </button>
+          <div class="inside-frame" aria-hidden="true"></div>
+          <p class="inside-caption">A² CAFÉ · THE SECOND FLOOR · 17°29′N / 78°33′E</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——————————————————————— 04 STORY ——————————————————————— -->
+    <section class="story section" id="story">
+      <div class="section-meta" data-reveal>
+        <span>04 / OUR STORY</span>
+        <span class="meta-center">A CAFÉ IN THE SKY</span>
+        <span>SINCE THE FIRST TABLE</span>
+      </div>
+
+      <div class="story-top">
+        <h2 class="story-title" data-reveal>GOOD PEOPLE.<br>GOOD FOOD.<br><em>BETTER MOMENTS.</em></h2>
+        <div class="story-copy" data-reveal>
+          <p class="lead">We built A² around a simple thought: a café should feel like a place you already belong to.</p>
+          <p>A² sits on the second floor of SR Towers, above the rush of Hi-Tension Road. Inside, living walls meet warm pendant light, and the city softens behind the glass.</p>
+          <p>We wanted a room that feels generous — space around the tables, greenery overhead, a view you can disappear into. Lunch that turns into coffee. Coffee that turns into one more hour.</p>
+          <p class="story-sign">No performance. No hurry.<br>Just good food, thoughtful design<br>and the people you came with.</p>
+          <a class="text-arrow light" href="#gallery">SEE THE SPACE <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="story-gallery">
+        <figure class="story-img story-img-a img-reveal" data-reveal>
+          <div class="img-wrap" data-parallax>
+            <img src="assets/photos/interior-wide.webp" alt="The window seats and green wall at A² Café" width="1104" height="1200" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>THE WINDOW SIDE</span><span>KAPRA, HYDERABAD</span></figcaption>
+        </figure>
+        <figure class="story-img story-img-b img-reveal" data-reveal>
+          <div class="img-wrap" data-parallax>
+            <img src="assets/photos/food-pasta.webp" alt="Fresh pasta served at A² Café" width="1200" height="1800" loading="lazy" decoding="async">
+          </div>
+          <figcaption><span>FROM THE KITCHEN</span><span>MADE TO ORDER</span></figcaption>
+        </figure>
+        <div class="story-pillars" data-reveal>
+          <div class="pillar"><span class="pillar-no">01</span><h3>THE LIGHT</h3><p>Warm pendants, big windows and a room that glows a little softer after sunset.</p></div>
+          <div class="pillar"><span class="pillar-no">02</span><h3>THE GREENERY</h3><p>Living walls overhead and around you — a little more green in a very grey city.</p></div>
+          <div class="pillar"><span class="pillar-no">03</span><h3>THE COMPANY</h3><p>Tables made for two, four or the whole group. Stay for one more round.</p></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ——————————————————————— 05 GALLERY ——————————————————————— -->
+    <section class="gallery-section section" id="gallery">
+      <div class="section-meta" data-reveal>
+        <span>05 / THE SPACE</span>
+        <span class="meta-center">A ROOM WITH A MOOD</span>
+        <span>PHOTOGRAPHY FROM A²</span>
+      </div>
+
+      <div class="gallery-head">
+        <div data-reveal>
+          <p class="eyebrow"><span class="rule"></span> LOOK A LITTLE CLOSER</p>
+          <h2 class="display-xl">THE ROOM.<br><em>THE DETAILS.</em></h2>
+        </div>
+        <p class="gallery-intro" data-reveal>A living wall, a window seat, a plate worth photographing. This is A² as it is — no styling, no set.</p>
+      </div>
+
+      <div class="gallery-grid">
+        <button class="gallery-item g1 img-reveal" type="button" data-lightbox data-src="assets/photos/interior-hero.webp" data-caption="The green wall and the room beyond" data-note="A² Café · Kapra" data-reveal aria-label="Open image: the main room at A² Café">
+          <span class="img-wrap"><img src="assets/photos/interior-hero.webp" alt="The main room at A² Café, with a living green wall and warm lights" width="1672" height="941" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-num">01</span>
+          <span class="gallery-cap"><span>The main room</span><span>KAPRA · A²</span></span>
+        </button>
+
+        <button class="gallery-item g2 img-reveal" type="button" data-lightbox data-src="assets/photos/food-wrap.webp" data-caption="A wrap from the A² kitchen" data-note="From the menu" data-reveal aria-label="Open image: a wrap from the A² kitchen">
+          <span class="img-wrap"><img src="assets/photos/food-wrap.webp" alt="A freshly made wrap from the A² kitchen" width="1200" height="1800" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-num">02</span>
+          <span class="gallery-cap"><span>Made to order</span><span>FROM THE KITCHEN</span></span>
+        </button>
+
+        <button class="gallery-item g3 img-reveal" type="button" data-lightbox data-src="assets/photos/food-burger.webp" data-caption="A proper burger, stacked high" data-note="From the menu" data-reveal aria-label="Open image: a burger from A² Café">
+          <span class="img-wrap"><img src="assets/photos/food-burger.webp" alt="A burger served at A² Café" width="1400" height="1050" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-num">03</span>
+          <span class="gallery-cap"><span>Stacked high</span><span>FROM THE KITCHEN</span></span>
+        </button>
+
+        <div class="gallery-note-card" data-reveal>
+          <span class="micro">THE A² DETAIL</span>
+          <p>Green above.<br>Light around.<br><em>Room to breathe.</em></p>
+          <span class="gallery-note-line" aria-hidden="true"></span>
+        </div>
+
+        <button class="gallery-item g4 img-reveal" type="button" data-lightbox data-src="assets/photos/food-pasta.webp" data-caption="Pasta, finished with parmesan" data-note="From the menu" data-reveal aria-label="Open image: pasta from A² Café">
+          <span class="img-wrap"><img src="assets/photos/food-pasta.webp" alt="Pasta served at A² Café" width="1200" height="1800" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-num">04</span>
+          <span class="gallery-cap"><span>Slow lunch</span><span>FROM THE KITCHEN</span></span>
+        </button>
+
+        <button class="gallery-item g5 img-reveal" type="button" data-lightbox data-src="assets/photos/interior-neon.webp" data-caption="The green room after dark" data-note="A² Café · Kapra" data-reveal aria-label="Open image: the green room at A² Café at night">
+          <span class="img-wrap"><img src="assets/photos/interior-neon.webp" alt="The green room at A² Café after dark" width="1800" height="1350" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-num">05</span>
+          <span class="gallery-cap"><span>After dark</span><span>THE GREEN ROOM</span></span>
+        </button>
+
+        <button class="gallery-item g6 img-reveal" type="button" data-open-tour aria-label="Open the 360 degree tour of A² Café" data-reveal>
+          <span class="img-wrap"><img src="assets/photos/interior-360.webp" alt="A 360 degree panorama of A² Café" width="2400" height="1200" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-360-badge">360°</span>
+          <span class="gallery-360-copy"><span>THE WHOLE ROOM</span><span>STEP INSIDE <b>↗</b></span></span>
+        </button>
+
+        <button class="gallery-item g7 img-reveal" type="button" data-lightbox data-src="assets/photos/food-chicken.webp" data-caption="Chilli chicken, straight from the wok" data-note="From the menu" data-reveal aria-label="Open image: chilli chicken from A² Café">
+          <span class="img-wrap"><img src="assets/photos/food-chicken.webp" alt="Chilli chicken served at A² Café" width="700" height="466" loading="lazy" decoding="async"></span>
+          <span class="gallery-shade" aria-hidden="true"></span>
+          <span class="gallery-num">06</span>
+          <span class="gallery-cap"><span>From the wok</span><span>FROM THE KITCHEN</span></span>
+        </button>
+      </div>
+
+      <div class="gallery-foot" data-reveal>
+        <span>PHOTOGRAPHY · A² CAFÉ</span>
+        <button class="text-arrow" type="button" data-open-tour>SEE THE ROOM IN 360° <span>↗</span></button>
+      </div>
+    </section>
+
+    <!-- ——————————————————————— 06 REVIEWS ——————————————————————— -->
+    <section class="reviews section" id="reviews">
+      <div class="section-meta" data-reveal>
+        <span>06 / WORD OF MOUTH</span>
+        <span class="meta-center">VERIFIED ON GOOGLE</span>
+        <span>5.0 / 9 REVIEWS</span>
+      </div>
+
+      <div class="reviews-top">
+        <div class="reviews-rating" data-reveal>
+          <span class="rating-number big">5.0</span>
+          <div>
+            <span class="rating-stars" aria-hidden="true">★★★★★</span>
+            <span class="rating-label">9 GOOGLE REVIEWS<br>A² CAFÉ · KAPRA</span>
+          </div>
+        </div>
+        <div class="reviews-intro" data-reveal>
+          <p class="eyebrow light"><span class="rule"></span> THE PEOPLE HAVE SPOKEN</p>
+          <p>“Friendly staff, fast service and left with completely happy <span class="emoji">🥰</span>”</p>
+          <a class="btn btn-outline-light" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">READ ALL REVIEWS ON GOOGLE <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="review-grid">
+        <figure class="review-card" data-reveal>
+          <span class="google-g" aria-hidden="true">G</span>
+          <blockquote>“Best cafe”</blockquote>
+          <figcaption><span>LUXEE GROWTH</span><small>GOOGLE REVIEW · LOCAL GUIDE</small></figcaption>
+          <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </figure>
+        <figure class="review-card review-card-feature" data-reveal>
+          <span class="google-g" aria-hidden="true">G</span>
+          <blockquote>“Good service and food”</blockquote>
+          <figcaption><span>TEJA KASUKURTHI</span><small>GOOGLE REVIEW</small></figcaption>
+          <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </figure>
+        <figure class="review-card" data-reveal>
+          <span class="google-g" aria-hidden="true">G</span>
+          <blockquote>“Good”</blockquote>
+          <figcaption><span>MD RAJA</span><small>GOOGLE REVIEW · DINNER</small></figcaption>
+          <span class="review-stars" aria-label="5 out of 5 stars">★★★★★</span>
+        </figure>
+      </div>
+
+      <div class="reviews-foot" data-reveal>
+        <span>5.0 ★★★★★ · 9 REVIEWS</span>
+        <a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">A² CAFÉ ON GOOGLE BUSINESS <span>↗</span></a>
+      </div>
+    </section>
+
+    <!-- ——————————————————————— 07 VISIT ——————————————————————— -->
+    <section class="visit" id="visit">
+      <div class="visit-copy">
+        <div class="section-meta visit-meta" data-reveal>
+          <span>07 / VISIT</span>
+          <span>YOUR TABLE IS WAITING</span>
+        </div>
+        <p class="eyebrow light" data-reveal><span class="rule"></span> COME UPSTAIRS</p>
+        <h2 class="display-xl" data-reveal>YOUR TABLE<br>IS <em>WAITING.</em></h2>
+        <p class="visit-lead" data-reveal>Good food, good light and a table with your name on it. We’re on the second floor — take the stairs, take your time.</p>
+
+        <div class="visit-info" data-reveal>
+          <div class="visit-block">
+            <span class="micro champagne">THE ADDRESS</span>
+            <address>2nd Floor, SR Towers<br>Hi-Tension Road, Eshwaripuri Colony<br>Kapra, Secunderabad<br>Hyderabad, Telangana 500094</address>
+          </div>
+          <div class="visit-block">
+            <span class="micro champagne">THE HOURS</span>
+            <p class="hours-line"><span class="status-dot" aria-hidden="true"></span> <span data-open-status>OPEN DAILY · 11 AM — 11:30 PM</span></p>
+            <p class="small">Monday — Sunday<br>11:00 AM — 11:30 PM</p>
+          </div>
+        </div>
+
+        <div class="visit-services" data-reveal>
+          <span>DINE-IN</span><span>DRIVE-THROUGH</span><span>DELIVERY</span>
+          <span class="verified"><b>✓</b> VERIFIED ON GOOGLE</span>
+        </div>
+
+        <div class="visit-actions" data-reveal>
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener">GET DIRECTIONS <span>↗</span></a>
+          <a class="text-link light" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">OPEN GOOGLE MAPS <span>↗</span></a>
+        </div>
+      </div>
+
+      <div class="visit-map" data-reveal>
+        <iframe title="Map showing the location of A² Café in Kapra, Hyderabad" src="https://maps.google.com/maps?q=A%20SQUARE%20CAFE%2C%202ND%20FLOOR%2C%20SR%20TOWERS%2C%20Hi-Tension%20Rd%2C%20Eshwaripuri%20Colony%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094&t=&z=16&ie=UTF8&iwloc=&output=embed" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+        <div class="map-overlay" aria-hidden="true"></div>
+        <div class="map-chip">
+          <span class="map-pin" aria-hidden="true">✳</span>
+          <div><span class="micro">FIND US</span><p>A² CAFÉ · SR TOWERS<br>KAPRA, HYDERABAD</p></div>
+          <a href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener" aria-label="Get directions to A² Café">↗</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand footer-brand-link" href="#top" aria-label="A² Café, back to top">
+          <span class="brand-mark">A<sup>2</sup></span>
+          <span class="brand-meta"><span class="brand-name">CAFÉ</span><span class="brand-loc">KAPRA · HYDERABAD</span></span>
+        </a>
+        <p>Good people.<br>Good food.<br><em>Better moments.</em></p>
+      </div>
+      <div class="footer-nav">
+        <div><span class="micro champagne">EXPLORE</span><a href="#experience">Experience</a><a href="#menu">Menu</a><a href="menu.html">Full menu</a><a href="#gallery">Gallery</a></div>
+        <div><span class="micro champagne">FIND US</span><a href="#visit">Visit A²</a><a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">Google Business Profile</a><a href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">A<sup>2</sup> CAFÉ</div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> A² CAFÉ · KAPRA, HYDERABAD</span>
+      <span class="footer-note">GOOD PEOPLE · GOOD FOOD · BETTER MOMENTS</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- 360 TOUR -->
+  <div class="tour-modal" id="tourModal" role="dialog" aria-modal="true" aria-labelledby="tourTitle" aria-hidden="true">
+    <div class="tour-topbar">
+      <div class="tour-title"><span class="status-dot champagne-dot" aria-hidden="true"></span><span id="tourTitle">A² CAFÉ · 360° INTERIOR TOUR</span></div>
+      <div class="tour-top-actions">
+        <span class="tour-hint">DRAG TO LOOK AROUND · SCROLL TO ZOOM</span>
+        <button class="tour-close" type="button" data-close-tour>CLOSE <span aria-hidden="true">✕</span></button>
+      </div>
+    </div>
+    <div class="tour-canvas" id="panorama">
+      <div class="tour-fallback" id="tourFallback" hidden>
+        <img src="assets/photos/interior-360.webp" alt="A wide view of the A² Café interior" width="2400" height="1200" loading="lazy" decoding="async">
+        <div class="tour-fallback-shade" aria-hidden="true"></div>
+        <div class="tour-fallback-copy">
+          <span class="micro champagne">A² CAFÉ · THE ROOM</span>
+          <p>This browser can’t display the interactive 360° view. The room is still one tap away on Google Maps.</p>
+          <a class="btn btn-gold" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">OPEN THE GOOGLE 360° TOUR <span class="arrow">↗</span></a>
+        </div>
+      </div>
+    </div>
+    <div class="tour-loading" id="tourLoading"><span class="loader-dot"></span> LOADING THE ROOM</div>
+    <div class="tour-foot">
+      <span>THE GREEN WALL · THE WINDOW SEATS · THE BAR</span>
+      <a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">OPEN IN GOOGLE MAPS <span>↗</span></a>
+    </div>
+  </div>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Photo gallery" aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-count" id="lightboxCount">01 / 07</span>
+        <span class="lightbox-brand">A² CAFÉ · THE SPACE</span>
+        <button class="lightbox-close" type="button" data-close-lightbox>CLOSE <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-arrow lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="lightbox-image-wrap"><img id="lightboxImage" src="" alt=""></div>
+        <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="lightbox-foot">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <p class="lightbox-note" id="lightboxNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/pannellum.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+
+</html>

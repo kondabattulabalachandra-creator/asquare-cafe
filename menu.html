@@ -1,0 +1,494 @@
+<!doctype html>
+<html lang="en" class="is-loading js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>The Menu — A² CAFÉ · Kapra, Hyderabad</title>
+  <meta name="description" content="The A² Café menu — small plates, pizzas, rice and noodles, sandwiches and platters. A selection from the current menu at A² Café, Kapra, Hyderabad.">
+  <meta property="og:title" content="The Menu — A² CAFÉ">
+  <meta property="og:description" content="Small plates, pizzas, rice and noodles, sandwiches and platters. All prices in INR.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photos/food-wrap.webp">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="assets/photos/food-wrap.webp" as="image">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="assets/vendor/pannellum.css">
+  <link rel="stylesheet" href="styles.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body class="menu-page">
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <div class="loader" id="loader" aria-hidden="true">
+    <div class="loader-inner">
+      <div class="loader-mark">A<sup>2</sup></div>
+      <div class="loader-word">CAFÉ <span>·</span> HYDERABAD</div>
+      <div class="loader-line"><span></span></div>
+    </div>
+  </div>
+
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="A² Café home">
+      <span class="brand-mark">A<sup>2</sup></span>
+      <span class="brand-meta">
+        <span class="brand-name">CAFÉ</span>
+        <span class="brand-loc">KAPRA · HYDERABAD</span>
+      </span>
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="index.html#experience">EXPERIENCE</a>
+      <a class="is-active" href="menu.html" aria-current="page">MENU</a>
+      <a href="index.html#story">OUR STORY</a>
+      <a href="index.html#gallery">GALLERY</a>
+    </nav>
+
+    <a class="visit-cta" href="index.html#visit"><span class="status-dot" aria-hidden="true"></span> VISIT A² <span class="arrow" aria-hidden="true">↗</span></a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-main">
+      <p class="micro champagne">A² CAFÉ · HYDERABAD</p>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html#experience"><span>01</span> EXPERIENCE</a>
+        <a href="menu.html"><span>02</span> MENU</a>
+        <a href="index.html#story"><span>03</span> OUR STORY</a>
+        <a href="index.html#gallery"><span>04</span> GALLERY</a>
+        <a href="index.html#visit"><span>05</span> VISIT A²</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>2nd Floor, SR Towers<br>Hi-Tension Road, Kapra<br>Hyderabad 500094</p>
+        <div class="mobile-menu-actions">
+          <a class="btn btn-gold" href="index.html#visit">PLAN YOUR VISIT <span>↗</span></a>
+          <a class="mobile-menu-social" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">GOOGLE PROFILE <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <figure class="mobile-menu-image">
+      <img src="assets/photos/interior-neon.webp" alt="The green interior of A² Café at night" width="1800" height="1350" loading="lazy" decoding="async">
+      <figcaption>THE GREEN ROOM · A²</figcaption>
+    </figure>
+  </div>
+
+  <main id="main">
+    <!-- MENU HERO -->
+    <section class="menu-hero-page" id="top">
+      <div class="menu-hero-copy">
+        <p class="eyebrow eyebrow-light"><span class="rule"></span> THE MENU / CURRENT SELECTION</p>
+        <h1 class="menu-hero-title">GOOD FOOD.<br><em>NO SHORTCUTS.</em></h1>
+        <p class="menu-hero-lead">Small plates for the table, pizzas from the oven, noodles worth twirling and sandwiches stacked with intent. This is what’s cooking at A².</p>
+        <div class="menu-hero-meta">
+          <span>ALL PRICES IN INR</span>
+          <span>VEG &amp; NON-VEG</span>
+          <span>MADE TO ORDER</span>
+        </div>
+        <a class="scroll-cue" href="#menuIndex"><span class="scroll-line" aria-hidden="true"></span> SCROLL THE MENU</a>
+      </div>
+      <figure class="menu-hero-visual">
+        <img src="assets/photos/food-wrap.webp" alt="A wrap made in the A² Café kitchen" width="1200" height="1800" fetchpriority="high" decoding="async">
+        <span class="menu-hero-shade" aria-hidden="true"></span>
+        <figcaption>
+          <span class="micro champagne">FROM THE KITCHEN</span>
+          <p>Made with care.<br>Best eaten slowly.</p>
+        </figcaption>
+        <span class="menu-hero-index">A² / MENU / 01</span>
+      </figure>
+    </section>
+
+    <nav class="menu-index" id="menuIndex" aria-label="Menu sections">
+      <span class="menu-index-label">THE MENU</span>
+      <a href="#small-plates"><span>01</span> SMALL PLATES</a>
+      <a href="#pizzas"><span>02</span> PIZZAS</a>
+      <a href="#rice-noodles"><span>03</span> RICE &amp; NOODLES</a>
+      <a href="#sandwiches"><span>04</span> SANDWICHES</a>
+      <a href="#printed-menu"><span>05</span> THE PRINTED MENU</a>
+    </nav>
+
+    <div class="menu-note-bar">
+      <p>A selection from the current A² menu. <span>Prices as listed at the café · Availability may vary.</span></p>
+      <a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">VISIT A² <span>↗</span></a>
+    </div>
+
+    <!-- 01 SMALL PLATES -->
+    <section class="menu-editorial" id="small-plates">
+      <div class="menu-editorial-head" data-reveal>
+        <span class="menu-sec-no">01</span>
+        <div>
+          <p class="eyebrow"><span class="rule"></span> TO START, TO SHARE</p>
+          <h2 class="display-lg">SMALL<br><em>PLATES.</em></h2>
+        </div>
+        <p class="menu-sec-intro">The middle of the table is the best seat in the house. Start here, stay a while.</p>
+      </div>
+
+      <div class="menu-editorial-body">
+        <aside class="menu-aside" data-reveal>
+          <figure class="img-reveal" data-reveal>
+            <div class="img-wrap">
+              <img src="assets/photos/food-chicken.webp" alt="Chilli chicken at A² Café" width="700" height="466" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>FROM THE WOK</span><span>A² KITCHEN</span></figcaption>
+          </figure>
+          <div class="menu-aside-note">
+            <span class="micro champagne">A SMALL NOTE</span>
+            <p>Plates are made to order. Ask the team about spice levels and today’s favourites.</p>
+          </div>
+        </aside>
+
+        <div class="menu-lists">
+          <div class="menu-group" data-reveal>
+            <div class="menu-group-head"><h3>BEST OF QUIKS</h3><span>NON-VEG</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Nuggets</span></div><span class="menu-row-price">₹349</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Popcorn</span></div><span class="menu-row-price">₹349</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Crispy Chicken Strips</span></div><span class="menu-row-price">₹349</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Crispy Fish Strips</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Tempura Prawns</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Wings / Drums</span></div><span class="menu-row-price">₹379</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Mexican Cheesy Chicken Fries <small>Peri Peri · BBQ · Tandoori spiced</small></span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet egg" aria-hidden="true"></span><span>Scrambled Eggs</span></div><span class="menu-row-price">₹249</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet egg" aria-hidden="true"></span><span>Fried Eggs</span></div><span class="menu-row-price">₹249</span></div>
+          </div>
+
+          <div class="menu-two-col">
+            <div class="menu-group" data-reveal>
+              <div class="menu-group-head"><h3>NON-VEG APPETIZERS</h3><span>NON-VEG</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Tender</span></div><span class="menu-row-price">₹399</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Fish &amp; Chips</span></div><span class="menu-row-price">₹399</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>5 Herbs Sautéed Prawns</span></div><span class="menu-row-price">₹399</span></div>
+            </div>
+            <div class="menu-group" data-reveal>
+              <div class="menu-group-head"><h3>PLATTERS</h3><span>TO SHARE</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Veg Platter</span></div><span class="menu-row-price">₹699</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Non-veg Platter</span></div><span class="menu-row-price">₹799</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 PIZZAS -->
+    <section class="menu-editorial menu-editorial-alt" id="pizzas">
+      <div class="menu-editorial-head" data-reveal>
+        <span class="menu-sec-no">02</span>
+        <div>
+          <p class="eyebrow"><span class="rule"></span> FROM THE OVEN</p>
+          <h2 class="display-lg">A LITTLE<br><em>ROUNDER.</em></h2>
+        </div>
+        <p class="menu-sec-intro">Classic combinations, a good amount of cheese and a crust worth finishing.</p>
+      </div>
+
+      <div class="menu-editorial-body">
+        <aside class="menu-aside" data-reveal>
+          <figure class="img-reveal menu-print-card" data-reveal>
+            <div class="img-wrap">
+              <img src="assets/photos/menu-card-pizza.webp" alt="The A² Café printed menu page for appetisers, platters and pizzas" width="1200" height="1696" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>THE PRINTED MENU</span><span>PAGE 02 / 15</span></figcaption>
+          </figure>
+          <div class="menu-aside-note">
+            <span class="micro champagne">VEG &amp; NON-VEG</span>
+            <p>All pizzas are available as listed below. The printed menu is the final word.</p>
+          </div>
+        </aside>
+
+        <div class="menu-lists">
+          <div class="menu-group" data-reveal>
+            <div class="menu-group-head"><h3>PIZZAS</h3><span>VEG &amp; NON-VEG</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Margherita Pizza</span></div><span class="menu-row-price">₹349</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Onion Mushroom Pizza</span></div><span class="menu-row-price">₹379</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Grilled Veg Pizza</span></div><span class="menu-row-price">₹379</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Corn Cheese Pizza</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Paneer Tikka Pizza</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>BBQ Chicken Pizza</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Peri Peri Chicken Pizza</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Tandoori Chicken Pizza</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Grilled Chicken Pizza</span></div><span class="menu-row-price">₹399</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Pepperoni Pizza</span></div><span class="menu-row-price">₹449</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Prawn’s Pizza</span></div><span class="menu-row-price">₹449</span></div>
+            <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Amas Elite Special Mix of NonVeg Pizza <small>Chicken · Fish · Prawns</small></span></div><span class="menu-row-price">₹599</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 RICE & NOODLES -->
+    <section class="menu-editorial" id="rice-noodles">
+      <div class="menu-editorial-head" data-reveal>
+        <span class="menu-sec-no">03</span>
+        <div>
+          <p class="eyebrow"><span class="rule"></span> THE COMFORT BOWL</p>
+          <h2 class="display-lg">RICE, NOODLES<br><em>&amp; GRAVIES.</em></h2>
+        </div>
+        <p class="menu-sec-intro">Wok-tossed, generously portioned and made for sharing — or not.</p>
+      </div>
+
+      <div class="menu-editorial-body">
+        <aside class="menu-aside" data-reveal>
+          <figure class="img-reveal menu-print-card" data-reveal>
+            <div class="img-wrap">
+              <img src="assets/photos/menu-card-rice.webp" alt="The A² Café printed menu page for rice, noodles and gravies" width="1200" height="1696" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>THE PRINTED MENU</span><span>PAGE 08 / 15</span></figcaption>
+          </figure>
+          <div class="menu-aside-note">
+            <span class="micro champagne">CHOOSE YOUR STYLE</span>
+            <p>Veg, paneer, egg, chicken or mix. Prices vary by the protein you choose.</p>
+          </div>
+        </aside>
+
+        <div class="menu-lists">
+          <div class="menu-group" data-reveal>
+            <div class="menu-group-head"><h3>FRIED RICE</h3><span>VEG · PANEER · EGG · CHICKEN · MIX</span></div>
+
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Rice</h4></div>
+              <span class="menu-row-price">₹229</span>
+              <div class="menu-variants"><span>VEG 229</span><span>PANEER 249</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Schezwan Rice</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG 249</span><span>PANEER 279</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Brunt Garlic Fried Rice</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG 249</span><span>PANEER 279</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Shanghai Fried Rice</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG 249</span><span>PANEER 279</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Zeera Rice</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Curd Rice</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Chilli Garlic Rice</h4></div>
+              <span class="menu-row-price">₹299</span>
+              <div class="menu-variants"><span>VEG 299</span><span>CHICKEN 349</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Tripel Rice</h4></div>
+              <span class="menu-row-price">₹299</span>
+              <div class="menu-variants"><span>VEG 299</span><span>CHICKEN 349</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Mushroom Rice</h4></div>
+              <span class="menu-row-price">₹299</span>
+              <div class="menu-variants"><span>VEG</span></div>
+            </div>
+          </div>
+
+          <div class="menu-group" data-reveal>
+            <div class="menu-group-head"><h3>NOODLES</h3><span>VEG · PANEER · EGG · CHICKEN · MIX</span></div>
+
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Soft Noodles</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG 249</span><span>PANEER 279</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Hakka Noodles</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG 249</span><span>PANEER 279</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Schezwan Noodles</h4></div>
+              <span class="menu-row-price">₹249</span>
+              <div class="menu-variants"><span>VEG 249</span><span>PANEER 279</span><span>EGG 279</span><span>CHICKEN 299</span><span>MIX 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Brunt Garlic Noodles</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG 279</span><span>PANEER 299</span><span>EGG 299</span><span>CHICKEN 329</span><span>MIX 349</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Chilli Garlic Noodles</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG 279</span><span>PANEER 299</span><span>EGG 299</span><span>CHICKEN 329</span><span>MIX 349</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Combination Schezwan Noodles</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG 279</span><span>PANEER 299</span><span>EGG 299</span><span>CHICKEN 329</span><span>MIX 349</span></div>
+            </div>
+          </div>
+
+          <div class="menu-group" data-reveal>
+            <div class="menu-group-head"><h3>CHINESE GRAVIES</h3><span>VEG · PANEER · CHICKEN</span></div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Manchurian Gravy</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG 279</span><span>PANEER 299</span><span>CHICKEN 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Chilli Gravy</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG 279</span><span>PANEER 299</span><span>CHICKEN 329</span></div>
+            </div>
+            <div class="menu-variant-row">
+              <div class="menu-variant-name"><span class="diet veg" aria-hidden="true"></span><h4>Schezwan Gravy</h4></div>
+              <span class="menu-row-price">₹279</span>
+              <div class="menu-variants"><span>VEG 279</span><span>PANEER 299</span><span>CHICKEN 329</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 SANDWICHES -->
+    <section class="menu-editorial menu-editorial-alt" id="sandwiches">
+      <div class="menu-editorial-head" data-reveal>
+        <span class="menu-sec-no">04</span>
+        <div>
+          <p class="eyebrow"><span class="rule"></span> BETWEEN TWO SLICES</p>
+          <h2 class="display-lg">THE GOOD<br><em>SANDWICH.</em></h2>
+        </div>
+        <p class="menu-sec-intro">A proper sandwich: generous filling, good bread and no need for cutlery.</p>
+      </div>
+
+      <div class="menu-editorial-body">
+        <aside class="menu-aside" data-reveal>
+          <figure class="img-reveal" data-reveal>
+            <div class="img-wrap">
+              <img src="assets/photos/food-wrap.webp" alt="A wrap from the A² Café kitchen" width="1200" height="1800" loading="lazy" decoding="async">
+            </div>
+            <figcaption><span>FROM THE KITCHEN</span><span>A²</span></figcaption>
+          </figure>
+          <div class="menu-aside-note">
+            <span class="micro champagne">MADE TO ORDER</span>
+            <p>Ask for yours toasted, or keep it simple. The kitchen will take care of the rest.</p>
+          </div>
+        </aside>
+
+        <div class="menu-lists">
+          <div class="menu-two-col">
+            <div class="menu-group" data-reveal>
+              <div class="menu-group-head"><h3>VEG SANDWICHES</h3><span>VEG</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Veg Club Sandwich</span></div><span class="menu-row-price">₹279</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Veg Grilled Sandwich</span></div><span class="menu-row-price">₹279</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Corn Cheese Sandwich</span></div><span class="menu-row-price">₹299</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Spinach Corn Sandwich</span></div><span class="menu-row-price">₹299</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet veg" aria-hidden="true"></span><span>Sautéed Paneer Tikka Sandwich</span></div><span class="menu-row-price">₹329</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet egg" aria-hidden="true"></span><span>Egg &amp; Mayo Sandwich</span></div><span class="menu-row-price">₹299</span></div>
+            </div>
+
+            <div class="menu-group" data-reveal>
+              <div class="menu-group-head"><h3>NON-VEG SANDWICHES</h3><span>NON-VEG</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Cheese Sandwich</span></div><span class="menu-row-price">₹349</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Chicken Club Sandwich</span></div><span class="menu-row-price">₹349</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Continental Chicken Sandwich</span></div><span class="menu-row-price">₹379</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Grilled Chicken Sandwich</span></div><span class="menu-row-price">₹349</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Peri Peri Chicken Sandwich</span></div><span class="menu-row-price">₹349</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>Tandoori Chicken Sandwich</span></div><span class="menu-row-price">₹349</span></div>
+              <div class="menu-row"><div class="menu-row-name"><span class="diet nonveg" aria-hidden="true"></span><span>BBQ Chicken Sandwich</span></div><span class="menu-row-price">₹349</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 05 PRINTED MENU -->
+    <section class="printed-menu" id="printed-menu">
+      <div class="printed-head" data-reveal>
+        <p class="eyebrow light"><span class="rule"></span> THE PRINTED MENU</p>
+        <h2 class="display-lg">THE REAL THING.<br><em>ON PAPER.</em></h2>
+        <p>A few pages from the menu in the café. Same food, same prices — no digital invention.</p>
+      </div>
+      <div class="printed-grid">
+        <button class="printed-card img-reveal" type="button" data-lightbox data-src="assets/photos/menu-card-pizza.webp" data-caption="The printed menu — appetisers, platters &amp; pizza" data-note="Page 02 / 15 · A² Café" data-reveal aria-label="Open the printed menu page for appetisers, platters and pizza">
+          <span class="img-wrap"><img src="assets/photos/menu-card-pizza.webp" alt="Printed A² Café menu page for appetisers, platters and pizzas" width="1200" height="1696" loading="lazy" decoding="async"></span>
+          <span class="printed-num">02 / 15</span>
+        </button>
+        <button class="printed-card img-reveal" type="button" data-lightbox data-src="assets/photos/menu-card-sandwich.webp" data-caption="The printed menu — sandwiches" data-note="Page 04 / 15 · A² Café" data-reveal aria-label="Open the printed menu page for sandwiches">
+          <span class="img-wrap"><img src="assets/photos/menu-card-sandwich.webp" alt="Printed A² Café menu page for sandwiches" width="1200" height="1696" loading="lazy" decoding="async"></span>
+          <span class="printed-num">04 / 15</span>
+        </button>
+        <button class="printed-card img-reveal" type="button" data-lightbox data-src="assets/photos/menu-card-rice.webp" data-caption="The printed menu — rice, noodles &amp; gravies" data-note="Page 08 / 15 · A² Café" data-reveal aria-label="Open the printed menu page for rice, noodles and gravies">
+          <span class="img-wrap"><img src="assets/photos/menu-card-rice.webp" alt="Printed A² Café menu page for rice, noodles and gravies" width="1200" height="1696" loading="lazy" decoding="async"></span>
+          <span class="printed-num">08 / 15</span>
+        </button>
+      </div>
+      <p class="printed-note" data-reveal>Menu and prices as displayed at A² Café. Items may change; please confirm with the team when you visit.</p>
+    </section>
+
+    <!-- CTA -->
+    <section class="menu-cta">
+      <div class="menu-cta-inner" data-reveal>
+        <p class="eyebrow light"><span class="rule"></span> THE TABLE IS SET</p>
+        <h2 class="display-xl">COME FIND<br><em>YOUR FAVOURITE.</em></h2>
+        <div class="menu-cta-actions">
+          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener">GET DIRECTIONS <span>↗</span></a>
+          <a class="text-link light" href="index.html#inside">STEP INSIDE THE 360° ROOM <span>↗</span></a>
+        </div>
+        <span class="menu-cta-coords">17°29′N / 78°33′E · KAPRA, HYDERABAD</span>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand footer-brand-link" href="index.html" aria-label="A² Café home">
+          <span class="brand-mark">A<sup>2</sup></span>
+          <span class="brand-meta"><span class="brand-name">CAFÉ</span><span class="brand-loc">KAPRA · HYDERABAD</span></span>
+        </a>
+        <p>Good people.<br>Good food.<br><em>Better moments.</em></p>
+      </div>
+      <div class="footer-nav">
+        <div><span class="micro champagne">EXPLORE</span><a href="index.html#experience">Experience</a><a href="menu.html">Menu</a><a href="index.html#gallery">Gallery</a></div>
+        <div><span class="micro champagne">FIND US</span><a href="index.html#visit">Visit A²</a><a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">Google Business Profile</a><a href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">A<sup>2</sup> CAFÉ</div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> A² CAFÉ · KAPRA, HYDERABAD</span>
+      <span class="footer-note">GOOD PEOPLE · GOOD FOOD · BETTER MOMENTS</span>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <!-- LIGHTBOX -->
+  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Menu images" aria-hidden="true">
+    <div class="lightbox-backdrop" data-close-lightbox></div>
+    <div class="lightbox-shell">
+      <div class="lightbox-topbar">
+        <span class="lightbox-count" id="lightboxCount">01 / 03</span>
+        <span class="lightbox-brand">A² CAFÉ · THE PRINTED MENU</span>
+        <button class="lightbox-close" type="button" data-close-lightbox>CLOSE <span aria-hidden="true">✕</span></button>
+      </div>
+      <div class="lightbox-stage">
+        <button class="lightbox-arrow lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+        <div class="lightbox-image-wrap"><img id="lightboxImage" src="" alt=""></div>
+        <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+      </div>
+      <div class="lightbox-foot">
+        <p class="lightbox-caption" id="lightboxCaption"></p>
+        <p class="lightbox-note" id="lightboxNote"></p>
+      </div>
+    </div>
+  </div>
+
+  <script src="assets/vendor/pannellum.js" defer></script>
+  <script src="script.js" defer></script>
+</body>
+
+</html>

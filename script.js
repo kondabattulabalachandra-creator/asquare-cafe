@@ -1,0 +1,514 @@
+/* ==========================================================================
+   A² CAFÉ — interactions
+   Nav, loader, reveals, signature menu, 360 tour, lightbox, open status
+   ========================================================================== */
+
+(() => {
+  "use strict";
+
+  const $ = (sel, ctx = document) => ctx.querySelector(sel);
+  const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
+  const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+  /* ————————————————————————————— LOADER ————————————————————————————— */
+
+  const loader = $("#loader");
+  const finishLoader = () => {
+    if (!loader || loader.classList.contains("is-done")) return;
+    loader.classList.add("is-done");
+    document.body.classList.remove("is-loading");
+    document.documentElement.classList.remove("is-loading");
+    window.setTimeout(() => loader.remove(), 1000);
+  };
+
+  document.body.classList.add("is-loading");
+  window.addEventListener("load", () => window.setTimeout(finishLoader, 350));
+  window.setTimeout(finishLoader, 2600);
+
+  /* ————————————————————————————— YEAR ————————————————————————————— */
+
+  $$("#year").forEach((el) => {
+    el.textContent = new Date().getFullYear();
+  });
+
+  /* ————————————————————————————— HEADER / PROGRESS ————————————————————————————— */
+
+  const header = $("#siteHeader");
+  const progress = $("#scrollProgress");
+  let lastY = window.scrollY;
+
+  const onScroll = () => {
+    const y = window.scrollY;
+    if (header) {
+      header.classList.toggle("is-scrolled", y > 40);
+      if (y > 640 && y > lastY + 4) header.classList.add("is-hidden");
+      else if (y < lastY - 4 || y < 200) header.classList.remove("is-hidden");
+    }
+    if (progress) {
+      const max = document.documentElement.scrollHeight - window.innerHeight;
+      progress.style.transform = `scaleX(${max > 0 ? Math.min(y / max, 1) : 0})`;
+    }
+    lastY = y;
+  };
+
+  let ticking = false;
+  window.addEventListener(
+    "scroll",
+    () => {
+      if (ticking) return;
+      ticking = true;
+      window.requestAnimationFrame(() => {
+        onScroll();
+        ticking = false;
+      });
+    },
+    { passive: true }
+  );
+  onScroll();
+
+  /* ————————————————————————————— MOBILE NAV ————————————————————————————— */
+
+  const navToggle = $("#navToggle");
+  const mobileMenu = $("#mobileMenu");
+  let menuOpen = false;
+
+  const setMenu = (open) => {
+    menuOpen = open;
+    document.body.classList.toggle("nav-open", open);
+    document.body.classList.toggle("locked", open);
+    if (navToggle) {
+      navToggle.setAttribute("aria-expanded", String(open));
+      navToggle.setAttribute("aria-label", open ? "Close navigation" : "Open navigation");
+    }
+    if (mobileMenu) mobileMenu.setAttribute("aria-hidden", String(!open));
+  };
+
+  if (navToggle) {
+    navToggle.addEventListener("click", () => setMenu(!menuOpen));
+  }
+
+  if (mobileMenu) {
+    $$("a", mobileMenu).forEach((a) => a.addEventListener("click", () => setMenu(false)));
+  }
+
+  window.addEventListener("resize", () => {
+    if (window.innerWidth > 1024 && menuOpen) setMenu(false);
+  });
+
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && menuOpen) setMenu(false);
+  });
+
+  /* ————————————————————————————— REVEALS ————————————————————————————— */
+
+  const revealEls = $$("[data-reveal]");
+  if (revealEls.length) {
+    revealEls.forEach((el) => {
+      const parent = el.parentElement;
+      if (!parent) return;
+      const siblings = $$(":scope > [data-reveal]", parent);
+      const index = Math.max(siblings.indexOf(el), 0);
+      if (index > 0) el.style.setProperty("--delay", `${Math.min(index * 70, 280)}ms`);
+    });
+
+    if ("IntersectionObserver" in window && !reducedMotion) {
+      const io = new IntersectionObserver(
+        (entries) => {
+          entries.forEach((entry) => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add("is-visible");
+              io.unobserve(entry.target);
+            }
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px", threshold: 0.08 }
+      );
+      revealEls.forEach((el) => io.observe(el));
+    } else {
+      revealEls.forEach((el) => el.classList.add("is-visible"));
+    }
+  }
+
+  /* ————————————————————————————— HERO PARALLAX ————————————————————————————— */
+
+  const heroMedia = $(".hero-media");
+  if (heroMedia && !reducedMotion && window.matchMedia("(min-width: 1025px)").matches) {
+    let raf = false;
+    window.addEventListener(
+      "scroll",
+      () => {
+        if (raf) return;
+        raf = true;
+        window.requestAnimationFrame(() => {
+          const offset = Math.min(window.scrollY * 0.16, 160);
+          heroMedia.style.setProperty("--parallax", `${offset}px`);
+          raf = false;
+        });
+      },
+      { passive: true }
+    );
+  }
+
+  /* ————————————————————————————— OPEN STATUS ————————————————————————————— */
+
+  const statusEls = $$("[data-open-status]");
+  if (statusEls.length) {
+    let now = new Date();
+    try {
+      const parts = new Intl.DateTimeFormat("en-GB", {
+        timeZone: "Asia/Kolkata",
+        hour: "2-digit",
+        minute: "2-digit",
+        hour12: false,
+      }).formatToParts(now);
+      const hours = Number(parts.find((p) => p.type === "hour")?.value || 0);
+      const minutes = Number(parts.find((p) => p.type === "minute")?.value || 0);
+      const total = hours * 60 + minutes;
+      const opens = 11 * 60;
+      const closes = 23 * 60 + 30;
+      const open = total >= opens && total < closes;
+      const text = open ? "OPEN NOW · UNTIL 11:30 PM" : "CLOSED · OPENS 11 AM";
+      statusEls.forEach((el) => {
+        el.textContent = text;
+      });
+      $$(".open-line .status-dot, .hours-line .status-dot").forEach((dot) => {
+        dot.classList.toggle("is-closed", !open);
+      });
+    } catch {
+      /* keep the static fallback copy */
+    }
+  }
+
+  /* ————————————————————————————— SIGNATURE MENU ————————————————————————————— */
+
+  const menuData = {
+    "small-plates": {
+      title: "SMALL PLATES",
+      note: "Bites for the table — made to share, or not.",
+      badge: "FROM THE A² KITCHEN",
+      caption: "THE A² TABLE · 01",
+      image: "assets/photos/food-chicken.webp",
+      alt: "A dish from the A² Café kitchen",
+      items: [
+        { name: "Chicken Nuggets", price: "₹349", diet: "nonveg" },
+        { name: "Crispy Chicken Strips", price: "₹349", diet: "nonveg" },
+        { name: "Chicken Wings / Drums", price: "₹379", diet: "nonveg" },
+        { name: "Mexican Cheesy Chicken Fries", price: "₹399", diet: "nonveg" },
+        { name: "Chicken Tender", price: "₹399", diet: "nonveg" },
+        { name: "Fish & Chips", price: "₹399", diet: "nonveg" },
+      ],
+    },
+    pizzas: {
+      title: "PIZZAS",
+      note: "From the oven — classic combinations and a crust worth finishing.",
+      badge: "FROM THE PRINTED MENU",
+      caption: "THE PRINTED MENU · PAGE 02",
+      image: "assets/photos/menu-card-pizza.webp",
+      alt: "The printed A² Café menu page for pizzas",
+      items: [
+        { name: "Margherita Pizza", price: "₹349", diet: "veg" },
+        { name: "Onion Mushroom Pizza", price: "₹379", diet: "veg" },
+        { name: "Paneer Tikka Pizza", price: "₹399", diet: "veg" },
+        { name: "BBQ Chicken Pizza", price: "₹399", diet: "nonveg" },
+        { name: "Chicken Pepperoni Pizza", price: "₹449", diet: "nonveg" },
+        { name: "Prawn’s Pizza", price: "₹449", diet: "nonveg" },
+      ],
+    },
+    rice: {
+      title: "RICE & NOODLES",
+      note: "Wok-tossed comfort, with veg, paneer, egg, chicken or mix.",
+      badge: "FROM THE PRINTED MENU",
+      caption: "THE PRINTED MENU · PAGE 08",
+      image: "assets/photos/menu-card-rice.webp",
+      alt: "The printed A² Café menu page for rice and noodles",
+      items: [
+        { name: "Veg Fried Rice", price: "₹229", diet: "veg" },
+        { name: "Schezwan Rice", price: "₹249", diet: "veg" },
+        { name: "Hakka Noodles", price: "₹249", diet: "veg" },
+        { name: "Curd Rice", price: "₹279", diet: "veg" },
+        { name: "Chicken Fried Rice", price: "₹299", diet: "nonveg" },
+        { name: "Chilli Garlic Noodles", price: "₹279", diet: "veg" },
+      ],
+    },
+    sandwiches: {
+      title: "SANDWICHES",
+      note: "Generous filling, good bread — no need for cutlery.",
+      badge: "FROM THE A² KITCHEN",
+      caption: "THE A² TABLE · 04",
+      image: "assets/photos/food-wrap.webp",
+      alt: "A wrap from the A² Café kitchen",
+      items: [
+        { name: "Veg Club Sandwich", price: "₹279", diet: "veg" },
+        { name: "Corn Cheese Sandwich", price: "₹299", diet: "veg" },
+        { name: "Egg & Mayo Sandwich", price: "₹299", diet: "egg" },
+        { name: "Chicken Club Sandwich", price: "₹349", diet: "nonveg" },
+        { name: "Peri Peri Chicken Sandwich", price: "₹349", diet: "nonveg" },
+        { name: "BBQ Chicken Sandwich", price: "₹349", diet: "nonveg" },
+      ],
+    },
+  };
+
+  const tabs = $$(".menu-tab");
+  const menuPanel = $("#menuPanel");
+  const menuList = $("#menuList");
+  const menuTitle = $("#menuTitle");
+  const menuNote = $("#menuNote");
+  const menuCount = $("#menuCount");
+  const menuImage = $("#menuImage");
+  const menuBadge = $("#menuBadge");
+  const menuCaption = $("#menuImageCaption");
+  const menuMedia = $(".menu-media");
+  const menuCategoryLabel = $(".menu-media-hint");
+
+  const renderMenu = (key, tab) => {
+    const data = menuData[key];
+    if (!data || !menuList) return;
+
+    tabs.forEach((t) => {
+      const active = t === tab;
+      t.classList.toggle("is-active", active);
+      t.setAttribute("aria-selected", String(active));
+      t.setAttribute("tabindex", active ? "0" : "-1");
+    });
+
+    if (menuPanel) menuPanel.setAttribute("aria-labelledby", tab.id);
+    if (menuTitle) menuTitle.textContent = data.title;
+    if (menuNote) menuNote.textContent = data.note;
+    if (menuCount) menuCount.textContent = String(data.items.length).padStart(2, "0");
+    if (menuBadge) menuBadge.textContent = data.badge;
+    if (menuCaption) menuCaption.textContent = data.caption;
+    if (menuCategoryLabel) menuCategoryLabel.textContent = "SELECT A CATEGORY TO EXPLORE";
+
+    if (menuMedia) {
+      menuMedia.classList.add("is-switching");
+      window.setTimeout(() => menuMedia.classList.remove("is-switching"), 260);
+    }
+    if (menuImage) {
+      menuImage.src = data.image;
+      menuImage.alt = data.alt;
+    }
+
+    menuList.innerHTML = data.items
+      .map(
+        (item) => `
+        <div class="menu-item">
+          <div class="menu-item-name">
+            <span class="diet ${item.diet}" aria-hidden="true"></span>
+            <span>${item.name}</span>
+            <small>${item.diet === "veg" ? "VEG" : item.diet === "egg" ? "EGG" : "NON-VEG"}</small>
+          </div>
+          <span class="menu-item-price">${item.price}</span>
+        </div>`
+      )
+      .join("");
+  };
+
+  tabs.forEach((tab, index) => {
+    tab.addEventListener("click", () => renderMenu(tab.dataset.category, tab));
+    tab.addEventListener("keydown", (e) => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      e.preventDefault();
+      const next = tabs[(index + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
+      next.focus();
+      next.click();
+    });
+  });
+
+  if (tabs.length) renderMenu("small-plates", tabs[0]);
+
+  /* ————————————————————————————— 360 TOUR ————————————————————————————— */
+
+  const tourModal = $("#tourModal");
+  const panoramaEl = $("#panorama");
+  const tourLoading = $("#tourLoading");
+  const tourFallback = $("#tourFallback");
+  const tourOpeners = $$("[data-open-tour]");
+  const tourClosers = $$("[data-close-tour]");
+  let viewer = null;
+  let lastFocus = null;
+
+  const hasWebGL = () => {
+    try {
+      const canvas = document.createElement("canvas");
+      return !!(window.WebGLRenderingContext && (canvas.getContext("webgl") || canvas.getContext("experimental-webgl")));
+    } catch {
+      return false;
+    }
+  };
+
+  const showTourFallback = () => {
+    if (tourFallback) tourFallback.hidden = false;
+    if (tourLoading) tourLoading.classList.add("is-hidden");
+  };
+
+  const initTour = () => {
+    if (!panoramaEl || viewer) return;
+    if (typeof window.pannellum === "undefined" || !hasWebGL()) {
+      showTourFallback();
+      return;
+    }
+    if (tourFallback) tourFallback.hidden = true;
+    const hideTourLoading = () => {
+      if (tourLoading) tourLoading.classList.add("is-hidden");
+      panoramaEl.classList.add("is-ready");
+    };
+    viewer = window.pannellum.viewer("panorama", {
+      type: "equirectangular",
+      panorama: "assets/photos/interior-360.webp",
+      autoLoad: true,
+      autoRotate: -1.6,
+      autoRotateInactivityDelay: 2600,
+      showControls: false,
+      showFullscreenCtrl: false,
+      showZoomCtrl: false,
+      compass: false,
+      hfov: 105,
+      minHfov: 55,
+      maxHfov: 120,
+      friction: 0.18,
+      sceneFadeDuration: 900,
+      backgroundColor: [5, 5, 5],
+      onload: hideTourLoading,
+    });
+    if (viewer && typeof viewer.on === "function") viewer.on("load", hideTourLoading);
+    window.setTimeout(hideTourLoading, 5000);
+  };
+
+  const openTour = (e) => {
+    if (!tourModal || !panoramaEl) return;
+    if (e) lastFocus = e.currentTarget;
+    tourModal.classList.add("is-open");
+    tourModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    if (tourLoading) tourLoading.classList.remove("is-hidden");
+    window.requestAnimationFrame(() => {
+      window.setTimeout(initTour, 60);
+      const closeBtn = $("[data-close-tour]", tourModal);
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    });
+  };
+
+  const closeTour = () => {
+    if (!tourModal) return;
+    tourModal.classList.remove("is-open");
+    tourModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+    if (viewer) {
+      try {
+        viewer.destroy();
+      } catch {
+        /* noop */
+      }
+      viewer = null;
+    }
+    if (panoramaEl) {
+      $$(".pnlm-container", panoramaEl).forEach((el) => el.remove());
+      panoramaEl.classList.remove("is-ready");
+    }
+    if (tourFallback) tourFallback.hidden = true;
+    if (tourLoading) tourLoading.classList.remove("is-hidden");
+    if (lastFocus) lastFocus.focus({ preventScroll: true });
+  };
+
+  tourOpeners.forEach((btn) => btn.addEventListener("click", openTour));
+  tourClosers.forEach((btn) => btn.addEventListener("click", closeTour));
+
+  if (tourModal) {
+    tourModal.addEventListener("keydown", (e) => {
+      if (e.key === "Escape") closeTour();
+    });
+  }
+
+  /* ————————————————————————————— LIGHTBOX ————————————————————————————— */
+
+  const lightbox = $("#lightbox");
+  const lightboxImage = $("#lightboxImage");
+  const lightboxCaption = $("#lightboxCaption");
+  const lightboxNote = $("#lightboxNote");
+  const lightboxCount = $("#lightboxCount");
+  const lightboxItems = $$("[data-lightbox]");
+  let lightboxIndex = 0;
+  let lightboxLastFocus = null;
+
+  const pad = (n) => String(n).padStart(2, "0");
+
+  const showLightbox = (index) => {
+    if (!lightboxItems.length || !lightboxImage) return;
+    lightboxIndex = (index + lightboxItems.length) % lightboxItems.length;
+    const item = lightboxItems[lightboxIndex];
+    lightboxImage.src = item.dataset.src;
+    lightboxImage.alt = $("img", item)?.alt || item.dataset.caption || "A² Café";
+    if (lightboxCaption) lightboxCaption.textContent = item.dataset.caption || "";
+    if (lightboxNote) lightboxNote.textContent = item.dataset.note || "";
+    if (lightboxCount) lightboxCount.textContent = `${pad(lightboxIndex + 1)} / ${pad(lightboxItems.length)}`;
+  };
+
+  const openLightbox = (index, e) => {
+    if (!lightbox) return;
+    lightboxLastFocus = e ? e.currentTarget : null;
+    showLightbox(index);
+    lightbox.classList.add("is-open");
+    lightbox.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    const closeBtn = $("[data-close-lightbox]", lightbox);
+    if (closeBtn) closeBtn.focus({ preventScroll: true });
+  };
+
+  const closeLightbox = () => {
+    if (!lightbox) return;
+    lightbox.classList.remove("is-open");
+    lightbox.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+    if (lightboxLastFocus) lightboxLastFocus.focus({ preventScroll: true });
+  };
+
+  lightboxItems.forEach((item, index) => {
+    item.addEventListener("click", (e) => openLightbox(index, e));
+  });
+
+  $$("[data-close-lightbox]").forEach((btn) => btn.addEventListener("click", closeLightbox));
+  $$("[data-lightbox-prev]").forEach((btn) =>
+    btn.addEventListener("click", () => showLightbox(lightboxIndex - 1))
+  );
+  $$("[data-lightbox-next]").forEach((btn) =>
+    btn.addEventListener("click", () => showLightbox(lightboxIndex + 1))
+  );
+
+  /* ————————————————————————————— GLOBAL KEYS / SCROLL LOCK ————————————————————————————— */
+
+  document.addEventListener("keydown", (e) => {
+    const lightboxOpen = lightbox && lightbox.classList.contains("is-open");
+    const tourIsOpen = tourModal && tourModal.classList.contains("is-open");
+    if (e.key === "Escape" && lightboxOpen) closeLightbox();
+    if (!lightboxOpen) return;
+    if (e.key === "ArrowLeft") {
+      e.preventDefault();
+      showLightbox(lightboxIndex - 1);
+    }
+    if (e.key === "ArrowRight") {
+      e.preventDefault();
+      showLightbox(lightboxIndex + 1);
+    }
+    if (e.key === "Tab" && tourIsOpen) return;
+  });
+
+  /* Touch swipe for lightbox */
+  if (lightbox) {
+    let startX = 0;
+    lightbox.addEventListener(
+      "touchstart",
+      (e) => {
+        startX = e.changedTouches[0].clientX;
+      },
+      { passive: true }
+    );
+    lightbox.addEventListener(
+      "touchend",
+      (e) => {
+        const delta = e.changedTouches[0].clientX - startX;
+        if (Math.abs(delta) > 48) showLightbox(lightboxIndex + (delta < 0 ? 1 : -1));
+      },
+      { passive: true }
+    );
+  }
+})();
