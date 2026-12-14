@@ -803,13 +803,13 @@ body.is-loading {
   object-fit: cover;
   object-position: center 58%;
   filter: saturate(0.88) contrast(1.05) brightness(0.88);
-  transform: scale(1.06);
-  animation: heroZoom 16s var(--ease-soft) forwards;
+  transform: scale(1.0);
+  animation: heroZoom 10s var(--ease-soft) forwards;
 }
 
 @keyframes heroZoom {
-  from { transform: scale(1.12); }
-  to { transform: scale(1.02); }
+  from { transform: scale(1.08); }
+  to { transform: scale(1.0); }
 }
 
 .hero-tint {
@@ -818,8 +818,8 @@ body.is-loading {
   z-index: 1;
   background:
     radial-gradient(110% 90% at 78% 26%, rgba(197, 163, 106, 0.12), transparent 46%),
-    linear-gradient(90deg, rgba(5, 5, 5, 0.88) 0%, rgba(5, 5, 5, 0.62) 34%, rgba(5, 5, 5, 0.22) 66%, rgba(5, 5, 5, 0.46) 100%),
-    linear-gradient(180deg, rgba(5, 5, 5, 0.66) 0%, rgba(5, 5, 5, 0.08) 32%, rgba(5, 5, 5, 0.12) 55%, rgba(5, 5, 5, 0.88) 92%, var(--black) 100%);
+    linear-gradient(90deg, rgba(5, 5, 5, 0.72) 0%, rgba(5, 5, 5, 0.46) 34%, rgba(5, 5, 5, 0.16) 66%, rgba(5, 5, 5, 0.34) 100%),
+    linear-gradient(180deg, rgba(5, 5, 5, 0.52) 0%, rgba(5, 5, 5, 0.06) 32%, rgba(5, 5, 5, 0.08) 55%, rgba(5, 5, 5, 0.78) 92%, var(--black) 100%);
 }
 
 .hero-frame {
@@ -859,7 +859,7 @@ body.is-loading {
   display: flex;
   flex-direction: column;
   flex: 1;
-  padding: clamp(140px, 21vh, 240px) var(--pad) 0;
+  padding: clamp(140px, 21vh, 240px) var(--pad) 22px;
   width: 100%;
 }
 
@@ -915,7 +915,8 @@ body.is-loading {
   align-items: flex-end;
   justify-content: space-between;
   gap: clamp(30px, 6vw, 100px);
-  margin-top: clamp(30px, 6vh, 64px);
+  margin-top: auto;
+  padding-top: clamp(30px, 6vh, 64px);
   max-width: 1120px;
   opacity: 0;
   animation: heroFade 1.2s 0.6s var(--ease) forwards;
@@ -3680,7 +3681,8 @@ body.is-loading {
   .hero-title { font-size: clamp(2.35rem, 10.4vw, 4rem); line-height: 0.94; }
   .hero-title .line { padding-bottom: 0.05em; }
   .hero-eyebrow { font-size: 8px; letter-spacing: 0.18em; margin-bottom: 22px; }
-  .hero-lower { flex-direction: column; align-items: flex-start; gap: 26px; margin-top: 26px; }
+  .hero-content { padding-bottom: 16px; }
+  .hero-lower { flex-direction: column; align-items: flex-start; gap: 26px; margin-top: auto; padding-top: 26px; }
   .hero-copy { max-width: 330px; font-size: 13.5px; }
   .hero-actions { width: 100%; gap: 10px; }
   .hero-actions .btn { flex: 1 1 100%; padding: 0 18px; min-height: 52px; font-size: 8.5px; letter-spacing: 0.14em; }
