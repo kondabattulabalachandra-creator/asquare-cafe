@@ -530,6 +530,13 @@ body.is-loading {
   flex: none;
 }
 
+.brand-logo {
+  display: block;
+  width: 72px;
+  height: 48px;
+  object-fit: contain;
+}
+
 .brand-mark {
   font-family: var(--serif);
   font-size: 40px;
@@ -647,14 +654,16 @@ body.is-loading {
   width: 24px;
   height: 1px;
   background: var(--ivory);
-  transition: transform 0.4s var(--ease), top 0.4s var(--ease);
+  transition: transform 0.4s var(--ease), top 0.4s var(--ease), opacity 0.3s var(--ease);
 }
 
-.nav-toggle span:nth-child(1) { top: 19px; }
-.nav-toggle span:nth-child(2) { top: 26px; }
+.nav-toggle span:nth-child(1) { top: 16px; }
+.nav-toggle span:nth-child(2) { top: 22px; }
+.nav-toggle span:nth-child(3) { top: 28px; }
 
-.nav-open .nav-toggle span:nth-child(1) { top: 23px; transform: rotate(45deg); }
-.nav-open .nav-toggle span:nth-child(2) { top: 23px; transform: rotate(-45deg); }
+.nav-open .nav-toggle span:nth-child(1) { top: 22px; transform: rotate(45deg); }
+.nav-open .nav-toggle span:nth-child(2) { opacity: 0; }
+.nav-open .nav-toggle span:nth-child(3) { top: 22px; transform: rotate(-45deg); }
 
 /* ————————————————————————————— MOBILE MENU ————————————————————————————— */
 
@@ -857,6 +866,15 @@ body.is-loading {
 .hero-eyebrow {
   margin-bottom: clamp(24px, 4vh, 46px);
   color: var(--champagne);
+}
+
+.hero-logo {
+  display: block;
+  width: clamp(120px, 13vw, 180px);
+  height: auto;
+  margin: 0 0 22px;
+  object-fit: contain;
+  filter: drop-shadow(0 2px 18px rgba(5, 5, 5, 0.35));
 }
 
 .hero-title {
@@ -3631,8 +3649,10 @@ body.is-loading {
 
   .site-header { height: 70px; }
   .site-header.is-scrolled { height: 62px; }
+  .brand-logo { width: 62px; height: 42px; }
   .brand-mark { font-size: 34px; }
   .brand-meta { padding-left: 10px; }
+  .nav-toggle { margin-left: auto; }
   .brand-name { font-size: 9px; }
   .brand-loc { font-size: 6.5px; }
   .visit-cta { display: none; }
@@ -3656,6 +3676,7 @@ body.is-loading {
   .hero { min-height: 100svh; }
   .hero-media img { object-position: 58% center; }
   .hero-content { padding-top: 118px; }
+  .hero-logo { width: 112px; margin-bottom: 17px; }
   .hero-title { font-size: clamp(2.35rem, 10.4vw, 4rem); line-height: 0.94; }
   .hero-title .line { padding-bottom: 0.05em; }
   .hero-eyebrow { font-size: 8px; letter-spacing: 0.18em; margin-bottom: 22px; }
