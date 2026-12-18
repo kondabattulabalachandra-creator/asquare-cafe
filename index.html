@@ -4,6 +4,18 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
+  <script>
+    (() => {
+      const targetHashes = ["#story", "#gallery"];
+      if (!window.matchMedia("(max-width: 1024px)").matches || !targetHashes.includes(window.location.hash) || !document.referrer) return;
+      try {
+        const referrer = new URL(document.referrer);
+        if (referrer.origin === window.location.origin && referrer.pathname.endsWith("/menu.html")) {
+          document.documentElement.classList.add("mobile-nav-anchor-arrival");
+        }
+      } catch (_) {}
+    })();
+  </script>
   <title>A² CAFÉ — Not Just Another Café · Kapra, Hyderabad</title>
   <meta name="description" content="A² Café, Kapra — great food, thoughtful design and beautiful moments. Explore the signature menu, step inside the 360° room and find your way to the second floor.">
   <meta property="og:title" content="A² CAFÉ — Your Next Favourite Place">
