@@ -129,6 +129,7 @@
 .hall-footer { padding: 45px var(--pad) 20px; background: #030303; color: var(--ivory); }
 .hall-footer-top { display: flex; align-items: center; justify-content: space-between; gap: 26px; padding-bottom: 35px; border-bottom: 1px solid var(--line-dark-soft); }
 .hall-footer-brand { display: flex; flex-direction: column; font-family: var(--serif); font-size: 2rem; line-height: 0.9; }
+.hall-footer-logo { display: block; width: 72px; height: 48px; margin-bottom: 12px; object-fit: contain; }
 .hall-footer-brand span { margin-top: 7px; color: var(--champagne); font-family: var(--sans); font-size: 7px; font-weight: 600; letter-spacing: 0.2em; }
 .hall-footer-top p { color: rgba(245, 240, 231, 0.76); font-family: var(--serif); font-size: 1.25rem; line-height: 1.25; }
 .hall-footer-top p span { display: block; margin-top: 10px; color: rgba(245, 240, 231, 0.4); font-family: var(--sans); font-size: 7px; letter-spacing: 0.18em; }

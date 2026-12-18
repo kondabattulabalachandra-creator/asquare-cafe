@@ -1,6 +1,6 @@
 /* ==========================================================================
    A² CAFÉ — interactions
-   Nav, loader, reveals, signature menu, 360 tour, lightbox, open status
+   Nav, reveals, signature menu, 360 tour, lightbox, open status
    ========================================================================== */
 
 (() => {
@@ -9,21 +9,6 @@
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-
-  /* ————————————————————————————— LOADER ————————————————————————————— */
-
-  const loader = $("#loader");
-  const finishLoader = () => {
-    if (!loader || loader.classList.contains("is-done")) return;
-    loader.classList.add("is-done");
-    document.body.classList.remove("is-loading");
-    document.documentElement.classList.remove("is-loading");
-    window.setTimeout(() => loader.remove(), 1000);
-  };
-
-  document.body.classList.add("is-loading");
-  window.addEventListener("load", () => window.setTimeout(finishLoader, 350));
-  window.setTimeout(finishLoader, 2600);
 
   /* ————————————————————————————— YEAR ————————————————————————————— */
 
