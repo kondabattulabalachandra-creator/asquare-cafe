@@ -2719,6 +2719,17 @@ ul {
   color: var(--champagne);
 }
 
+.footer-social-link {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  transition: transform 0.25s ease;
+}
+
+.footer-social-link:hover { transform: translateY(-2px); }
+
 /* ————————————————————————————— LIGHTBOX ————————————————————————————— */
 
 .lightbox {
@@ -3776,16 +3787,14 @@ ul {
   right: max(18px, env(safe-area-inset-right));
   bottom: max(18px, env(safe-area-inset-bottom));
   z-index: 1800;
-  display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 58px;
-  max-width: calc(100vw - 28px);
-  padding: 8px 13px 8px 9px;
-  border: 1px solid rgba(37, 211, 102, 0.32);
-  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  width: 58px;
+  height: 58px;
+  padding: 0;
+  border: 2px solid rgba(37, 211, 102, 0.72);
+  border-radius: 50%;
   background: #fff;
-  color: #132218;
   box-shadow: 0 8px 28px rgba(0, 0, 0, 0.28), 0 2px 8px rgba(0, 0, 0, 0.12);
   text-decoration: none;
   transition: transform 0.25s ease, box-shadow 0.25s ease, background 0.25s ease;
@@ -3804,59 +3813,17 @@ ul {
 
 .whatsapp-float img {
   display: block;
-  flex: 0 0 auto;
   width: 34px;
   height: 34px;
-}
-
-.whatsapp-float-copy {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1px;
-  line-height: 1.15;
-  white-space: nowrap;
-}
-
-.whatsapp-float-label {
-  color: #42604c;
-  font-size: 7px;
-  font-weight: 700;
-  letter-spacing: 0.13em;
-  text-transform: uppercase;
-}
-
-.whatsapp-float-number {
-  color: #17231b;
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: 0.035em;
-}
-
-.whatsapp-float-arrow {
-  display: grid;
-  flex: 0 0 auto;
-  place-items: center;
-  width: 26px;
-  height: 26px;
-  margin-left: 2px;
-  border-radius: 50%;
-  background: #25d366;
-  color: #fff;
-  font-size: 14px;
-  line-height: 1;
 }
 
 @media (max-width: 720px) {
   .whatsapp-float {
     right: max(14px, env(safe-area-inset-right));
     bottom: max(14px, env(safe-area-inset-bottom));
-    min-height: 56px;
-    gap: 8px;
-    padding: 7px 11px 7px 8px;
+    width: 52px;
+    height: 52px;
   }
 
   .whatsapp-float img { width: 32px; height: 32px; }
-  .whatsapp-float-number { font-size: 11.5px; }
-  .whatsapp-float-arrow { width: 24px; height: 24px; }
 }
