@@ -404,6 +404,48 @@
     });
   }
 
+  /* ————————————————————————————— BANQUET HALL 360 VIEW ————————————————————————————— */
+
+  const hallTourModal = $("#hallTourModal");
+  const hallTourFrame = $("[data-hall-tour-frame]", hallTourModal || document);
+  const hallTourOpeners = $$('[data-open-hall-tour]');
+  const hallTourClosers = $$('[data-close-hall-tour]');
+  let hallTourLastFocus = null;
+
+  const openHallTour = (e) => {
+    if (!hallTourModal || !hallTourFrame) return;
+    if (e) {
+      e.preventDefault();
+      hallTourLastFocus = e.currentTarget;
+    }
+    hallTourModal.classList.add("is-open");
+    hallTourModal.setAttribute("aria-hidden", "false");
+    document.body.classList.add("locked");
+    if (hallTourFrame.dataset.src) hallTourFrame.src = hallTourFrame.dataset.src;
+    window.requestAnimationFrame(() => {
+      const closeBtn = $("[data-close-hall-tour]", hallTourModal);
+      if (closeBtn) closeBtn.focus({ preventScroll: true });
+    });
+  };
+
+  const closeHallTour = () => {
+    if (!hallTourModal) return;
+    hallTourModal.classList.remove("is-open");
+    hallTourModal.setAttribute("aria-hidden", "true");
+    document.body.classList.remove("locked");
+    if (hallTourFrame) hallTourFrame.src = "about:blank";
+    if (hallTourLastFocus) {
+      hallTourLastFocus.focus({ preventScroll: true });
+      hallTourLastFocus = null;
+    }
+  };
+
+  hallTourOpeners.forEach((btn) => btn.addEventListener("click", openHallTour));
+  hallTourClosers.forEach((btn) => btn.addEventListener("click", closeHallTour));
+  document.addEventListener("keydown", (e) => {
+    if (e.key === "Escape" && hallTourModal?.classList.contains("is-open")) closeHallTour();
+  });
+
   /* ————————————————————————————— LIGHTBOX ————————————————————————————— */
 
   const lightbox = $("#lightbox");

@@ -60,7 +60,7 @@
         <p class="hall-lead">A place to bring everyone together. Find A SQUARE BANQUET HALL on the third floor of SR Towers, in Kapra, Hyderabad.</p>
         <div class="hall-hero-actions">
           <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&amp;destination=17.487656%2C78.5525392" target="_blank" rel="noopener">GET DIRECTIONS <span class="arrow">↗</span></a>
-          <a class="btn btn-ghost" href="#panorama"><span class="icon-360" aria-hidden="true">◎</span> STEP INSIDE</a>
+          <a class="btn btn-ghost" href="#panorama" data-open-hall-tour aria-haspopup="dialog" aria-controls="hallTourModal"><span class="icon-360" aria-hidden="true">◎</span> STEP INSIDE</a>
         </div>
         <div class="hall-coordinate"><span class="micro">THE ADDRESS</span><span>17.487656° N &nbsp; / &nbsp; 78.552539° E</span></div>
       </div>
@@ -109,6 +109,19 @@
       </div>
     </section>
   </main>
+
+  <div class="tour-modal hall-tour-modal" id="hallTourModal" role="dialog" aria-modal="true" aria-labelledby="hallTourTitle" aria-hidden="true" tabindex="-1">
+    <div class="tour-topbar">
+      <div class="tour-title"><span class="status-dot champagne-dot" aria-hidden="true"></span><span id="hallTourTitle">A² BANQUET HALL · 360° VIEW</span></div>
+      <div class="tour-top-actions">
+        <span class="tour-hint">DRAG TO LOOK AROUND · SCROLL TO ZOOM</span>
+        <button class="tour-close" type="button" data-close-hall-tour aria-label="Close banquet hall panorama">CLOSE <span aria-hidden="true">✕</span></button>
+      </div>
+    </div>
+    <div class="hall-tour-canvas">
+      <iframe src="about:blank" data-hall-tour-frame data-src="https://www.google.com/maps/embed?pb=!4v0!6m8!1m7!1sCIABIhAD2eYgwY0TPKRtUvUDeLnK!2m2!1d17.487656!2d78.5525392!3f0!4f0!5f0.7820865974627469" title="Full-screen interactive Google Street View at A SQUARE BANQUET HALL" loading="lazy" referrerpolicy="no-referrer-when-downgrade" allowfullscreen></iframe>
+    </div>
+  </div>
 
   <footer class="hall-footer">
     <div class="hall-footer-top"><a class="hall-footer-brand" href="#top"><img class="hall-footer-logo" src="assets/images/a2-cafe-logo.png" alt="A² Café logo" width="72" height="48">A SQUARE <span>BANQUET HALL</span></a><p>A place to bring everyone together.<br><span>SAINIKPURI · KAPRA · HYDERABAD</span></p><a class="hall-footer-link" href="index.html">VISIT A² CAFÉ <span>↗</span></a></div>
