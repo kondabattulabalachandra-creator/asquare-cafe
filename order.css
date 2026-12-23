@@ -544,11 +544,21 @@
 
 /* empty state */
 
+.a2-cart-drawer.is-empty .a2-cart-foot {
+  display: none;
+}
+
+.a2-cart-drawer.is-empty .a2-cart-items {
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
 .a2-cart-empty {
   display: flex;
   flex-direction: column;
   align-items: center;
-  padding: 48px 10px 38px;
+  padding: 46px 12px 42px;
   text-align: center;
 }
 
@@ -578,20 +588,27 @@
 }
 
 .a2-cart-empty p:not(.a2-cart-empty-mark) {
-  max-width: 230px;
+  max-width: 250px;
   margin: 9px 0 0;
   font-family: var(--sans);
-  font-size: 12px;
+  font-size: 12.5px;
   line-height: 1.7;
   color: var(--muted);
 }
 
 .a2-cart-empty .a2-cart-continue {
   width: auto;
-  margin-top: 18px;
-  padding: 9px 16px;
+  margin-top: 20px;
+  padding: 11px 20px;
   border: 1px solid var(--ink);
+  border-radius: 999px;
   text-decoration: none;
+  transition: background 0.2s ease, color 0.2s ease;
+}
+
+.a2-cart-empty .a2-cart-continue:hover {
+  background: var(--ink);
+  color: var(--ivory);
 }
 
 /* footer */
@@ -605,26 +622,28 @@
 
 .a2-cart-subtotal {
   display: flex;
+  flex-wrap: wrap;
   align-items: baseline;
   justify-content: space-between;
-  gap: 16px;
+  gap: 4px 16px;
 }
 
 .a2-cart-subtotal span {
   font-family: var(--sans);
-  font-size: 8px;
+  font-size: 7.5px;
   font-weight: 700;
   line-height: 1.4;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.16em;
   color: var(--muted);
 }
 
 .a2-cart-subtotal strong {
   font-family: var(--serif);
-  font-size: 1.85rem;
+  font-size: 1.9rem;
   font-weight: 500;
   line-height: 1;
   color: var(--ink);
+  white-space: nowrap;
 }
 
 .a2-cart-note {
@@ -641,21 +660,27 @@
   justify-content: center;
   gap: 8px;
   width: 100%;
-  min-height: 48px;
+  min-height: 50px;
   margin-top: 14px;
   padding: 0 18px;
+  border: 0;
   border-radius: 2px;
+  cursor: pointer;
   background: linear-gradient(105deg, var(--champagne) 0%, var(--champagne-light) 50%, var(--champagne) 100%);
   background-size: 160% 100%;
   color: var(--black);
   font-family: var(--sans);
-  font-size: 9px;
+  font-size: 9.5px;
   font-weight: 700;
   line-height: 1.2;
   letter-spacing: 0.2em;
   text-transform: uppercase;
   text-decoration: none;
-  transition: background-position 0.6s var(--ease), opacity 0.2s ease;
+  transition: background-position 0.6s var(--ease), opacity 0.2s ease, transform 0.2s ease;
+}
+
+.a2-cart-primary:active {
+  transform: scale(0.99);
 }
 
 .a2-cart-primary:hover {
@@ -834,6 +859,11 @@
 .a2-toast.is-visible {
   opacity: 1;
   transform: translate(-50%, 0);
+}
+
+.a2-toast.is-over-modal {
+  top: calc(18px + env(safe-area-inset-top));
+  bottom: auto;
 }
 
 /* ————————————————————————————— RESPONSIVE ————————————————————————————— */

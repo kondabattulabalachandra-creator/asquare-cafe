@@ -175,9 +175,13 @@
       const name = line.variantLabel ? `${line.name} (${line.variantLabel})` : line.name;
       return `• ${line.qty} × ${name} — ${formatINR(line.lineTotal)}`;
     });
-    return ["Hi A² Café, I'd like to order:", "", ...rows, "", `Subtotal: ${formatINR(snapshot.subtotal)}`].join(
-      "\n"
-    );
+    return [
+      "Hi A² Café, I'd like to order:",
+      "",
+      ...rows,
+      "",
+      `Total order amount: ${formatINR(snapshot.subtotal)}`,
+    ].join("\n");
   };
 
   const buildWhatsAppUrl = (snapshot = getCartSnapshot()) => {
@@ -346,14 +350,14 @@
     drawer.tabIndex = -1;
     drawer.innerHTML =
       `<div class="a2-cart-head">` +
-      `<div><p class="a2-cart-eyebrow">YOUR ORDER</p><h2 class="a2-cart-title" id="a2CartTitle">CART <span class="a2-cart-badge" data-a2-drawer-count>0</span></h2></div>` +
+      `<div><p class="a2-cart-eyebrow">YOUR ORDER</p><h2 class="a2-cart-title" id="a2CartTitle">YOUR CART <span class="a2-cart-badge" data-a2-drawer-count>0</span></h2></div>` +
       `<button class="a2-icon-btn" type="button" data-a2-close-cart aria-label="Close cart">✕</button>` +
       `</div>` +
       `<div class="a2-cart-items" data-a2-items></div>` +
       `<div class="a2-cart-foot">` +
-      `<div class="a2-cart-subtotal"><span>SUBTOTAL</span><strong data-a2-drawer-subtotal>₹0</strong></div>` +
-      `<p class="a2-cart-note">Prices as listed at A² Café. Confirm availability, delivery or dine-in details on WhatsApp.</p>` +
-      `<a class="a2-cart-primary is-disabled" data-a2-whatsapp href="#" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">SEND CART ON WHATSAPP <span aria-hidden="true">↗</span></a>` +
+      `<div class="a2-cart-subtotal"><span>TOTAL ORDER AMOUNT</span><strong data-a2-drawer-subtotal>₹0</strong></div>` +
+      `<p class="a2-cart-note">Checkout continues with A² Café on WhatsApp, where availability and delivery or dine-in details are confirmed.</p>` +
+      `<a class="a2-cart-primary is-disabled" data-a2-whatsapp href="#" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">PROCEED TO CHECKOUT <span aria-hidden="true">↗</span></a>` +
       `<button class="a2-cart-continue" type="button" data-a2-close-cart>CONTINUE BROWSING</button>` +
       `</div>`;
 
@@ -422,7 +426,7 @@
     `<div class="a2-cart-empty">` +
     `<p class="a2-cart-empty-mark" aria-hidden="true">A²</p>` +
     `<h3>Your cart is empty</h3>` +
-    `<p>Browse the menu and add something you like.</p>` +
+    `<p>Nothing here yet — add something delicious from the menu and it will show up right here.</p>` +
     `<button class="a2-cart-continue" type="button" data-a2-close-cart>BROWSE THE MENU</button>` +
     `</div>`;
 
@@ -435,13 +439,14 @@
     dock.classList.toggle("has-items", snapshot.count > 0);
     dock.setAttribute(
       "aria-label",
-      `Open cart. ${snapshot.count} item${snapshot.count === 1 ? "" : "s"}, subtotal ${formatINR(snapshot.subtotal)}`
+      `Open cart. ${snapshot.count} item${snapshot.count === 1 ? "" : "s"}, total ${formatINR(snapshot.subtotal)}`
     );
   };
 
   const renderDrawer = () => {
     if (!drawer) return;
     const snapshot = getCartSnapshot();
+    drawer.classList.toggle("is-empty", snapshot.lines.length === 0);
     if (drawerCount) drawerCount.textContent = String(snapshot.count);
     if (drawerSubtotal) drawerSubtotal.textContent = formatINR(snapshot.subtotal);
     if (itemsEl) {
@@ -585,11 +590,16 @@
 
   /* ————————————————————————————— OPEN / CLOSE ————————————————————————————— */
 
+  const syncToastLayer = () => {
+    if (toast) toast.classList.toggle("is-over-modal", drawerOpen || pickerOpen);
+  };
+
   const openDrawer = (trigger) => {
     if (!drawer) return;
     if (pickerOpen) closePicker(false);
     lastFocus = trigger || document.activeElement;
     drawerOpen = true;
+    syncToastLayer();
     overlay.classList.add("is-open");
     overlay.setAttribute("aria-hidden", "false");
     drawer.classList.add("is-open");
@@ -604,6 +614,7 @@
   const closeDrawer = () => {
     if (!drawer || !drawerOpen) return;
     drawerOpen = false;
+    syncToastLayer();
     drawer.classList.remove("is-open");
     drawer.setAttribute("aria-hidden", "true");
     overlay.classList.remove("is-open");
@@ -620,6 +631,7 @@
     if (drawerOpen) closeDrawer();
     pickerItemId = itemId;
     pickerOpen = true;
+    syncToastLayer();
     pickerLastRow = trigger && typeof trigger.closest === "function" ? trigger.closest("[data-item-id]") : null;
     pickerOverlay.classList.add("is-open");
     pickerOverlay.setAttribute("aria-hidden", "false");
@@ -637,6 +649,7 @@
     if (!picker || !pickerOpen) return;
     const row = pickerLastRow;
     pickerOpen = false;
+    syncToastLayer();
     pickerItemId = null;
     pickerLastRow = null;
     picker.classList.remove("is-open");
