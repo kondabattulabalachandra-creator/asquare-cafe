@@ -2,8 +2,9 @@
    A² CAFÉ — Checkout page
    - Renders the order summary from the cart stored by cart.js (localStorage).
    - Validates the customer details form in the browser.
-   - Order submission is intentionally NOT implemented yet: no data leaves
-     this page and no network request is made.
+   - Confirm Order builds a pre-filled WhatsApp click-to-chat message and
+     opens it in a new tab. The customer must press Send in WhatsApp — this
+     page never marks an order as submitted by itself.
    ========================================================================== */
 
 (() => {
@@ -27,6 +28,7 @@
       ? cart.formatINR(amount)
       : `₹${Number(amount || 0).toLocaleString("en-IN")}`;
   const STORAGE_KEY = (cart && cart.storageKey) || "a2_cart_v1";
+  const WHATSAPP = String((window.A2_MENU && window.A2_MENU.whatsapp) || "918143078777").replace(/\D/g, "");
 
   const getSnapshot = () => {
     if (cart && typeof cart.getSnapshot === "function") return cart.getSnapshot();
@@ -92,6 +94,9 @@
   const form = $("#checkoutForm");
   const nameInput = $("#coName", form);
   const phoneInput = $("#coPhone", form);
+  const notesInput = $("#coNotes", form);
+  const addressField = $("[data-co-address-field]", form);
+  const addressInput = $("#coAddress", form);
   const typeInputs = $$('input[name="orderType"]', form);
   const statusEl = $("[data-co-status]", form);
 
@@ -99,6 +104,7 @@
     name: { input: nameInput, error: $("#coNameError", form) },
     orderType: { inputs: typeInputs, error: $("#coOrderTypeError", form) },
     phone: { input: phoneInput, error: $("#coPhoneError", form) },
+    address: { input: addressInput, error: $("#coAddressError", form) },
   };
 
   const MESSAGES = {
@@ -106,7 +112,18 @@
     nameShort: "Please enter at least 2 characters.",
     orderType: "Please choose Home Delivery or Eat at Restaurant.",
     phone: "Please enter a valid 10-digit mobile number.",
+    addressEmpty: "Please enter your delivery address.",
+    addressShort: "Please enter your full address — house/flat, street and area.",
   };
+
+  const normalizePhoneDigits = (raw) => {
+    let digits = String(raw || "").replace(/\D/g, "");
+    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
+    else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
+    return digits;
+  };
+
+  const selectedOrderType = () => (typeInputs.find((el) => el.checked) || {}).value || "";
 
   const validateName = () => {
     const value = nameInput.value.trim();
@@ -117,17 +134,21 @@
 
   const validateOrderType = () => (typeInputs.some((el) => el.checked) ? "" : MESSAGES.orderType);
 
-  const validatePhone = () => {
-    let digits = phoneInput.value.replace(/\D/g, "");
-    if (digits.length === 12 && digits.startsWith("91")) digits = digits.slice(2);
-    else if (digits.length === 11 && digits.startsWith("0")) digits = digits.slice(1);
-    return /^[6-9]\d{9}$/.test(digits) ? "" : MESSAGES.phone;
+  const validatePhone = () => (/^[6-9]\d{9}$/.test(normalizePhoneDigits(phoneInput.value)) ? "" : MESSAGES.phone);
+
+  const validateAddress = () => {
+    if (selectedOrderType() !== "delivery") return "";
+    const value = addressInput.value.trim().replace(/\s+/g, " ");
+    if (!value) return MESSAGES.addressEmpty;
+    if (value.length < 10) return MESSAGES.addressShort;
+    return "";
   };
 
   const validators = {
     name: validateName,
     orderType: validateOrderType,
     phone: validatePhone,
+    address: validateAddress,
   };
 
   const setFieldError = (key, message) => {
@@ -151,8 +172,98 @@
     statusEl.className = `co-status${tone ? ` ${tone}` : ""}`;
   };
 
+  /* ——————————————————————— DELIVERY ADDRESS VISIBILITY ——————————————————————— */
+
+  const syncAddressField = () => {
+    if (!addressField || !addressInput) return;
+    const isDelivery = selectedOrderType() === "delivery";
+    addressField.hidden = !isDelivery;
+    addressInput.required = isDelivery;
+    if (!isDelivery) setFieldError("address", "");
+  };
+
+  /* —————————————————————— WHATSAPP HAND-OFF PANEL —————————————————————— */
+
+  const waPanel = $("[data-co-wa-panel]");
+  const waKicker = $("[data-co-wa-kicker]", waPanel || document);
+  const waTitle = $("[data-co-wa-title]", waPanel || document);
+  const waText = $("[data-co-wa-text]", waPanel || document);
+  const waLink = $("[data-co-wa-link]", waPanel || document);
+  const waLinkLabel = $("[data-co-wa-link-label]", waPanel || document);
+
+  const hideWaPanel = () => {
+    if (!waPanel) return;
+    waPanel.hidden = true;
+    waPanel.classList.remove("is-blocked", "is-opened");
+    if (waLink) waLink.href = "#";
+  };
+
+  const showWaPanel = ({ url, opened }) => {
+    if (!waPanel) return;
+    if (waLink) waLink.href = url;
+    waPanel.classList.toggle("is-opened", opened);
+    waPanel.classList.toggle("is-blocked", !opened);
+    if (waKicker) waKicker.textContent = opened ? "WHATSAPP OPENED" : "WHATSAPP DIDN’T OPEN";
+    if (waTitle) waTitle.textContent = opened ? "ONE LAST STEP" : "TAP TO OPEN WHATSAPP";
+    if (waText) {
+      waText.textContent = opened
+        ? "We’ve opened WhatsApp in a new tab with your order pre-filled. Your order isn’t placed yet — go to WhatsApp and press Send to complete it."
+        : "Your browser didn’t let WhatsApp open automatically. Tap the button below to open WhatsApp with your order pre-filled, then press Send to complete it.";
+    }
+    if (waLinkLabel) waLinkLabel.textContent = opened ? "OPEN WHATSAPP AGAIN" : "OPEN WHATSAPP";
+    waPanel.hidden = false;
+    if (typeof waPanel.focus === "function") waPanel.focus({ preventScroll: true });
+    if (typeof waPanel.scrollIntoView === "function") waPanel.scrollIntoView({ block: "nearest" });
+  };
+
+  const clearStaleOffer = () => {
+    if (waPanel && !waPanel.hidden) {
+      hideWaPanel();
+      setStatus("");
+    }
+  };
+
+  /* ——————————————————————— WHATSAPP ORDER MESSAGE ——————————————————————— */
+
+  const orderTypeLabel = (value) =>
+    value === "delivery" ? "Home Delivery" : value === "dine-in" ? "Eat at Restaurant (Dine-in)" : "";
+
+  const buildWhatsAppMessage = (snapshot, details) => {
+    const rows = snapshot.lines.map((line) => {
+      const name = line.variantLabel ? `${line.name} (${line.variantLabel})` : line.name;
+      return `• ${line.qty} × ${name} — ${formatINR(line.lineTotal)}`;
+    });
+    const messageLines = [
+      "Hi A² Café, I'd like to place an order:",
+      "",
+      "*CUSTOMER DETAILS*",
+      `Name: ${details.name}`,
+      `Phone: +91 ${details.phone}`,
+      `Order type: ${details.orderTypeLabel}`,
+    ];
+    if (details.orderType === "delivery" && details.address) {
+      messageLines.push(`Delivery address: ${details.address}`);
+    }
+    messageLines.push(
+      "",
+      "*ORDER*",
+      ...rows,
+      "",
+      `Total order amount: ${formatINR(snapshot.subtotal)}`
+    );
+    if (details.instructions) {
+      messageLines.push("", "*Special instructions*", details.instructions);
+    }
+    return messageLines.join("\n");
+  };
+
+  const buildWhatsAppUrl = (snapshot, details) =>
+    `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(buildWhatsAppMessage(snapshot, details))}`;
+
   const initForm = () => {
     if (!form) return;
+
+    syncAddressField();
 
     nameInput.addEventListener("blur", () => setFieldError("name", validateName()));
     nameInput.addEventListener("input", () => {
@@ -164,21 +275,37 @@
       if (phoneInput.getAttribute("aria-invalid") === "true") setFieldError("phone", validatePhone());
     });
 
+    if (addressInput) {
+      addressInput.addEventListener("blur", () => {
+        if (selectedOrderType() === "delivery") setFieldError("address", validateAddress());
+      });
+      addressInput.addEventListener("input", () => {
+        if (addressInput.getAttribute("aria-invalid") === "true") setFieldError("address", validateAddress());
+      });
+    }
+
     typeInputs.forEach((input) =>
-      input.addEventListener("change", () => setFieldError("orderType", validateOrderType()))
+      input.addEventListener("change", () => {
+        setFieldError("orderType", validateOrderType());
+        syncAddressField();
+      })
     );
+
+    form.addEventListener("input", clearStaleOffer);
+    form.addEventListener("change", clearStaleOffer);
 
     form.addEventListener("submit", (event) => {
       event.preventDefault();
 
       let firstInvalid = null;
-      ["name", "orderType", "phone"].forEach((key) => {
+      ["name", "orderType", "phone", "address"].forEach((key) => {
         const message = validators[key]();
         setFieldError(key, message);
         if (message && !firstInvalid) firstInvalid = key;
       });
 
       if (firstInvalid) {
+        hideWaPanel();
         const field = fields[firstInvalid];
         const target = field.input || (field.inputs && field.inputs[0]);
         if (target && typeof target.focus === "function") target.focus();
@@ -188,12 +315,51 @@
 
       const snapshot = getSnapshot();
       if (!snapshot.lines.length) {
+        hideWaPanel();
         setStatus("Your cart is empty — add something from the menu before placing an order.", "is-warn");
         return;
       }
 
-      /* Order submission is intentionally not implemented yet. */
-      setStatus("Your details look good. Order submission isn’t enabled yet, so nothing has been sent.", "is-info");
+      const type = selectedOrderType();
+      const details = {
+        name: nameInput.value.trim().replace(/\s+/g, " "),
+        orderType: type,
+        orderTypeLabel: orderTypeLabel(type),
+        phone: normalizePhoneDigits(phoneInput.value),
+        address: type === "delivery" && addressInput ? addressInput.value.trim() : "",
+        instructions: notesInput ? notesInput.value.trim() : "",
+      };
+
+      const url = buildWhatsAppUrl(snapshot, details);
+
+      let opened = null;
+      try {
+        opened = window.open(url, "_blank");
+      } catch (err) {
+        opened = null;
+      }
+      if (opened) {
+        try {
+          opened.opener = null;
+        } catch (err) {
+          /* cross-origin opener cleanup is best effort */
+        }
+      }
+
+      const didOpen = Boolean(opened);
+      showWaPanel({ url, opened: didOpen });
+
+      if (didOpen) {
+        setStatus(
+          "WhatsApp opened in a new tab with your order pre-filled. Your order is not confirmed until you press Send in WhatsApp.",
+          "is-info"
+        );
+      } else {
+        setStatus(
+          "WhatsApp didn’t open automatically, so your order has not been sent. Use the WhatsApp button below, then press Send to complete your order.",
+          "is-warn"
+        );
+      }
     });
   };
 

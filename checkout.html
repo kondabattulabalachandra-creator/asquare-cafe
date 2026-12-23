@@ -155,6 +155,14 @@
                 <p class="co-error" id="coPhoneError" role="alert" hidden></p>
               </div>
 
+              <!-- Delivery Address (only when Home Delivery is selected) -->
+              <div class="co-field co-field--address" data-co-address-field hidden>
+                <label class="co-label" for="coAddress">Delivery Address <span class="co-req" aria-hidden="true">*</span></label>
+                <textarea class="co-textarea co-textarea--address" id="coAddress" name="address" rows="3" maxlength="300" placeholder="House / flat number, street, landmark, area, pincode" aria-describedby="coAddressHint coAddressError"></textarea>
+                <p class="co-hint" id="coAddressHint">Where should we deliver your order?</p>
+                <p class="co-error" id="coAddressError" role="alert" hidden></p>
+              </div>
+
               <!-- 4. Cafe Experience / Special Instructions -->
               <div class="co-field">
                 <label class="co-label" for="coNotes">Cafe Experience / Special Instructions <span class="co-optional">Optional</span></label>
@@ -163,12 +171,23 @@
               </div>
 
               <div class="co-actions">
-                <button class="btn btn-gold co-submit" type="submit">PLACE ORDER <span class="arrow" aria-hidden="true">→</span></button>
+                <button class="btn btn-gold co-submit" type="submit">CONFIRM ORDER <span class="arrow" aria-hidden="true">↗</span></button>
                 <a class="co-back" href="menu.html">← Back to menu</a>
                 <p class="co-status" data-co-status role="status" aria-live="polite"></p>
-                <p class="co-form-note">Order submission is not enabled yet — no details are sent from this page.</p>
+                <p class="co-form-note">Confirm Order opens WhatsApp with your details and order pre-filled. Your order is only confirmed once you press Send in WhatsApp.</p>
               </div>
             </form>
+
+            <!-- WhatsApp hand-off panel (shown after Confirm Order) -->
+            <div class="co-wa-panel" data-co-wa-panel hidden tabindex="-1" role="region" aria-live="polite" aria-label="Complete your order on WhatsApp">
+              <p class="co-wa-kicker" data-co-wa-kicker></p>
+              <h3 class="co-wa-title" data-co-wa-title></h3>
+              <p class="co-wa-text" data-co-wa-text></p>
+              <p class="co-wa-warn">Your order is not confirmed yet — press <strong>Send</strong> in WhatsApp to complete it.</p>
+              <div class="co-wa-actions">
+                <a class="btn btn-gold co-wa-link" data-co-wa-link href="#" target="_blank" rel="noopener noreferrer"><span data-co-wa-link-label>OPEN WHATSAPP</span> <span aria-hidden="true">↗</span></a>
+              </div>
+            </div>
           </section>
 
           <aside class="co-summary" aria-labelledby="coSummaryTitle">
