@@ -1,0 +1,230 @@
+<!doctype html>
+<html lang="en" class="js">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#050505">
+  <title>Checkout — A² CAFÉ · Kapra, Hyderabad</title>
+  <meta name="description" content="Complete your A² Café order — share your name, order type and phone number, plus any special instructions for the kitchen.">
+  <meta property="og:title" content="Checkout — A² CAFÉ">
+  <meta property="og:description" content="A few quick details and your A² Café order is ready.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="assets/photos/food-wrap.webp">
+  <link rel="icon" href="assets/favicon.png" type="image/png" sizes="128x128">
+  <link rel="preload" href="assets/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="preload" href="assets/fonts/manrope-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="assets/fonts/fonts.css">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="checkout.css">
+  <script>document.documentElement.classList.add('js')</script>
+</head>
+
+<body class="checkout-page" data-a2-cart-ui="off">
+  <a class="skip-link" href="#main">Skip to content</a>
+  <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
+  <div class="grain" aria-hidden="true"></div>
+
+  <header class="site-header" id="siteHeader">
+    <a class="brand" href="index.html" aria-label="A² Café home">
+      <img class="brand-logo" src="assets/images/a2-cafe-logo.png" alt="A² Café · Kapra, Hyderabad" width="96" height="64">
+    </a>
+
+    <nav class="primary-nav" aria-label="Primary navigation">
+      <a href="index.html#experience">EXPERIENCE</a>
+      <a href="menu.html">MENU</a>
+      <a href="index.html#story">OUR STORY</a>
+      <a href="index.html#gallery">GALLERY</a>
+      <a class="hall-nav-link" href="banquet-hall.html">BANQUET HALL</a>
+    </nav>
+
+    <a class="visit-cta" href="index.html#visit"><span class="status-dot" aria-hidden="true"></span> VISIT A² <span class="arrow" aria-hidden="true">↗</span></a>
+
+    <button class="nav-toggle" id="navToggle" aria-label="Open navigation" aria-expanded="false" aria-controls="mobileMenu">
+      <span></span><span></span><span></span>
+    </button>
+  </header>
+
+  <div class="mobile-menu" id="mobileMenu" aria-hidden="true">
+    <div class="mobile-menu-main">
+      <p class="micro champagne">A² CAFÉ · HYDERABAD</p>
+      <nav aria-label="Mobile navigation">
+        <a href="index.html#experience"><span>01</span> EXPERIENCE</a>
+        <a href="menu.html"><span>02</span> MENU</a>
+        <a href="index.html#story"><span>03</span> OUR STORY</a>
+        <a href="index.html#gallery"><span>04</span> GALLERY</a>
+        <a href="index.html#visit"><span>05</span> VISIT A²</a>
+        <a href="banquet-hall.html"><span>06</span> BANQUET HALL</a>
+      </nav>
+      <div class="mobile-menu-foot">
+        <p>2nd Floor, SR Towers<br>Hi-Tension Road, Kapra<br>Hyderabad 500094</p>
+        <div class="mobile-menu-actions">
+          <a class="btn btn-gold" href="index.html#visit">PLAN YOUR VISIT <span>↗</span></a>
+          <a class="mobile-menu-social" href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">GOOGLE PROFILE <span>↗</span></a>
+        </div>
+      </div>
+    </div>
+    <figure class="mobile-menu-image">
+      <img src="assets/photos/interior-neon.webp" alt="The green interior of A² Café at night" width="1800" height="1350" loading="lazy" decoding="async">
+      <figcaption>THE GREEN ROOM · A²</figcaption>
+    </figure>
+  </div>
+
+  <main id="main">
+    <!-- CHECKOUT HERO -->
+    <section class="co-hero" id="top">
+      <div class="co-hero-inner">
+        <p class="eyebrow eyebrow-light"><span class="rule"></span> CHECKOUT / ALMOST THERE</p>
+        <h1 class="co-hero-title">ONE LAST<br><em>STEP.</em></h1>
+        <p class="co-hero-lead">Tell us who you are and how you’d like your order. A few quick details and your A² favourites are good to go.</p>
+        <nav class="co-steps" aria-label="Checkout progress">
+          <a class="is-done" href="menu.html"><span>01</span> MENU</a>
+          <span class="co-step-sep" aria-hidden="true">—</span>
+          <span class="is-done"><span>02</span> CART</span>
+          <span class="co-step-sep" aria-hidden="true">—</span>
+          <span class="is-current" aria-current="step"><span>03</span> DETAILS</span>
+        </nav>
+      </div>
+    </section>
+
+    <!-- CHECKOUT FORM + ORDER SUMMARY -->
+    <section class="co-section">
+      <div class="co-shell">
+        <div class="co-grid">
+
+          <section class="co-card" aria-labelledby="coFormTitle">
+            <header class="co-card-head">
+              <p class="co-kicker">CUSTOMER DETAILS</p>
+              <h2 class="co-card-title" id="coFormTitle">YOUR DETAILS</h2>
+              <p class="co-card-lead">Fields marked <span class="co-req">*</span> are required.</p>
+            </header>
+
+            <form class="co-form" id="checkoutForm" novalidate>
+              <!-- 1. Customer Name -->
+              <div class="co-field">
+                <label class="co-label" for="coName">Customer Name <span class="co-req" aria-hidden="true">*</span></label>
+                <input class="co-input" id="coName" name="name" type="text" autocomplete="name" required maxlength="80" placeholder="Your full name" aria-describedby="coNameError">
+                <p class="co-error" id="coNameError" role="alert" hidden></p>
+              </div>
+
+              <!-- 2. Order Type -->
+              <fieldset class="co-field co-field--choice">
+                <legend class="co-label">Order Type <span class="co-req" aria-hidden="true">*</span></legend>
+                <div class="co-order-types">
+                  <label class="co-type">
+                    <input type="radio" name="orderType" value="delivery" required aria-describedby="coOrderTypeError">
+                    <span class="co-type-card">
+                      <span class="co-type-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M3 10.5 12 4l9 6.5"/><path d="M5.5 9.5V20h13V9.5"/><path d="M9.5 20v-5.5h5V20"/></svg>
+                      </span>
+                      <span class="co-type-text">
+                        <strong>Home Delivery</strong>
+                        <small>Delivered to your doorstep</small>
+                      </span>
+                      <span class="co-type-check" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                      </span>
+                    </span>
+                  </label>
+                  <label class="co-type">
+                    <input type="radio" name="orderType" value="dine-in" required aria-describedby="coOrderTypeError">
+                    <span class="co-type-card">
+                      <span class="co-type-icon" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3v7a2 2 0 0 0 4 0V3"/><path d="M9 10v11"/><path d="M16 3c-1.5 1.6-2 3.6-2 6 0 1.5.7 2.5 2 2.5V21"/></svg>
+                      </span>
+                      <span class="co-type-text">
+                        <strong>Eat at Restaurant</strong>
+                        <small>Dine-in at A² Café, Kapra</small>
+                      </span>
+                      <span class="co-type-check" aria-hidden="true">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg>
+                      </span>
+                    </span>
+                  </label>
+                </div>
+                <p class="co-error" id="coOrderTypeError" role="alert" hidden></p>
+              </fieldset>
+
+              <!-- 3. Phone Number -->
+              <div class="co-field">
+                <label class="co-label" for="coPhone">Phone Number <span class="co-req" aria-hidden="true">*</span></label>
+                <div class="co-phone-wrap">
+                  <span class="co-phone-prefix" aria-hidden="true">+91</span>
+                  <input class="co-input co-phone-input" id="coPhone" name="phone" type="tel" inputmode="numeric" autocomplete="tel" required maxlength="15" placeholder="10-digit mobile number" aria-describedby="coPhoneHint coPhoneError">
+                </div>
+                <p class="co-hint" id="coPhoneHint">We’ll only call if we need to confirm your order.</p>
+                <p class="co-error" id="coPhoneError" role="alert" hidden></p>
+              </div>
+
+              <!-- 4. Cafe Experience / Special Instructions -->
+              <div class="co-field">
+                <label class="co-label" for="coNotes">Cafe Experience / Special Instructions <span class="co-optional">Optional</span></label>
+                <textarea class="co-textarea" id="coNotes" name="instructions" rows="4" maxlength="500" placeholder="Anything you’d like us to know? Spice level, allergies, a table request…" aria-describedby="coNotesHint"></textarea>
+                <p class="co-hint" id="coNotesHint">Optional — share anything that would make your A² experience better.</p>
+              </div>
+
+              <div class="co-actions">
+                <button class="btn btn-gold co-submit" type="submit">PLACE ORDER <span class="arrow" aria-hidden="true">→</span></button>
+                <a class="co-back" href="menu.html">← Back to menu</a>
+                <p class="co-status" data-co-status role="status" aria-live="polite"></p>
+                <p class="co-form-note">Order submission is not enabled yet — no details are sent from this page.</p>
+              </div>
+            </form>
+          </section>
+
+          <aside class="co-summary" aria-labelledby="coSummaryTitle">
+            <div class="co-summary-head">
+              <div>
+                <p class="co-kicker co-kicker--light">YOUR ORDER</p>
+                <h2 class="co-summary-title" id="coSummaryTitle">ORDER SUMMARY</h2>
+              </div>
+              <span class="co-summary-count" data-co-count aria-label="Items in cart">0</span>
+            </div>
+            <div data-co-summary>
+              <div class="co-summary-empty">
+                <span class="co-empty-mark" aria-hidden="true">A²</span>
+                <h3>Your cart is empty</h3>
+                <p>Add something delicious from the menu, then come back here to check out.</p>
+                <a class="co-empty-link" href="menu.html">BROWSE THE MENU</a>
+              </div>
+            </div>
+          </aside>
+
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="footer-top">
+      <div class="footer-brand">
+        <a class="brand footer-brand-link" href="index.html" aria-label="A² Café home">
+          <img class="brand-logo" src="assets/images/a2-cafe-logo.png" alt="" aria-hidden="true" width="72" height="48">
+          <span class="brand-meta"><span class="brand-name">CAFÉ</span><span class="brand-loc">KAPRA · HYDERABAD</span></span>
+        </a>
+        <p>Good people.<br>Good food.<br><em>Better moments.</em></p>
+      </div>
+      <div class="footer-nav">
+        <div><span class="micro champagne">EXPLORE</span><a href="index.html#experience">Experience</a><a href="menu.html">Menu</a><a href="index.html#gallery">Gallery</a></div>
+        <div><span class="micro champagne">FIND US</span><a href="index.html#visit">Visit A²</a><a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">Google Business Profile</a><a href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener">Get directions</a></div>
+      </div>
+    </div>
+    <div class="footer-word" aria-hidden="true">A<sup>2</sup> CAFÉ</div>
+    <div class="footer-bottom">
+      <span>© <span id="year"></span> A² CAFÉ · KAPRA, HYDERABAD</span>
+      <span class="footer-note">GOOD PEOPLE · GOOD FOOD · BETTER MOMENTS</span>
+      <a class="footer-social-link" href="https://www.instagram.com/asquarecafe7?bqrl=MmN4c3dlaXhnczNj" target="_blank" rel="noopener noreferrer" aria-label="Follow A² Café on Instagram"><img src="assets/images/instagram-logo.svg" alt="" aria-hidden="true" width="20" height="20"></a>
+      <a href="#top">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <a class="whatsapp-float" href="https://wa.me/918143078777?text=Hi%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
+    <img src="assets/images/whatsapp-logo.svg" alt="" aria-hidden="true" width="34" height="34">
+  </a>
+
+  <script src="script.js" defer></script>
+  <script src="menu-data.js" defer></script>
+  <script src="cart.js" defer></script>
+  <script src="checkout.js" defer></script>
+</body>
+
+</html>

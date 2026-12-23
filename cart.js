@@ -357,7 +357,7 @@
       `<div class="a2-cart-foot">` +
       `<div class="a2-cart-subtotal"><span>TOTAL ORDER AMOUNT</span><strong data-a2-drawer-subtotal>₹0</strong></div>` +
       `<p class="a2-cart-note">Checkout continues with A² Café on WhatsApp, where availability and delivery or dine-in details are confirmed.</p>` +
-      `<a class="a2-cart-primary is-disabled" data-a2-whatsapp href="#" aria-disabled="true" tabindex="-1" target="_blank" rel="noopener noreferrer">PROCEED TO CHECKOUT <span aria-hidden="true">↗</span></a>` +
+      `<a class="a2-cart-primary" data-a2-checkout href="checkout.html">PROCEED TO CHECKOUT <span aria-hidden="true">→</span></a>` +
       `<button class="a2-cart-continue" type="button" data-a2-close-cart>CONTINUE BROWSING</button>` +
       `</div>`;
 
@@ -392,7 +392,7 @@
     itemsEl = $("[data-a2-items]", drawer);
     drawerCount = $("[data-a2-drawer-count]", drawer);
     drawerSubtotal = $("[data-a2-drawer-subtotal]", drawer);
-    primaryLink = $("[data-a2-whatsapp]", drawer);
+    primaryLink = $("[data-a2-checkout]", drawer);
     pickerTitle = $("#a2PickerTitle", picker);
     pickerBody = $("[data-a2-picker-body]", picker);
   };
@@ -452,20 +452,7 @@
     if (itemsEl) {
       itemsEl.innerHTML = snapshot.lines.length ? snapshot.lines.map(lineHTML).join("") : emptyHTML;
     }
-    if (primaryLink) {
-      const url = buildWhatsAppUrl(snapshot);
-      if (url) {
-        primaryLink.href = url;
-        primaryLink.classList.remove("is-disabled");
-        primaryLink.removeAttribute("aria-disabled");
-        primaryLink.tabIndex = 0;
-      } else {
-        primaryLink.href = "#";
-        primaryLink.classList.add("is-disabled");
-        primaryLink.setAttribute("aria-disabled", "true");
-        primaryLink.tabIndex = -1;
-      }
-    }
+    if (primaryLink) primaryLink.tabIndex = snapshot.lines.length ? 0 : -1;
     renderDock(snapshot);
   };
 
@@ -668,6 +655,13 @@
 
   const onReady = () => {
     lines = load();
+    if (document.body.dataset.a2CartUi === "off") {
+      window.addEventListener("storage", (event) => {
+        if (event.key !== STORAGE_KEY) return;
+        lines = load();
+      });
+      return;
+    }
     decorateRows();
     buildChrome();
     persist();
@@ -687,11 +681,6 @@
     document.addEventListener("click", (event) => {
       const target = event.target instanceof Element ? event.target : null;
       if (!target) return;
-
-      if (target.closest("[data-a2-whatsapp]")) {
-        if (target.closest("[data-a2-whatsapp]").classList.contains("is-disabled")) event.preventDefault();
-        return;
-      }
 
       const openBtn = target.closest("[data-a2-open-cart]");
       if (openBtn) {
