@@ -227,78 +227,97 @@
     ],
   };
 
-  const tabs = $$(".menu-tab");
   const menuGrid = $("#menuGrid");
 
   const itemImage = (name, category) => {
     const n = name.toLowerCase();
-    if (category === "sandwiches") return "assets/photos/menu-card-sandwich.webp";
-    if (category === "rice") return "assets/photos/menu-card-rice.webp";
-    if (category === "pizzas") return "assets/photos/menu-card-pizza.webp";
-    if (n.includes("burger")) return "assets/photos/food-burger.webp";
-    if (n.includes("pizza")) return "assets/photos/food-pasta-red.webp";
-    if (n.includes("noodle")) return "assets/photos/food-pasta.webp";
-    if (n.includes("rice")) return "assets/photos/menu-card-rice.webp";
-    if (n.includes("sandwich") || n.includes("club")) return "assets/photos/menu-card-sandwich.webp";
-    if (
-      n.includes("chicken") ||
-      n.includes("wings") ||
-      n.includes("strips") ||
-      n.includes("nugget") ||
-      n.includes("tender") ||
-      n.includes("fish")
-    )
+    if (category === "small-plates") {
+      if (n.includes("nugget")) return "assets/photos/food-chicken.webp";
+      if (n.includes("strips") || n.includes("tender")) return "assets/photos/food-chicken.webp";
+      if (n.includes("wings")) return "assets/photos/food-chicken.webp";
+      if (n.includes("fish")) return "assets/photos/food-chicken.webp";
+      if (n.includes("fries")) return "assets/photos/food-chicken.webp";
+      if (n.includes("platter")) return "assets/photos/food-pasta.webp";
+      if (n.includes("egg")) return "assets/photos/food-pasta.webp";
       return "assets/photos/food-chicken.webp";
+    }
+    if (category === "pizzas") {
+      if (n.includes("margherita")) return "assets/photos/food-pasta-red.webp";
+      if (n.includes("paneer")) return "assets/photos/food-pasta-red.webp";
+      if (n.includes("bbq")) return "assets/photos/food-pasta-red.webp";
+      if (n.includes("pepperoni")) return "assets/photos/food-pasta-red.webp";
+      if (n.includes("prawn")) return "assets/photos/food-pasta-red.webp";
+      if (n.includes("onion") || n.includes("mushroom")) return "assets/photos/food-pasta-red.webp";
+      return "assets/photos/menu-card-pizza.webp";
+    }
+    if (category === "rice") {
+      if (n.includes("noodle")) return "assets/photos/food-pasta.webp";
+      if (n.includes("rice")) return "assets/photos/menu-card-rice.webp";
+      if (n.includes("curd")) return "assets/photos/menu-card-rice.webp";
+      if (n.includes("gravy") || n.includes("manchurian")) return "assets/photos/food-pasta.webp";
+      return "assets/photos/menu-card-rice.webp";
+    }
+    if (category === "sandwiches") {
+      if (n.includes("club")) return "assets/photos/menu-card-sandwich.webp";
+      if (n.includes("egg")) return "assets/photos/menu-card-sandwich.webp";
+      if (n.includes("corn")) return "assets/photos/menu-card-sandwich.webp";
+      if (n.includes("paneer") || n.includes("tikka")) return "assets/photos/menu-card-sandwich.webp";
+      return "assets/photos/menu-card-sandwich.webp";
+    }
     return "assets/photos/food-pasta.webp";
   };
 
   const dietLabel = (d) => (d === "veg" ? "VEG" : d === "egg" ? "EGG" : "NON-VEG");
 
-  const renderMenu = (key, tab) => {
-    const data = menuData[key];
-    const list = items[key] || [];
-    if (!data || !menuGrid) return;
+  const renderAllMenu = () => {
+    if (!menuGrid) return;
 
-    tabs.forEach((t) => {
-      const active = t === tab;
-      t.classList.toggle("is-active", active);
-      t.setAttribute("aria-selected", String(active));
-      t.setAttribute("tabindex", active ? "0" : "-1");
+    const order = ["small-plates", "pizzas", "rice", "sandwiches"];
+    const categoryTitles = {
+      "small-plates": "SMALL PLATES",
+      "pizzas": "PIZZAS",
+      "rice": "RICE & NOODLES",
+      "sandwiches": "SANDWICHES",
+    };
+
+    let html = "";
+
+    order.forEach((key) => {
+      const data = menuData[key];
+      const list = items[key] || [];
+      if (!data || list.length === 0) return;
+
+      html += `
+      <div class="menu-category">
+        <h3 class="menu-category-title">${categoryTitles[key]}</h3>
+        <div class="menu-grid-row">
+      `;
+
+      list.forEach((item) => {
+        html += `
+          <article class="menu-card">
+            <div class="menu-card-img">
+              <img src="${itemImage(item.name, key)}" alt="${item.name}" width="900" height="900" loading="lazy" decoding="async">
+              <span class="menu-card-badge">${dietLabel(item.diet)}</span>
+            </div>
+            <div class="menu-card-body">
+              <span class="menu-card-name">${item.name}</span>
+              <div class="menu-card-footer">
+                <span class="menu-card-price">${item.price}</span>
+                <button class="menu-card-add">+ ADD</button>
+              </div>
+            </div>
+          </article>
+        `;
+      });
+
+      html += `</div></div>`;
     });
 
-    menuGrid.innerHTML = list
-      .map(
-        (item) => `
-      <article class="menu-card">
-        <div class="menu-card-img">
-          <img src="${itemImage(item.name, key)}" alt="${item.name}" width="900" height="900" loading="lazy" decoding="async">
-          <span class="menu-card-badge">${dietLabel(item.diet)}</span>
-        </div>
-        <div class="menu-card-body">
-          <span class="menu-card-cat">${data.title}</span>
-          <h3 class="menu-card-name">${item.name}</h3>
-          <div class="menu-card-footer">
-            <span class="menu-card-price">${item.price}</span>
-            <button class="menu-card-add">+ ADD</button>
-          </div>
-        </div>
-      </article>`
-      )
-      .join("");
+    menuGrid.innerHTML = html;
   };
 
-  tabs.forEach((tab, index) => {
-    tab.addEventListener("click", () => renderMenu(tab.dataset.category, tab));
-    tab.addEventListener("keydown", (e) => {
-      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
-      e.preventDefault();
-      const next = tabs[(index + (e.key === "ArrowRight" ? 1 : -1) + tabs.length) % tabs.length];
-      next.focus();
-      next.click();
-    });
-  });
-
-  if (tabs.length) renderMenu("small-plates", tabs[0]);
+  renderAllMenu();
 
   /* ————————————————————————————— 360 TOUR ————————————————————————————— */
 
