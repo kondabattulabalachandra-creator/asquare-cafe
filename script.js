@@ -399,9 +399,16 @@
       e.preventDefault();
       hallTourLastFocus = e.currentTarget;
     }
+    const hallTourLoading = $(".hall-tour-loading", hallTourModal);
+    if (hallTourLoading) hallTourLoading.classList.remove("is-hidden");
     hallTourModal.classList.add("is-open");
     hallTourModal.setAttribute("aria-hidden", "false");
     document.body.classList.add("locked");
+    const onHallLoad = () => {
+      if (hallTourLoading) hallTourLoading.classList.add("is-hidden");
+      hallTourFrame.removeEventListener("load", onHallLoad);
+    };
+    hallTourFrame.addEventListener("load", onHallLoad);
     if (hallTourFrame.dataset.src) hallTourFrame.src = hallTourFrame.dataset.src;
     window.requestAnimationFrame(() => {
       const closeBtn = $("[data-close-hall-tour]", hallTourModal);
@@ -415,6 +422,8 @@
     hallTourModal.setAttribute("aria-hidden", "true");
     document.body.classList.remove("locked");
     if (hallTourFrame) hallTourFrame.src = "about:blank";
+    const hallTourLoading = $(".hall-tour-loading", hallTourModal);
+    if (hallTourLoading) hallTourLoading.classList.add("is-hidden");
     if (hallTourLastFocus) {
       hallTourLastFocus.focus({ preventScroll: true });
       hallTourLastFocus = null;
