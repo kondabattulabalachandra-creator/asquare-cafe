@@ -233,7 +233,7 @@
 
   const categoryImages = {
     "small-plates": "assets/photos/food-chicken.webp",
-    "pizzas": "assets/photos/food-pasta-red.webp",
+    "pizzas": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&h=800&q=80",
     "fried-rice": "https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
     "noodles": "assets/photos/food-pasta.webp",
     "veg-sandwiches": "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=800&h=800&q=80",
