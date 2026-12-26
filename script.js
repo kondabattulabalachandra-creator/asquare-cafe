@@ -230,13 +230,16 @@
   const tabs = $$(".menu-tab");
   const menuGrid = $("#menuGrid");
 
-  const itemImage = (name) => {
+  const itemImage = (name, category) => {
     const n = name.toLowerCase();
+    if (category === "sandwiches") return "assets/photos/menu-card-sandwich.webp";
+    if (category === "rice") return "assets/photos/menu-card-rice.webp";
+    if (category === "pizzas") return "assets/photos/menu-card-pizza.webp";
     if (n.includes("burger")) return "assets/photos/food-burger.webp";
     if (n.includes("pizza")) return "assets/photos/food-pasta-red.webp";
     if (n.includes("noodle")) return "assets/photos/food-pasta.webp";
-    if (n.includes("rice")) return "assets/photos/food-wrap.webp";
-    if (n.includes("sandwich") || n.includes("club")) return "assets/photos/food-wrap.webp";
+    if (n.includes("rice")) return "assets/photos/menu-card-rice.webp";
+    if (n.includes("sandwich") || n.includes("club")) return "assets/photos/menu-card-sandwich.webp";
     if (
       n.includes("chicken") ||
       n.includes("wings") ||
@@ -268,7 +271,7 @@
         (item) => `
       <article class="menu-card">
         <div class="menu-card-img">
-          <img src="${itemImage(item.name)}" alt="${item.name}" width="900" height="900" loading="lazy" decoding="async">
+          <img src="${itemImage(item.name, key)}" alt="${item.name}" width="900" height="900" loading="lazy" decoding="async">
           <span class="menu-card-badge">${dietLabel(item.diet)}</span>
         </div>
         <div class="menu-card-body">
