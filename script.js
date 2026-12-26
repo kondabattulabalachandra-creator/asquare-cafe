@@ -238,6 +238,13 @@
     "sandwiches": "assets/photos/food-wrap.webp",
   };
 
+  const categoryLinks = {
+    "small-plates": "menu.html#small-plates",
+    "pizzas": "menu.html#pizzas",
+    "rice": "menu.html#rice-noodles",
+    "sandwiches": "menu.html#sandwiches",
+  };
+
   const categoryTitles = {
     "small-plates": "SMALL PLATES",
     "pizzas": "PIZZAS",
@@ -253,34 +260,20 @@
 
     order.forEach((key) => {
       const data = menuData[key];
-      const list = items[key] || [];
-      if (!data || list.length === 0) return;
+      if (!data) return;
 
       html += `
-      <div class="menu-category">
-        <div class="menu-category-head">
-          <img src="${categoryImages[key]}" alt="${categoryTitles[key]}" width="1200" height="800" loading="lazy" decoding="async">
-          <div class="menu-category-title-wrap">
-            <h3 class="menu-category-title">${categoryTitles[key]}</h3>
-            <span class="menu-category-count">${list.length} items</span>
+      <a class="menu-category-link" href="${categoryLinks[key]}">
+        <div class="menu-category">
+          <div class="menu-category-head">
+            <img src="${categoryImages[key]}" alt="${categoryTitles[key]}" width="1200" height="800" loading="lazy" decoding="async">
+            <div class="menu-category-title-wrap">
+              <h3 class="menu-category-title">${categoryTitles[key]}</h3>
+              <span class="menu-category-arrow">VIEW ALL &rarr;</span>
+            </div>
           </div>
         </div>
-        <div class="menu-dish-list">
-      `;
-
-      list.forEach((item) => {
-        html += `
-          <div class="menu-dish-item">
-            <span class="menu-dish-badge">${dietLabel(item.diet)}</span>
-            <span class="menu-dish-name">${item.name}</span>
-            <span class="menu-dish-price">${item.price}</span>
-            <button class="menu-dish-add">+ ADD</button>
-          </div>
-        `;
-      });
-
-      html += `        </div>
-      </div>
+      </a>
       `;
     });
 
