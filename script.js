@@ -170,84 +170,91 @@
     "small-plates": {
       title: "SMALL PLATES",
       note: "Bites for the table — made to share, or not.",
-      badge: "FROM THE A² KITCHEN",
-      caption: "THE A² TABLE · 01",
       image: "assets/photos/food-chicken.webp",
-      alt: "A dish from the A² Café kitchen",
-      items: [
-        { name: "Chicken Nuggets", price: "₹349", diet: "nonveg" },
-        { name: "Crispy Chicken Strips", price: "₹349", diet: "nonveg" },
-        { name: "Chicken Wings / Drums", price: "₹379", diet: "nonveg" },
-        { name: "Mexican Cheesy Chicken Fries", price: "₹399", diet: "nonveg" },
-        { name: "Chicken Tender", price: "₹399", diet: "nonveg" },
-        { name: "Fish & Chips", price: "₹399", diet: "nonveg" },
-      ],
     },
     pizzas: {
       title: "PIZZAS",
       note: "From the oven — classic combinations and a crust worth finishing.",
-      badge: "FROM THE PRINTED MENU",
-      caption: "THE PRINTED MENU · PAGE 02",
-      image: "assets/photos/menu-card-pizza.webp",
-      alt: "The printed A² Café menu page for pizzas",
-      items: [
-        { name: "Margherita Pizza", price: "₹349", diet: "veg" },
-        { name: "Onion Mushroom Pizza", price: "₹379", diet: "veg" },
-        { name: "Paneer Tikka Pizza", price: "₹399", diet: "veg" },
-        { name: "BBQ Chicken Pizza", price: "₹399", diet: "nonveg" },
-        { name: "Chicken Pepperoni Pizza", price: "₹449", diet: "nonveg" },
-        { name: "Prawn’s Pizza", price: "₹449", diet: "nonveg" },
-      ],
+      image: "assets/photos/food-pasta-red.webp",
     },
     rice: {
       title: "RICE & NOODLES",
       note: "Wok-tossed comfort, with veg, paneer, egg, chicken or mix.",
-      badge: "FROM THE PRINTED MENU",
-      caption: "THE PRINTED MENU · PAGE 08",
       image: "assets/photos/menu-card-rice.webp",
-      alt: "The printed A² Café menu page for rice and noodles",
-      items: [
-        { name: "Veg Fried Rice", price: "₹229", diet: "veg" },
-        { name: "Schezwan Rice", price: "₹249", diet: "veg" },
-        { name: "Hakka Noodles", price: "₹249", diet: "veg" },
-        { name: "Curd Rice", price: "₹279", diet: "veg" },
-        { name: "Chicken Fried Rice", price: "₹299", diet: "nonveg" },
-        { name: "Chilli Garlic Noodles", price: "₹279", diet: "veg" },
-      ],
     },
     sandwiches: {
       title: "SANDWICHES",
       note: "Generous filling, good bread — no need for cutlery.",
-      badge: "FROM THE A² KITCHEN",
-      caption: "THE A² TABLE · 04",
       image: "assets/photos/food-wrap.webp",
-      alt: "A wrap from the A² Café kitchen",
-      items: [
-        { name: "Veg Club Sandwich", price: "₹279", diet: "veg" },
-        { name: "Corn Cheese Sandwich", price: "₹299", diet: "veg" },
-        { name: "Egg & Mayo Sandwich", price: "₹299", diet: "egg" },
-        { name: "Chicken Club Sandwich", price: "₹349", diet: "nonveg" },
-        { name: "Peri Peri Chicken Sandwich", price: "₹349", diet: "nonveg" },
-        { name: "BBQ Chicken Sandwich", price: "₹349", diet: "nonveg" },
-      ],
     },
   };
 
+  const items = {
+    "small-plates": [
+      { name: "Chicken Nuggets", price: "₹349", diet: "nonveg" },
+      { name: "Crispy Chicken Strips", price: "₹349", diet: "nonveg" },
+      { name: "Chicken Wings / Drums", price: "₹379", diet: "nonveg" },
+      { name: "Mexican Cheesy Chicken Fries", price: "₹399", diet: "nonveg" },
+      { name: "Chicken Tender", price: "₹399", diet: "nonveg" },
+      { name: "Fish & Chips", price: "₹399", diet: "nonveg" },
+      { name: "Veg Platter", price: "₹699", diet: "veg" },
+    ],
+    pizzas: [
+      { name: "Margherita Pizza", price: "₹349", diet: "veg" },
+      { name: "Onion Mushroom Pizza", price: "₹379", diet: "veg" },
+      { name: "Paneer Tikka Pizza", price: "₹399", diet: "veg" },
+      { name: "BBQ Chicken Pizza", price: "₹399", diet: "nonveg" },
+      { name: "Chicken Pepperoni Pizza", price: "₹449", diet: "nonveg" },
+      { name: "Prawn's Pizza", price: "₹449", diet: "nonveg" },
+    ],
+    rice: [
+      { name: "Veg Fried Rice", price: "₹229", diet: "veg" },
+      { name: "Schezwan Rice", price: "₹249", diet: "veg" },
+      { name: "Hakka Noodles", price: "₹249", diet: "veg" },
+      { name: "Schezwan Noodles", price: "₹249", diet: "veg" },
+      { name: "Chilli Garlic Noodles", price: "₹279", diet: "veg" },
+      { name: "Curd Rice", price: "₹279", diet: "veg" },
+      { name: "Chicken Fried Rice", price: "₹299", diet: "nonveg" },
+      { name: "Manchurian Gravy", price: "₹279", diet: "veg" },
+    ],
+    sandwiches: [
+      { name: "Veg Club Sandwich", price: "₹279", diet: "veg" },
+      { name: "Corn Cheese Sandwich", price: "₹299", diet: "veg" },
+      { name: "Egg & Mayo Sandwich", price: "₹299", diet: "egg" },
+      { name: "Chicken Club Sandwich", price: "₹349", diet: "nonveg" },
+      { name: "Peri Peri Chicken Sandwich", price: "₹349", diet: "nonveg" },
+      { name: "BBQ Chicken Sandwich", price: "₹349", diet: "nonveg" },
+    ],
+  };
+
   const tabs = $$(".menu-tab");
-  const menuPanel = $("#menuPanel");
-  const menuList = $("#menuList");
-  const menuTitle = $("#menuTitle");
-  const menuNote = $("#menuNote");
-  const menuCount = $("#menuCount");
-  const menuImage = $("#menuImage");
-  const menuBadge = $("#menuBadge");
-  const menuCaption = $("#menuImageCaption");
-  const menuMedia = $(".menu-media");
-  const menuCategoryLabel = $(".menu-media-hint");
+  const menuGrid = $("#menuGrid");
+
+  const itemImage = (name) => {
+    const n = name.toLowerCase();
+    if (n.includes("burger")) return "assets/photos/food-burger.webp";
+    if (n.includes("pizza")) return "assets/photos/food-pasta-red.webp";
+    if (n.includes("noodle")) return "assets/photos/food-pasta.webp";
+    if (n.includes("rice")) return "assets/photos/food-wrap.webp";
+    if (n.includes("sandwich") || n.includes("club")) return "assets/photos/food-wrap.webp";
+    if (
+      n.includes("chicken") ||
+      n.includes("wings") ||
+      n.includes("strips") ||
+      n.includes("nugget") ||
+      n.includes("tender") ||
+      n.includes("fish")
+    )
+      return "assets/photos/food-chicken.webp";
+    return "assets/photos/food-pasta.webp";
+  };
+
+  const dietLabel = (d) => (d === "veg" ? "VEG" : d === "egg" ? "EGG" : "NON-VEG");
 
   const renderMenu = (key, tab) => {
     const data = menuData[key];
-    if (!data || !menuList) return;
+    const list = items[key] || [];
+    if (!data || !menuGrid) return;
 
     tabs.forEach((t) => {
       const active = t === tab;
@@ -256,34 +263,23 @@
       t.setAttribute("tabindex", active ? "0" : "-1");
     });
 
-    if (menuPanel) menuPanel.setAttribute("aria-labelledby", tab.id);
-    if (menuTitle) menuTitle.textContent = data.title;
-    if (menuNote) menuNote.textContent = data.note;
-    if (menuCount) menuCount.textContent = String(data.items.length).padStart(2, "0");
-    if (menuBadge) menuBadge.textContent = data.badge;
-    if (menuCaption) menuCaption.textContent = data.caption;
-    if (menuCategoryLabel) menuCategoryLabel.textContent = "SELECT A CATEGORY TO EXPLORE";
-
-    if (menuMedia) {
-      menuMedia.classList.add("is-switching");
-      window.setTimeout(() => menuMedia.classList.remove("is-switching"), 260);
-    }
-    if (menuImage) {
-      menuImage.src = data.image;
-      menuImage.alt = data.alt;
-    }
-
-    menuList.innerHTML = data.items
+    menuGrid.innerHTML = list
       .map(
         (item) => `
-        <div class="menu-item">
-          <div class="menu-item-name">
-            <span class="diet ${item.diet}" aria-hidden="true"></span>
-            <span>${item.name}</span>
-            <small>${item.diet === "veg" ? "VEG" : item.diet === "egg" ? "EGG" : "NON-VEG"}</small>
+      <article class="menu-card">
+        <div class="menu-card-img">
+          <img src="${itemImage(item.name)}" alt="${item.name}" width="900" height="900" loading="lazy" decoding="async">
+          <span class="menu-card-badge">${dietLabel(item.diet)}</span>
+        </div>
+        <div class="menu-card-body">
+          <span class="menu-card-cat">${data.title}</span>
+          <h3 class="menu-card-name">${item.name}</h3>
+          <div class="menu-card-footer">
+            <span class="menu-card-price">${item.price}</span>
+            <button class="menu-card-add">+ ADD</button>
           </div>
-          <span class="menu-item-price">${item.price}</span>
-        </div>`
+        </div>
+      </article>`
       )
       .join("");
   };
