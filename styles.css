@@ -1294,16 +1294,16 @@ ul {
 
 .menu-grid {
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-  gap: clamp(16px, 3vw, 28px);
-  margin-top: clamp(24px, 4vw, 40px);
+  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+  gap: clamp(14px, 3vw, 26px);
+  margin-top: clamp(20px, 4vw, 36px);
 }
 
 .menu-card {
   position: relative;
   background: rgba(245, 240, 231, 0.03);
   border: 1px solid var(--line-dark-soft);
-  border-radius: 16px;
+  border-radius: 14px;
   overflow: hidden;
   display: flex;
   flex-direction: column;
@@ -1319,6 +1319,7 @@ ul {
 .menu-card-img {
   position: relative;
   aspect-ratio: 1 / 1;
+  min-height: 220px;
   overflow: hidden;
   background: #1a1b18;
 }
@@ -1439,6 +1440,26 @@ ul {
 
 .menu-note {
   color: rgba(245, 240, 231, 0.5);
+}
+
+/* Mobile-friendly big images for menu cards */
+@media (max-width: 640px) {
+  .menu-grid {
+    grid-template-columns: 1fr;
+    gap: 14px;
+  }
+  .menu-card-img {
+    min-height: 240px;
+  }
+  .menu-card-body {
+    padding: 14px 16px 16px;
+  }
+  .menu-card-name {
+    font-size: 1.25rem;
+  }
+  .menu-card-price {
+    font-size: 1.2rem;
+  }
 }
 /* ————————————————————————————— STEP INSIDE / 360 ————————————————————————————— */
 
