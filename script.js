@@ -272,7 +272,6 @@
             <img src="${categoryImages[key]}" alt="${categoryTitles[key]}" width="1200" height="800" loading="lazy" decoding="async">
             <div class="menu-category-title-wrap">
               <h3 class="menu-category-title">${categoryTitles[key]}</h3>
-              <span class="menu-category-arrow">VIEW ALL &rarr;</span>
             </div>
           </div>
         </div>
