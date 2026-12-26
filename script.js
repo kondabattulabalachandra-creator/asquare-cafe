@@ -229,57 +229,26 @@
 
   const menuGrid = $("#menuGrid");
 
-  const itemImage = (name, category) => {
-    const n = name.toLowerCase();
-    if (category === "small-plates") {
-      if (n.includes("nugget")) return "assets/photos/food-chicken.webp";
-      if (n.includes("strips") || n.includes("tender")) return "assets/photos/food-chicken.webp";
-      if (n.includes("wings")) return "assets/photos/food-chicken.webp";
-      if (n.includes("fish")) return "assets/photos/food-chicken.webp";
-      if (n.includes("fries")) return "assets/photos/food-chicken.webp";
-      if (n.includes("platter")) return "assets/photos/food-pasta.webp";
-      if (n.includes("egg")) return "assets/photos/food-pasta.webp";
-      return "assets/photos/food-chicken.webp";
-    }
-    if (category === "pizzas") {
-      if (n.includes("margherita")) return "assets/photos/food-pasta-red.webp";
-      if (n.includes("paneer")) return "assets/photos/food-pasta-red.webp";
-      if (n.includes("bbq")) return "assets/photos/food-pasta-red.webp";
-      if (n.includes("pepperoni")) return "assets/photos/food-pasta-red.webp";
-      if (n.includes("prawn")) return "assets/photos/food-pasta-red.webp";
-      if (n.includes("onion") || n.includes("mushroom")) return "assets/photos/food-pasta-red.webp";
-      return "assets/photos/menu-card-pizza.webp";
-    }
-    if (category === "rice") {
-      if (n.includes("noodle")) return "assets/photos/food-pasta.webp";
-      if (n.includes("rice")) return "assets/photos/menu-card-rice.webp";
-      if (n.includes("curd")) return "assets/photos/menu-card-rice.webp";
-      if (n.includes("gravy") || n.includes("manchurian")) return "assets/photos/food-pasta.webp";
-      return "assets/photos/menu-card-rice.webp";
-    }
-    if (category === "sandwiches") {
-      if (n.includes("club")) return "assets/photos/menu-card-sandwich.webp";
-      if (n.includes("egg")) return "assets/photos/menu-card-sandwich.webp";
-      if (n.includes("corn")) return "assets/photos/menu-card-sandwich.webp";
-      if (n.includes("paneer") || n.includes("tikka")) return "assets/photos/menu-card-sandwich.webp";
-      return "assets/photos/menu-card-sandwich.webp";
-    }
-    return "assets/photos/food-pasta.webp";
+  const dietLabel = (d) => (d === "veg" ? "VEG" : d === "egg" ? "EGG" : "NON-VEG");
+
+  const categoryImages = {
+    "small-plates": "assets/photos/food-chicken.webp",
+    "pizzas": "assets/photos/food-pasta-red.webp",
+    "rice": "assets/photos/food-pasta.webp",
+    "sandwiches": "assets/photos/food-wrap.webp",
   };
 
-  const dietLabel = (d) => (d === "veg" ? "VEG" : d === "egg" ? "EGG" : "NON-VEG");
+  const categoryTitles = {
+    "small-plates": "SMALL PLATES",
+    "pizzas": "PIZZAS",
+    "rice": "RICE & NOODLES",
+    "sandwiches": "SANDWICHES",
+  };
 
   const renderAllMenu = () => {
     if (!menuGrid) return;
 
     const order = ["small-plates", "pizzas", "rice", "sandwiches"];
-    const categoryTitles = {
-      "small-plates": "SMALL PLATES",
-      "pizzas": "PIZZAS",
-      "rice": "RICE & NOODLES",
-      "sandwiches": "SANDWICHES",
-    };
-
     let html = "";
 
     order.forEach((key) => {
@@ -289,29 +258,30 @@
 
       html += `
       <div class="menu-category">
-        <h3 class="menu-category-title">${categoryTitles[key]}</h3>
-        <div class="menu-grid-row">
+        <div class="menu-category-head">
+          <img src="${categoryImages[key]}" alt="${categoryTitles[key]}" width="1200" height="800" loading="lazy" decoding="async">
+          <div class="menu-category-title-wrap">
+            <h3 class="menu-category-title">${categoryTitles[key]}</h3>
+            <span class="menu-category-count">${list.length} items</span>
+          </div>
+        </div>
+        <div class="menu-dish-list">
       `;
 
       list.forEach((item) => {
         html += `
-          <article class="menu-card">
-            <div class="menu-card-img">
-              <img src="${itemImage(item.name, key)}" alt="${item.name}" width="900" height="900" loading="lazy" decoding="async">
-              <span class="menu-card-badge">${dietLabel(item.diet)}</span>
-            </div>
-            <div class="menu-card-body">
-              <span class="menu-card-name">${item.name}</span>
-              <div class="menu-card-footer">
-                <span class="menu-card-price">${item.price}</span>
-                <button class="menu-card-add">+ ADD</button>
-              </div>
-            </div>
-          </article>
+          <div class="menu-dish-item">
+            <span class="menu-dish-badge">${dietLabel(item.diet)}</span>
+            <span class="menu-dish-name">${item.name}</span>
+            <span class="menu-dish-price">${item.price}</span>
+            <button class="menu-dish-add">+ ADD</button>
+          </div>
         `;
       });
 
-      html += `</div></div>`;
+      html += `        </div>
+      </div>
+      `;
     });
 
     menuGrid.innerHTML = html;
