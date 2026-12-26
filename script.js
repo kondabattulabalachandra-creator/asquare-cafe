@@ -233,11 +233,11 @@
 
   const categoryImages = {
     "small-plates": "assets/photos/food-chicken.webp",
-    "pizzas": "https://images.unsplash.com/photo-1604382354936-07c5d9983bd3?auto=format&fit=crop&w=800&h=800&q=80",
-    "fried-rice": "https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
-    "noodles": "https://images.unsplash.com/photo-1585032226651-759b368d7246?auto=format&fit=crop&w=800&h=800&q=80",
-    "veg-sandwiches": "https://images.unsplash.com/photo-1539252554453-80ab65ce3586?auto=format&fit=crop&w=800&h=800&q=80",
-    "non-veg-sandwiches": "https://images.unsplash.com/photo-1481070555726-e2fe8357725c?auto=format&fit=crop&w=800&h=800&q=80",
+    "pizzas": "assets/photos/food-pasta-red.webp",
+    "fried-rice": "assets/photos/menu-card-rice.webp",
+    "noodles": "assets/photos/food-pasta.webp",
+    "veg-sandwiches": "assets/photos/menu-card-sandwich.webp",
+    "non-veg-sandwiches": "assets/photos/food-wrap.webp",
   };
 
   const categoryLinks = {
@@ -265,9 +265,6 @@
     let html = "";
 
     order.forEach((key) => {
-      const data = menuData[key.slice(0, -1) === "sandwich" ? "sandwiches" : key];
-      if (!data) return;
-
       html += `
       <a class="menu-category-link" href="${categoryLinks[key]}">
         <div class="menu-category">
