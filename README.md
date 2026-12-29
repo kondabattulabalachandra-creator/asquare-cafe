@@ -38,6 +38,23 @@ Then open `http://localhost:8000/`. A local server is recommended so the 360° t
 5. Open the full menu, then the printed menu cards.
 6. Check the live open/closed line and the Google Maps directions.
 
+## Updating the menu (prices / items)
+
+All menu content and online-ordering logic read from **`menu-data.js`** — the single source of truth. You do not need to edit HTML to change the menu.
+
+- **Change a price:** edit `price` on the item (or each variant's `price` for variant items like rice/noodles). The menu page, cart, checkout total and WhatsApp message all use the new price.
+- **Add an item:** copy an item block in `rawItems`, give it a new unique key + matching `id`, and set `name`, `section`, `group`, `diet`, `price`, `image`. It appears automatically on `menu.html` (rendered by `menu.js`), in the cart drawer and at checkout.
+- **Delete an item:** remove its block, or set `available: false`. Saved carts automatically drop removed items on next load.
+- **Add option/variant items:** include `variants: [{ id, label, price, diet }]` (the picker opens automatically when there are 2+ variants).
+- **New groups/sections:** add them to `sections` in `menu-data.js`; new groups also appear automatically.
+
+Files involved:
+
+- `menu-data.js` — menu catalogue + normalization/helpers (`window.A2_MENU`)
+- `menu.js` — renders the menu page rows/groups from `menu-data.js`
+- `cart.js` — cart state (stores only item/variant/qty, prices always read from `menu-data.js`)
+- `checkout.js` — order summary, form validation, WhatsApp order hand-off
+
 ## Notes
 
 - Pannellum needs a browser with WebGL; an image fallback with a link to the Google 360° tour is shown if WebGL is unavailable.

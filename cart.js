@@ -1,10 +1,13 @@
 /* ==========================================================================
-   A² CAFÉ — Add to Cart
-   - Stores only { itemId, variantId, qty } in localStorage; prices always
-     come from menu-data.js (never from storage).
-   - Adds an ADD control to every menu row, a cart pill, a cart drawer with
-     quantity steppers / remove, and an option picker for variant dishes.
-   - Reuses the site's design tokens and body.locked pattern.
+   A² CAFÉ — Cart logic
+   --------------------------------------------------------------------------
+   Design rules:
+   • localStorage stores ONLY { itemId, variantId, qty }. Prices, names and
+     availability always come from menu-data.js, so changing a price or
+     deleting an item there updates every saved cart/checkout automatically.
+   • Items/variants that no longer exist in menu-data.js are dropped on load.
+   • The same module runs on the checkout page (body[data-a2-cart-ui="off"])
+     without building the drawer UI, exposing window.A2Cart for checkout.js.
    ========================================================================== */
 
 (() => {
@@ -14,8 +17,9 @@
   if (!menu || !menu.items) return;
 
   const STORAGE_KEY = "a2_cart_v1";
-  const MAX_QTY = Number(menu.maxQtyPerLine) || 20;
+  const MAX_QTY = Math.max(1, Math.floor(Number(menu.maxQtyPerLine)) || 20);
   const WHATSAPP = String(menu.whatsapp || "918143078777").replace(/\D/g, "");
+  const UI_ENABLED = document.body.dataset.a2CartUi !== "off";
 
   const $ = (sel, ctx = document) => ctx.querySelector(sel);
   const $$ = (sel, ctx = document) => Array.from(ctx.querySelectorAll(sel));
@@ -29,29 +33,65 @@
       "'": "&#39;",
     }[ch]));
 
-  const formatINR = (amount) => `₹${Number(amount || 0).toLocaleString("en-IN")}`;
-  const keyOf = (itemId, variantId) => `${itemId}::${variantId || ""}`;
+  const formatINR =
+    typeof menu.formatINR === "function"
+      ? menu.formatINR
+      : (amount) => `₹${Number(amount || 0).toLocaleString("en-IN")}`;
 
-  /* ————————————————————————————— STATE ————————————————————————————— */
+  /* ————————————————————————— MENU ACCESS (single source of truth) ————————————————————————— */
+
+  const getItem = (itemId) =>
+    typeof menu.getItem === "function" ? menu.getItem(itemId) : (menu.items && menu.items[itemId]) || null;
+
+  const getVariants = (item) => (item && Array.isArray(item.variants) ? item.variants : []);
+
+  const findVariant = (item, variantId) =>
+    getVariants(item).find((variant) => variant.id === variantId) || null;
+
+  // Returns the canonical variantId for (item, requestedId):
+  //  - "" when the item has no variants
+  //  - the single variant's id when the item has exactly one variant
+  //  - requestedId if valid; otherwise null (unknown / requires choice)
+  const normalizeVariantId = (item, variantId = "") => {
+    const variants = getVariants(item);
+    if (!variants.length) return "";
+    if (variantId && variants.some((variant) => variant.id === variantId)) return variantId;
+    if (!variantId && variants.length === 1) return variants[0].id;
+    return null;
+  };
+
+  const priceOf = (item, variant) => {
+    const price = Number(variant ? variant.price : item.price);
+    return Number.isFinite(price) && price >= 0 ? price : null;
+  };
+
+  const labelOf = (item, variant) => (variant ? `${item.name} (${variant.label})` : item.name);
+
+  /* ————————————————————————— CART STATE ————————————————————————— */
 
   let lines = []; // [{ itemId, variantId, qty }]
+
+  const keyOf = (itemId, variantId = "") => `${itemId}::${variantId || ""}`;
 
   const findLine = (itemId, variantId = "") =>
     lines.find((line) => line.itemId === itemId && (line.variantId || "") === (variantId || ""));
 
   const resolveLine = (line) => {
-    const item = menu.items[line.itemId];
+    const item = getItem(line.itemId);
     if (!item) return null;
-    let variant = null;
-    if (Array.isArray(item.variants) && item.variants.length) {
-      variant = item.variants.find((v) => v.id === line.variantId) || null;
-      if (!variant) return null;
-    }
-    const unitPrice = variant ? variant.price : item.price;
+
+    const variantId = normalizeVariantId(item, line.variantId || "");
+    if (variantId === null) return null;
+    if (variantId !== (line.variantId || "")) return null;
+
+    const variant = variantId ? findVariant(item, variantId) : null;
+    const unitPrice = priceOf(item, variant);
+    if (unitPrice === null) return null;
+
     return {
-      key: keyOf(item.id, variant ? variant.id : ""),
+      key: keyOf(item.id, variantId),
       itemId: item.id,
-      variantId: variant ? variant.id : "",
+      variantId,
       qty: line.qty,
       item,
       variant,
@@ -59,47 +99,92 @@
       variantLabel: variant ? variant.label : "",
       unitPrice,
       lineTotal: unitPrice * line.qty,
+      image: item.image,
     };
   };
 
-  const getLines = () => lines.map(resolveLine).filter(Boolean);
-  const getCount = () => getLines().reduce((sum, line) => sum + line.qty, 0);
-  const getSubtotal = () => getLines().reduce((sum, line) => sum + line.lineTotal, 0);
+  const getResolvedLines = () => lines.map(resolveLine).filter(Boolean);
 
-  const load = () => {
+  const getCount = () => getResolvedLines().reduce((sum, line) => sum + line.qty, 0);
+
+  const getSubtotal = () => getResolvedLines().reduce((sum, line) => sum + line.lineTotal, 0);
+
+  const getCartSnapshot = () => {
+    const resolved = getResolvedLines();
+    return {
+      lines: resolved.map((line) => ({
+        key: line.key,
+        itemId: line.itemId,
+        variantId: line.variantId,
+        qty: line.qty,
+        name: line.name,
+        variantLabel: line.variantLabel,
+        unitPrice: line.unitPrice,
+        lineTotal: line.lineTotal,
+        image: line.image,
+      })),
+      count: resolved.reduce((sum, line) => sum + line.qty, 0),
+      subtotal: resolved.reduce((sum, line) => sum + line.lineTotal, 0),
+    };
+  };
+
+  /* ————————————————————————— STORAGE ————————————————————————— */
+
+  const sanitizeQty = (value) => {
+    const qty = Math.floor(Number(value));
+    if (!Number.isFinite(qty) || qty < 1) return 0;
+    return Math.min(MAX_QTY, qty);
+  };
+
+  // Reads saved lines and reconciles them against the current menu-data.js.
+  // Returns { lines, dropped } where `dropped` counts removed/invalid entries.
+  const loadLines = () => {
     let raw = null;
-    let parsed = null;
     try {
       raw = window.localStorage.getItem(STORAGE_KEY);
     } catch {
-      return [];
+      return { lines: [], dropped: 0 };
     }
-    if (!raw) return [];
+    if (!raw) return { lines: [], dropped: 0 };
+
+    let parsed = null;
     try {
       parsed = JSON.parse(raw);
     } catch {
-      return [];
+      return { lines: [], dropped: 0 };
     }
+
     const saved = Array.isArray(parsed) ? parsed : parsed && Array.isArray(parsed.lines) ? parsed.lines : [];
     const merged = new Map();
+    let dropped = 0;
+
     saved.forEach((entry) => {
-      if (!entry || typeof entry.itemId !== "string") return;
-      const item = menu.items[entry.itemId];
-      if (!item) return;
-      let variantId = "";
-      if (Array.isArray(item.variants) && item.variants.length) {
-        const variant = item.variants.find((v) => v.id === entry.variantId);
-        if (!variant) return;
-        variantId = variant.id;
+      if (!entry || typeof entry.itemId !== "string") {
+        dropped += 1;
+        return;
       }
-      const qty = Math.floor(Number(entry.qty));
-      if (!Number.isFinite(qty) || qty < 1) return;
+      const item = getItem(entry.itemId);
+      if (!item) {
+        dropped += 1; // item was deleted from menu-data.js
+        return;
+      }
+      const variantId = normalizeVariantId(item, typeof entry.variantId === "string" ? entry.variantId : "");
+      if (variantId === null) {
+        dropped += 1; // variant was removed or is ambiguous
+        return;
+      }
+      const qty = sanitizeQty(entry.qty);
+      if (!qty) {
+        dropped += 1;
+        return;
+      }
       const key = keyOf(item.id, variantId);
       const existing = merged.get(key);
       if (existing) existing.qty = Math.min(MAX_QTY, existing.qty + qty);
-      else merged.set(key, { itemId: item.id, variantId, qty: Math.min(MAX_QTY, qty) });
+      else merged.set(key, { itemId: item.id, variantId, qty });
     });
-    return Array.from(merged.values());
+
+    return { lines: Array.from(merged.values()), dropped };
   };
 
   const persist = () => {
@@ -112,62 +197,11 @@
         })
       );
     } catch {
-      /* Storage unavailable (private mode / quota) — keep the cart in memory. */
+      /* Storage unavailable (private mode / quota) — keep cart in memory. */
     }
   };
 
-  /* ————————————————————————————— UI REFS ————————————————————————————— */
-
-  const rowActions = new Map(); // row element -> action container
-  let dock = null;
-  let drawer = null;
-  let overlay = null;
-  let itemsEl = null;
-  let drawerCount = null;
-  let drawerSubtotal = null;
-  let primaryLink = null;
-  let picker = null;
-  let pickerOverlay = null;
-  let pickerTitle = null;
-  let pickerBody = null;
-  let toast = null;
-
-  let drawerOpen = false;
-  let pickerOpen = false;
-  let pickerItemId = null;
-  let lastFocus = null;
-  let pickerLastRow = null;
-  let toastTimer = 0;
-
-  /* ————————————————————————————— HELPERS ————————————————————————————— */
-
-  const itemLabel = (item, variantId = "") => {
-    const variant =
-      variantId && Array.isArray(item.variants) ? item.variants.find((v) => v.id === variantId) : null;
-    return variant ? `${item.name} (${variant.label})` : item.name;
-  };
-
-  const thumbHTML = (item, extraClass = "") =>
-    `<span class="a2-thumb ${extraClass}" aria-hidden="true"><img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
-
-  const addButtonHTML = (item, variantId = "") =>
-    `<button class="a2-add-btn" type="button" data-a2-act="add" data-a2-item="${esc(item.id)}" data-a2-variant="${esc(variantId)}" aria-label="Add ${esc(itemLabel(item, variantId))} to cart">ADD</button>`;
-
-  const stepperHTML = (item, variantId = "", qty = 1) => {
-    const label = itemLabel(item, variantId);
-    return (
-      `<div class="a2-stepper" role="group" aria-label="Quantity of ${esc(label)}">` +
-      `<button class="a2-step-btn" type="button" data-a2-act="dec" data-a2-item="${esc(item.id)}" data-a2-variant="${esc(variantId)}" aria-label="Decrease quantity of ${esc(label)}">−</button>` +
-      `<span class="a2-stepper-qty">${qty}</span>` +
-      `<button class="a2-step-btn" type="button" data-a2-act="inc" data-a2-item="${esc(item.id)}" data-a2-variant="${esc(variantId)}" aria-label="Increase quantity of ${esc(label)}">+</button>` +
-      `</div>`
-    );
-  };
-
-  const optionsButtonHTML = (item, count = 0) =>
-    `<button class="a2-add-btn a2-add-btn--options${count ? " is-in-cart" : ""}" type="button" data-a2-act="open" data-a2-item="${esc(item.id)}" aria-haspopup="dialog" aria-controls="a2VariantPicker" aria-label="${
-      count ? `Choose an option for ${esc(item.name)}, ${count} in cart` : `Choose an option for ${esc(item.name)}`
-    }">ADD${count ? `<span class="a2-add-count" aria-hidden="true">${count}</span>` : ""}</button>`;
+  /* ————————————————————————— WHATSAPP MESSAGE ————————————————————————— */
 
   const buildWhatsAppMessage = (snapshot = getCartSnapshot()) => {
     if (!snapshot.lines.length) return "";
@@ -189,29 +223,265 @@
     return message ? `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(message)}` : "";
   };
 
-  const getCartSnapshot = () => {
-    const resolved = getLines();
-    return {
-      lines: resolved.map((line) => ({
-        key: line.key,
-        itemId: line.itemId,
-        variantId: line.variantId,
-        qty: line.qty,
-        name: line.name,
-        variantLabel: line.variantLabel,
-        unitPrice: line.unitPrice,
-        lineTotal: line.lineTotal,
-        image: line.item.image,
-      })),
-      count: resolved.reduce((sum, line) => sum + line.qty, 0),
-      subtotal: resolved.reduce((sum, line) => sum + line.lineTotal, 0),
-    };
+  /* ————————————————————————— CART ACTIONS ————————————————————————— */
+
+  const add = (itemId, variantId = "", qty = 1) => {
+    const item = getItem(itemId);
+    if (!item) return false;
+
+    const resolvedVariantId = normalizeVariantId(item, variantId);
+    if (resolvedVariantId === null) return false;
+
+    const amount = sanitizeQty(qty) || 1;
+    const existing = findLine(item.id, resolvedVariantId);
+    if (existing) {
+      if (existing.qty >= MAX_QTY) {
+        announce(`Maximum ${MAX_QTY} of one item per order`);
+        return false;
+      }
+      existing.qty = Math.min(MAX_QTY, existing.qty + amount);
+    } else {
+      lines.push({ itemId: item.id, variantId: resolvedVariantId, qty: Math.min(MAX_QTY, amount) });
+    }
+
+    const variant = resolvedVariantId ? findVariant(item, resolvedVariantId) : null;
+    commit(`${labelOf(item, variant)} added to cart`);
+    return true;
   };
 
-  /* ————————————————————————————— ACTIONS ————————————————————————————— */
+  const setQty = (itemId, variantId = "", qty = 1) => {
+    const item = getItem(itemId);
+    if (!item) return;
+    const resolvedVariantId = normalizeVariantId(item, variantId);
+    if (resolvedVariantId === null) return;
+    const line = findLine(item.id, resolvedVariantId);
+    if (!line) return;
+
+    const nextQty = sanitizeQty(qty);
+    if (!nextQty) {
+      remove(itemId, resolvedVariantId);
+      return;
+    }
+    if (line.qty === nextQty) return;
+    line.qty = nextQty;
+    commit();
+  };
+
+  const increase = (itemId, variantId = "") => {
+    const item = getItem(itemId);
+    const resolvedVariantId = item ? normalizeVariantId(item, variantId) : null;
+    if (resolvedVariantId === null) return;
+    const line = findLine(itemId, resolvedVariantId);
+    if (!line) return;
+    if (line.qty >= MAX_QTY) {
+      announce(`Maximum ${MAX_QTY} of one item per order`);
+      return;
+    }
+    line.qty += 1;
+    commit();
+  };
+
+  const decrease = (itemId, variantId = "") => {
+    const item = getItem(itemId);
+    const resolvedVariantId = item ? normalizeVariantId(item, variantId) : null;
+    if (resolvedVariantId === null) return;
+    const line = findLine(itemId, resolvedVariantId);
+    if (!line) return;
+    if (line.qty <= 1) {
+      remove(itemId, resolvedVariantId);
+      return;
+    }
+    line.qty -= 1;
+    commit();
+  };
+
+  const remove = (itemId, variantId = "") => {
+    const item = getItem(itemId);
+    const resolvedVariantId = item ? normalizeVariantId(item, variantId) : null;
+    if (resolvedVariantId === null) return;
+    const before = lines.length;
+    lines = lines.filter((line) => !(line.itemId === itemId && (line.variantId || "") === resolvedVariantId));
+    if (lines.length === before) return;
+    commit("Item removed from cart");
+  };
+
+  const clear = () => {
+    if (!lines.length) return;
+    lines = [];
+    commit("Cart cleared");
+  };
+
+  /* ————————————————————————— UI STATE ————————————————————————— */
+
+  const rowActions = new Map(); // menu row element -> action container
+  let dock = null;
+  let drawer = null;
+  let overlay = null;
+  let itemsEl = null;
+  let drawerCount = null;
+  let drawerSubtotal = null;
+  let primaryLink = null;
+  let picker = null;
+  let pickerOverlay = null;
+  let pickerTitle = null;
+  let pickerBody = null;
+  let toast = null;
+
+  let drawerOpen = false;
+  let pickerOpen = false;
+  let pickerItemId = null;
+  let lastFocus = null;
+  let toastTimer = 0;
+
+  /* ————————————————————————— MARKUP HELPERS ————————————————————————— */
+
+  const thumbHTML = (image, extraClass = "") =>
+    `<span class="a2-thumb ${extraClass}" aria-hidden="true"><img src="${esc(image)}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
+
+  const addButtonHTML = (item, variantId = "") =>
+    `<button class="a2-add-btn" type="button" data-a2-act="add" data-a2-item="${esc(item.id)}" data-a2-variant="${esc(variantId)}" aria-label="Add ${esc(labelOf(item, variantId ? findVariant(item, variantId) : null))} to cart">ADD</button>`;
+
+  const stepperHTML = (item, variantId = "", qty = 1) => {
+    const label = labelOf(item, variantId ? findVariant(item, variantId) : null);
+    return (
+      `<div class="a2-stepper" role="group" aria-label="Quantity of ${esc(label)}">` +
+      `<button class="a2-step-btn" type="button" data-a2-act="dec" data-a2-item="${esc(item.id)}" data-a2-variant="${esc(variantId)}" aria-label="Decrease quantity of ${esc(label)}">−</button>` +
+      `<span class="a2-stepper-qty">${qty}</span>` +
+      `<button class="a2-step-btn" type="button" data-a2-act="inc" data-a2-item="${esc(item.id)}" data-a2-variant="${esc(variantId)}" aria-label="Increase quantity of ${esc(label)}">+</button>` +
+      `</div>`
+    );
+  };
+
+  const optionsButtonHTML = (item, count = 0) =>
+    `<button class="a2-add-btn a2-add-btn--options${count ? " is-in-cart" : ""}" type="button" data-a2-act="open" data-a2-item="${esc(item.id)}" aria-haspopup="dialog" aria-controls="a2VariantPicker" aria-label="${
+      count ? `Choose an option for ${esc(item.name)}, ${count} in cart` : `Choose an option for ${esc(item.name)}`
+    }">ADD${count ? `<span class="a2-add-count" aria-hidden="true">${count}</span>` : ""}</button>`;
+
+  /* ————————————————————————— RENDERING ————————————————————————— */
+
+  const lineHTML = (line) => {
+    const item = getItem(line.itemId) || { id: line.itemId, name: line.name, diet: "veg", image: line.image };
+    const nameHTML = line.variantLabel
+      ? `${esc(line.name)} <span class="a2-line-variant">${esc(line.variantLabel)}</span>`
+      : esc(line.name);
+    const label = line.variantLabel ? `${line.name} (${line.variantLabel})` : line.name;
+    return (
+      `<article class="a2-line">` +
+      thumbHTML(line.image) +
+      `<div class="a2-line-main">` +
+      `<div class="a2-line-top">` +
+      `<h3 class="a2-line-name">${nameHTML}</h3>` +
+      `<button class="a2-line-remove" type="button" data-a2-act="remove" data-a2-item="${esc(line.itemId)}" data-a2-variant="${esc(line.variantId)}" aria-label="Remove ${esc(label)} from cart">REMOVE</button>` +
+      `</div>` +
+      `<p class="a2-line-unit">${formatINR(line.unitPrice)} each</p>` +
+      `<div class="a2-line-bottom">` +
+      stepperHTML(item, line.variantId, line.qty) +
+      `<span class="a2-line-total">${formatINR(line.lineTotal)}</span>` +
+      `</div>` +
+      `</div>` +
+      `</article>`
+    );
+  };
+
+  const emptyHTML =
+    `<div class="a2-cart-empty">` +
+    `<p class="a2-cart-empty-mark" aria-hidden="true">A²</p>` +
+    `<h3>Your cart is empty</h3>` +
+    `<p>Nothing here yet — add something delicious from the menu and it will show up right here.</p>` +
+    `<button class="a2-cart-continue" type="button" data-a2-close-cart>BROWSE THE MENU</button>` +
+    `</div>`;
+
+  const renderRowActions = () => {
+    rowActions.forEach((actionEl, row) => {
+      const item = getItem(row.dataset.itemId);
+      if (!item) return;
+      const variants = getVariants(item);
+
+      if (variants.length > 1) {
+        const count = variants.reduce((sum, variant) => {
+          const line = findLine(item.id, variant.id);
+          return sum + (line ? line.qty : 0);
+        }, 0);
+        actionEl.innerHTML = optionsButtonHTML(item, count);
+      } else {
+        const variantId = variants.length === 1 ? variants[0].id : "";
+        const line = findLine(item.id, variantId);
+        actionEl.innerHTML = line ? stepperHTML(item, variantId, line.qty) : addButtonHTML(item, variantId);
+      }
+    });
+  };
+
+  const renderDock = (snapshot) => {
+    if (!dock) return;
+    const countEl = $("[data-a2-count]", dock);
+    const totalEl = $("[data-a2-subtotal]", dock);
+    if (countEl) countEl.textContent = String(snapshot.count);
+    if (totalEl) totalEl.textContent = formatINR(snapshot.subtotal);
+    dock.classList.toggle("has-items", snapshot.count > 0);
+    dock.setAttribute(
+      "aria-label",
+      `Open cart. ${snapshot.count} item${snapshot.count === 1 ? "" : "s"}, total ${formatINR(snapshot.subtotal)}`
+    );
+  };
+
+  const renderDrawer = () => {
+    if (!drawer) return;
+    const snapshot = getCartSnapshot();
+    drawer.classList.toggle("is-empty", snapshot.lines.length === 0);
+    if (drawerCount) drawerCount.textContent = String(snapshot.count);
+    if (drawerSubtotal) drawerSubtotal.textContent = formatINR(snapshot.subtotal);
+    if (itemsEl) {
+      itemsEl.innerHTML = snapshot.lines.length ? snapshot.lines.map(lineHTML).join("") : emptyHTML;
+    }
+    if (primaryLink) primaryLink.tabIndex = snapshot.lines.length ? 0 : -1;
+    renderDock(snapshot);
+  };
+
+  const renderPicker = () => {
+    if (!pickerOpen || !picker || !pickerItemId) return;
+    const item = getItem(pickerItemId);
+    const variants = getVariants(item);
+    if (!item || variants.length < 2) return;
+
+    if (pickerTitle) pickerTitle.textContent = item.name;
+    const prices = variants.map((variant) => variant.price);
+    const min = Math.min(...prices);
+    const max = Math.max(...prices);
+    const priceLine = min === max ? formatINR(min) : `From ${formatINR(min)}`;
+
+    if (pickerBody) {
+      pickerBody.innerHTML =
+        `<div class="a2-picker-item">` +
+        thumbHTML(item.image) +
+        `<div><p class="a2-picker-item-sub">${priceLine} · Select an option to add to your cart</p></div>` +
+        `</div>` +
+        `<div class="a2-picker-options">` +
+        variants
+          .map((variant) => {
+            const line = findLine(item.id, variant.id);
+            const action = line ? stepperHTML(item, variant.id, line.qty) : addButtonHTML(item, variant.id);
+            return (
+              `<div class="a2-option">` +
+              `<span class="a2-option-id"><span class="diet ${esc(variant.diet)}" aria-hidden="true"></span><span>${esc(variant.label)}</span></span>` +
+              `<span class="a2-option-price">${formatINR(variant.price)}</span>` +
+              action +
+              `</div>`
+            );
+          })
+          .join("") +
+        `</div>`;
+    }
+  };
+
+  const render = () => {
+    if (!UI_ENABLED) return;
+    renderRowActions();
+    renderDrawer();
+    renderPicker();
+  };
 
   const announce = (message) => {
-    if (!toast) return;
+    if (!toast || !message) return;
     toast.textContent = message;
     toast.classList.add("is-visible");
     window.clearTimeout(toastTimer);
@@ -224,103 +494,56 @@
     if (message) announce(message);
   };
 
-  const add = (itemId, variantId = "", qty = 1) => {
-    const item = menu.items[itemId];
-    if (!item) return;
-    let variant = null;
-    if (Array.isArray(item.variants) && item.variants.length) {
-      variant = item.variants.find((v) => v.id === variantId) || null;
-      if (!variant) return;
-    }
-    const resolvedVariantId = variant ? variant.id : "";
-    const amount = Math.max(1, Math.floor(Number(qty)) || 1);
-    const existing = findLine(item.id, resolvedVariantId);
-    if (existing) {
-      if (existing.qty >= MAX_QTY) {
-        announce(`Maximum ${MAX_QTY} of one item per order`);
-        return;
-      }
-      existing.qty = Math.min(MAX_QTY, existing.qty + amount);
-    } else {
-      lines.push({ itemId: item.id, variantId: resolvedVariantId, qty: Math.min(MAX_QTY, amount) });
-    }
-    commit(`${itemLabel(item, resolvedVariantId)} added to cart`);
+  /* ————————————————————————— FOCUS RESTORE ————————————————————————— */
+
+  const captureFocus = () => {
+    const active = document.activeElement;
+    if (!active || typeof active.closest !== "function") return null;
+    if (!active.dataset || !active.dataset.a2Act) return null;
+    return {
+      act: active.dataset.a2Act || "",
+      item: active.dataset.a2Item || "",
+      variant: active.dataset.a2Variant || "",
+    };
   };
 
-  const increase = (itemId, variantId = "") => {
-    const line = findLine(itemId, variantId);
-    if (!line) return;
-    if (line.qty >= MAX_QTY) {
-      announce(`Maximum ${MAX_QTY} of one item per order`);
-      return;
-    }
-    line.qty += 1;
-    commit();
+  const restoreFocus = (snap) => {
+    if (!snap) return;
+    const candidates = $$("[data-a2-act]").filter(
+      (el) =>
+        (el.dataset.a2Act || "") === snap.act &&
+        (el.dataset.a2Item || "") === snap.item &&
+        (el.dataset.a2Variant || "") === snap.variant
+    );
+    const target = candidates.find((el) => el.getClientRects().length > 0);
+    if (target && typeof target.focus === "function") target.focus({ preventScroll: true });
   };
 
-  const removeAt = (itemId, variantId = "") => {
-    const before = lines.length;
-    lines = lines.filter((line) => !(line.itemId === itemId && (line.variantId || "") === (variantId || "")));
-    if (lines.length === before) return;
-    commit("Item removed from cart");
-  };
-
-  const decrease = (itemId, variantId = "") => {
-    const line = findLine(itemId, variantId);
-    if (!line) return;
-    if (line.qty <= 1) {
-      removeAt(itemId, variantId);
-      return;
-    }
-    line.qty -= 1;
-    commit();
-  };
-
-  const clear = () => {
-    if (!lines.length) return;
-    lines = [];
-    commit("Cart cleared");
-  };
-
-  /* ————————————————————————————— ROW DECORATION ————————————————————————————— */
+  /* ————————————————————————— CHROME CONSTRUCTION ————————————————————————— */
 
   const decorateRows = () => {
     $$("[data-item-id]").forEach((row) => {
-      const item = menu.items[row.dataset.itemId];
+      const item = getItem(row.dataset.itemId);
       if (!item) return;
       row.classList.add("a2-order-row");
 
-      const thumb = document.createElement("span");
-      thumb.className = "a2-thumb a2-thumb--row";
-      thumb.setAttribute("aria-hidden", "true");
-      thumb.innerHTML = `<img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
-      row.insertBefore(thumb, row.firstChild);
+      if (!row.querySelector(":scope > .a2-thumb")) {
+        const thumb = document.createElement("span");
+        thumb.className = "a2-thumb a2-thumb--row";
+        thumb.setAttribute("aria-hidden", "true");
+        thumb.innerHTML = `<img src="${esc(item.image)}" alt="" width="56" height="56" loading="lazy" decoding="async" referrerpolicy="no-referrer">`;
+        row.insertBefore(thumb, row.firstChild);
+      }
 
-      const action = document.createElement("span");
-      action.className = "a2-row-action";
-      row.appendChild(action);
+      let action = row.querySelector(":scope > .a2-row-action");
+      if (!action) {
+        action = document.createElement("span");
+        action.className = "a2-row-action";
+        row.appendChild(action);
+      }
       rowActions.set(row, action);
     });
   };
-
-  const renderRowActions = () => {
-    rowActions.forEach((actionEl, row) => {
-      const item = menu.items[row.dataset.itemId];
-      if (!item) return;
-      const variants = Array.isArray(item.variants) ? item.variants : [];
-
-      if (variants.length > 1) {
-        const count = variants.reduce((sum, v) => sum + ((findLine(item.id, v.id) || {}).qty || 0), 0);
-        actionEl.innerHTML = optionsButtonHTML(item, count);
-      } else {
-        const variantId = variants.length === 1 ? variants[0].id : "";
-        const line = findLine(item.id, variantId);
-        actionEl.innerHTML = line ? stepperHTML(item, variantId, line.qty) : addButtonHTML(item, variantId);
-      }
-    });
-  };
-
-  /* ————————————————————————————— CART CHROME ————————————————————————————— */
 
   const buildChrome = () => {
     dock = document.createElement("button");
@@ -397,185 +620,12 @@
     pickerBody = $("[data-a2-picker-body]", picker);
   };
 
-  /* ————————————————————————————— RENDERING ————————————————————————————— */
-
-  const lineHTML = (line) => {
-    const item = menu.items[line.itemId];
-    const nameHTML = line.variantLabel
-      ? `${esc(line.name)} <span class="a2-line-variant">${esc(line.variantLabel)}</span>`
-      : esc(line.name);
-    return (
-      `<article class="a2-line">` +
-      thumbHTML(item) +
-      `<div class="a2-line-main">` +
-      `<div class="a2-line-top">` +
-      `<h3 class="a2-line-name">${nameHTML}</h3>` +
-      `<button class="a2-line-remove" type="button" data-a2-act="remove" data-a2-item="${esc(line.itemId)}" data-a2-variant="${esc(line.variantId)}" aria-label="Remove ${esc(itemLabel(item, line.variantId))} from cart">REMOVE</button>` +
-      `</div>` +
-      `<p class="a2-line-unit">${formatINR(line.unitPrice)} each</p>` +
-      `<div class="a2-line-bottom">` +
-      stepperHTML(item, line.variantId, line.qty) +
-      `<span class="a2-line-total">${formatINR(line.lineTotal)}</span>` +
-      `</div>` +
-      `</div>` +
-      `</article>`
-    );
-  };
-
-  const emptyHTML =
-    `<div class="a2-cart-empty">` +
-    `<p class="a2-cart-empty-mark" aria-hidden="true">A²</p>` +
-    `<h3>Your cart is empty</h3>` +
-    `<p>Nothing here yet — add something delicious from the menu and it will show up right here.</p>` +
-    `<button class="a2-cart-continue" type="button" data-a2-close-cart>BROWSE THE MENU</button>` +
-    `</div>`;
-
-  const renderDock = (snapshot) => {
-    if (!dock) return;
-    const countEl = $("[data-a2-count]", dock);
-    const totalEl = $("[data-a2-subtotal]", dock);
-    if (countEl) countEl.textContent = String(snapshot.count);
-    if (totalEl) totalEl.textContent = formatINR(snapshot.subtotal);
-    dock.classList.toggle("has-items", snapshot.count > 0);
-    dock.setAttribute(
-      "aria-label",
-      `Open cart. ${snapshot.count} item${snapshot.count === 1 ? "" : "s"}, total ${formatINR(snapshot.subtotal)}`
-    );
-  };
-
-  const renderDrawer = () => {
-    if (!drawer) return;
-    const snapshot = getCartSnapshot();
-    drawer.classList.toggle("is-empty", snapshot.lines.length === 0);
-    if (drawerCount) drawerCount.textContent = String(snapshot.count);
-    if (drawerSubtotal) drawerSubtotal.textContent = formatINR(snapshot.subtotal);
-    if (itemsEl) {
-      itemsEl.innerHTML = snapshot.lines.length ? snapshot.lines.map(lineHTML).join("") : emptyHTML;
-    }
-    if (primaryLink) primaryLink.tabIndex = snapshot.lines.length ? 0 : -1;
-    renderDock(snapshot);
-  };
-
-  const renderPicker = () => {
-    if (!pickerOpen || !picker || !pickerItemId) return;
-    const item = menu.items[pickerItemId];
-    if (!item || !Array.isArray(item.variants) || !item.variants.length) return;
-    if (pickerTitle) pickerTitle.textContent = item.name;
-    const prices = item.variants.map((v) => v.price);
-    const min = Math.min(...prices);
-    const max = Math.max(...prices);
-    const priceLine = min === max ? formatINR(min) : `From ${formatINR(min)}`;
-    if (pickerBody) {
-      pickerBody.innerHTML =
-        `<div class="a2-picker-item">` +
-        thumbHTML(item) +
-        `<div><p class="a2-picker-item-sub">${priceLine} · Select an option to add to your cart</p></div>` +
-        `</div>` +
-        `<div class="a2-picker-options">` +
-        item.variants
-          .map((variant) => {
-            const line = findLine(item.id, variant.id);
-            const action = line ? stepperHTML(item, variant.id, line.qty) : addButtonHTML(item, variant.id);
-            return (
-              `<div class="a2-option">` +
-              `<span class="a2-option-id"><span class="diet ${esc(variant.diet)}" aria-hidden="true"></span><span>${esc(variant.label)}</span></span>` +
-              `<span class="a2-option-price">${formatINR(variant.price)}</span>` +
-              action +
-              `</div>`
-            );
-          })
-          .join("") +
-        `</div>`;
-    }
-  };
-
-  const render = () => {
-    renderRowActions();
-    renderDrawer();
-    renderPicker();
-  };
-
-  /* ————————————————————————————— FOCUS HELPERS ————————————————————————————— */
+  /* ————————————————————————— MODAL OPEN / CLOSE ————————————————————————— */
 
   const focusablesIn = (root) =>
     $$('a[href], button:not([disabled]), [tabindex]:not([tabindex="-1"])', root).filter(
       (el) => !el.hasAttribute("hidden") && el.getClientRects().length > 0
     );
-
-  const captureFocus = () => {
-    const active = document.activeElement;
-    if (!active || typeof active.closest !== "function") return null;
-    const row = active.closest("[data-item-id]");
-    if (row) {
-      return {
-        scope: "row",
-        row,
-        act: active.dataset.a2Act || "",
-        item: active.dataset.a2Item || "",
-        variant: active.dataset.a2Variant || "",
-      };
-    }
-    if (pickerBody && pickerBody.contains(active)) {
-      return {
-        scope: "picker",
-        act: active.dataset.a2Act || "",
-        item: active.dataset.a2Item || "",
-        variant: active.dataset.a2Variant || "",
-      };
-    }
-    if (itemsEl && itemsEl.contains(active)) {
-      return {
-        scope: "drawer",
-        act: active.dataset.a2Act || "",
-        item: active.dataset.a2Item || "",
-        variant: active.dataset.a2Variant || "",
-      };
-    }
-    return null;
-  };
-
-  const findAction = (root, snap, fallbackSelector) => {
-    if (!root) return null;
-    const all = $$("[data-a2-act]", root);
-    let el = null;
-    if (snap.act && snap.item) {
-      el =
-        all.find(
-          (btn) =>
-            (btn.dataset.a2Act || "") === snap.act &&
-            (btn.dataset.a2Item || "") === snap.item &&
-            (btn.dataset.a2Variant || "") === snap.variant
-        ) || null;
-    }
-    if (!el && snap.item) {
-      el =
-        all.find(
-          (btn) => (btn.dataset.a2Item || "") === snap.item && (btn.dataset.a2Variant || "") === snap.variant
-        ) || null;
-    }
-    if (!el && snap.item) el = all.find((btn) => (btn.dataset.a2Item || "") === snap.item) || null;
-    if (!el) el = all[0] || null;
-    if (!el && fallbackSelector) el = $(fallbackSelector, root);
-    return el;
-  };
-
-  const restoreFocus = (snap) => {
-    if (!snap) return;
-    let el = null;
-    if (snap.scope === "row") {
-      el = findAction(rowActions.get(snap.row), snap);
-    } else if (snap.scope === "picker") {
-      el = findAction(pickerBody, snap);
-    } else if (snap.scope === "drawer") {
-      el = findAction(itemsEl, snap);
-      if (!el && drawer) {
-        el = $(".a2-cart-primary:not(.is-disabled)", drawer) || $(".a2-icon-btn", drawer);
-      }
-    }
-    if (el && typeof el.focus === "function") el.focus({ preventScroll: true });
-  };
-
-  /* ————————————————————————————— OPEN / CLOSE ————————————————————————————— */
 
   const syncToastLayer = () => {
     if (toast) toast.classList.toggle("is-over-modal", drawerOpen || pickerOpen);
@@ -613,13 +663,13 @@
   };
 
   const openPicker = (itemId, trigger) => {
-    const item = menu.items[itemId];
-    if (!picker || !item || !Array.isArray(item.variants) || item.variants.length < 2) return;
+    const item = getItem(itemId);
+    if (!picker || !item || getVariants(item).length < 2) return;
     if (drawerOpen) closeDrawer();
     pickerItemId = itemId;
     pickerOpen = true;
+    lastFocus = trigger || document.activeElement;
     syncToastLayer();
-    pickerLastRow = trigger && typeof trigger.closest === "function" ? trigger.closest("[data-item-id]") : null;
     pickerOverlay.classList.add("is-open");
     pickerOverlay.setAttribute("aria-hidden", "false");
     picker.classList.add("is-open");
@@ -634,39 +684,22 @@
 
   const closePicker = (restore = true) => {
     if (!picker || !pickerOpen) return;
-    const row = pickerLastRow;
     pickerOpen = false;
     syncToastLayer();
     pickerItemId = null;
-    pickerLastRow = null;
     picker.classList.remove("is-open");
     picker.setAttribute("aria-hidden", "true");
     pickerOverlay.classList.remove("is-open");
     pickerOverlay.setAttribute("aria-hidden", "true");
     if (!drawerOpen) document.body.classList.remove("locked");
-    if (restore && row) {
-      const action = rowActions.get(row);
-      const btn = action ? $("[data-a2-act]", action) : null;
-      if (btn) btn.focus({ preventScroll: true });
-    }
+    const target = lastFocus;
+    lastFocus = null;
+    if (restore && target && typeof target.focus === "function") target.focus({ preventScroll: true });
   };
 
-  /* ————————————————————————————— EVENTS ————————————————————————————— */
+  /* ————————————————————————— EVENTS / INIT ————————————————————————— */
 
-  const onReady = () => {
-    lines = load();
-    if (document.body.dataset.a2CartUi === "off") {
-      window.addEventListener("storage", (event) => {
-        if (event.key !== STORAGE_KEY) return;
-        lines = load();
-      });
-      return;
-    }
-    decorateRows();
-    buildChrome();
-    persist();
-    render();
-
+  const bindUiEvents = () => {
     document.addEventListener(
       "error",
       (event) => {
@@ -719,7 +752,7 @@
       if (act === "add") add(itemId, variantId);
       else if (act === "inc") increase(itemId, variantId);
       else if (act === "dec") decrease(itemId, variantId);
-      else removeAt(itemId, variantId);
+      else remove(itemId, variantId);
       restoreFocus(snap);
     });
 
@@ -759,22 +792,44 @@
         }
       }
     });
+  };
+
+  const onReady = () => {
+    const loaded = loadLines();
+    lines = loaded.lines;
+    persist(); // drop deleted/invalid items from saved cart
+
+    if (!UI_ENABLED) {
+      window.addEventListener("storage", (event) => {
+        if (event.key !== STORAGE_KEY) return;
+        lines = loadLines().lines;
+      });
+      return;
+    }
+
+    decorateRows();
+    buildChrome();
+    render();
+    bindUiEvents();
+
+    if (loaded.dropped > 0) {
+      announce("Some unavailable items were removed from your cart");
+    }
 
     window.addEventListener("storage", (event) => {
       if (event.key !== STORAGE_KEY) return;
-      const snap = captureFocus();
-      lines = load();
+      lines = loadLines().lines;
       render();
-      restoreFocus(snap);
     });
   };
 
   window.A2Cart = {
     storageKey: STORAGE_KEY,
     add,
+    setQty,
     increase,
     decrease,
-    remove: removeAt,
+    remove,
     clear,
     refresh: render,
     getSnapshot: getCartSnapshot,

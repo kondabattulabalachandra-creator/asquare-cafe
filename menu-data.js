@@ -1,18 +1,33 @@
 /* ==========================================================================
-   A² CAFÉ — Order menu catalogue
-   // Prices and images verified against the menu at https://kondabattulabalachandra-creator.github.io/asquare-cafe/index.html#story on 2025-08-15
-   Single source of truth for the Add to Cart feature.
-   - Prices are integers in INR and mirror the printed menu shown on menu.html.
-   - Product photos are external, free-to-use stock links (Unsplash / Pexels);
-     no image files are downloaded into this repository.
+   A² CAFÉ — MENU DATA (single source of truth)
+   --------------------------------------------------------------------------
+   Every part of the site reads from this file:
+     • menu.html   → menu rows, groups and prices (rendered by menu.js)
+     • cart.js     → cart drawer, totals, WhatsApp order
+     • checkout.js → order summary, totals, WhatsApp checkout
+
+   HOW TO UPDATE THE MENU (no other file needs editing):
+     1) CHANGE A PRICE
+        • Plain item: edit `price` (number, INR, no ₹ symbol).
+        • Variant item: edit the `price` inside each variant. The menu shows
+          the lowest variant price automatically.
+     2) ADD AN ITEM
+        • Copy any item block below, give it a new unique key + matching `id`,
+          and set `name`, `section`, `group`, `diet` ("veg" / "egg" / "nonveg"),
+          `price` and `image`. It appears in the menu, cart and checkout
+          automatically. A new `group` name also appears automatically.
+     3) DELETE AN ITEM
+        • Remove its block, or set `available: false` to hide it while keeping
+          the data. Saved carts drop removed items automatically on next load.
+     4) ADD AN ITEM WITH OPTIONS
+        • Use `variants: [{ id, label, price, diet }]` instead of `price`.
+     5) SECTIONS / GROUPS
+        • Add or reorder sections/groups in `sections` below. New groups
+          created by added items are appended automatically to their section.
    ========================================================================== */
 
 (() => {
   "use strict";
-
-  const U = (id) => `https://images.unsplash.com/${id}?auto=format&fit=crop&w=160&h=160&q=55`;
-  const PX = (id) =>
-    `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop`;
 
   const IMG = {
     nuggets: "https://images.unsplash.com/photo-1569058242253-92a9c755a0ec?auto=format&fit=crop&w=160&h=160&q=55",
@@ -57,7 +72,49 @@
     hamSandwich: "https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=160&h=160&q=55",
   };
 
-  const items = {
+  /* Section/group layout configuration used by menu.js.
+     - name must match the `group` field on items
+     - note is the small right-hand label in the group heading
+     - layout: "full" = full width, "half" = half width (halves pair into two columns)
+     New groups/items not listed here are still rendered automatically. */
+  const sections = [
+    {
+      id: "small-plates",
+      name: "SMALL PLATES",
+      groups: [
+        { name: "BEST OF QUIKS", note: "NON-VEG", layout: "full" },
+        { name: "NON-VEG APPETIZERS", note: "NON-VEG", layout: "half" },
+        { name: "PLATTERS", note: "TO SHARE", layout: "half" },
+      ],
+    },
+    {
+      id: "pizzas",
+      name: "PIZZAS",
+      groups: [{ name: "PIZZAS", note: "VEG & NON-VEG", layout: "full" }],
+    },
+    {
+      id: "rice-noodles",
+      name: "RICE & NOODLES",
+      groups: [
+        { name: "FRIED RICE", note: "VEG · PANEER · EGG · CHICKEN · MIX", layout: "full" },
+        { name: "NOODLES", note: "VEG · PANEER · EGG · CHICKEN · MIX", layout: "full" },
+        { name: "CHINESE GRAVIES", note: "VEG · PANEER · CHICKEN", layout: "full" },
+      ],
+    },
+    {
+      id: "sandwiches",
+      name: "SANDWICHES",
+      groups: [
+        { name: "VEG SANDWICHES", note: "VEG", layout: "half" },
+        { name: "NON-VEG SANDWICHES", note: "NON-VEG", layout: "half" },
+      ],
+    },
+  ];
+
+  /* ————————————————————————————————————————————————————————————————————————
+     EDIT THE MENU BELOW
+     ———————————————————————————————————————————————————————————————————————— */
+  const rawItems = {
 
     /* ---- small-plates ---- */
     "chicken-nuggets": { id: "chicken-nuggets", name: "Chicken Nuggets", section: "small-plates", group: "BEST OF QUIKS", diet: "nonveg", price: 349, image: IMG.nuggets },
@@ -66,7 +123,7 @@
     "crispy-fish-strips": { id: "crispy-fish-strips", name: "Crispy Fish Strips", section: "small-plates", group: "BEST OF QUIKS", diet: "nonveg", price: 399, image: IMG.fish },
     "tempura-prawns": { id: "tempura-prawns", name: "Tempura Prawns", section: "small-plates", group: "BEST OF QUIKS", diet: "nonveg", price: 399, image: IMG.prawns },
     "chicken-wings-drums": { id: "chicken-wings-drums", name: "Chicken Wings / Drums", section: "small-plates", group: "BEST OF QUIKS", diet: "nonveg", price: 379, image: IMG.wings },
-    "mexican-cheesy-chicken-fries": { id: "mexican-cheesy-chicken-fries", name: "Mexican Cheesy Chicken Fries Peri Peri \u00b7 BBQ \u00b7 Tandoori spiced", section: "small-plates", group: "BEST OF QUIKS", diet: "nonveg", price: 399, image: IMG.fries, note: "Peri Peri \u00b7 BBQ \u00b7 Tandoori spiced" },
+    "mexican-cheesy-chicken-fries": { id: "mexican-cheesy-chicken-fries", name: "Mexican Cheesy Chicken Fries", section: "small-plates", group: "BEST OF QUIKS", diet: "nonveg", price: 399, image: IMG.fries, note: "Peri Peri \u00b7 BBQ \u00b7 Tandoori spiced" },
     "scrambled-eggs": { id: "scrambled-eggs", name: "Scrambled Eggs", section: "small-plates", group: "BEST OF QUIKS", diet: "egg", price: 249, image: IMG.eggDish },
     "fried-eggs": { id: "fried-eggs", name: "Fried Eggs", section: "small-plates", group: "BEST OF QUIKS", diet: "egg", price: 249, image: IMG.friedEgg },
     "chicken-tender": { id: "chicken-tender", name: "Chicken Tender", section: "small-plates", group: "NON-VEG APPETIZERS", diet: "nonveg", price: 399, image: IMG.tender },
@@ -88,7 +145,7 @@
     "grilled-chicken-pizza": { id: "grilled-chicken-pizza", name: "Grilled Chicken Pizza", section: "pizzas", group: "PIZZAS", diet: "nonveg", price: 399, image: IMG.grilledChickenPizza },
     "chicken-pepperoni-pizza": { id: "chicken-pepperoni-pizza", name: "Chicken Pepperoni Pizza", section: "pizzas", group: "PIZZAS", diet: "nonveg", price: 449, image: IMG.pepperoniPizza },
     "prawns-pizza": { id: "prawns-pizza", name: "Prawn\u2019s Pizza", section: "pizzas", group: "PIZZAS", diet: "nonveg", price: 449, image: IMG.prawnsPizza },
-    "amas-elite-special-mix-nonveg-pizza": { id: "amas-elite-special-mix-nonveg-pizza", name: "Amas Elite Special Mix of NonVeg Pizza Chicken \u00b7 Fish \u00b7 Prawns", section: "pizzas", group: "PIZZAS", diet: "nonveg", price: 599, image: IMG.amasPizza, note: "Chicken \u00b7 Fish \u00b7 Prawns" },
+    "amas-elite-special-mix-nonveg-pizza": { id: "amas-elite-special-mix-nonveg-pizza", name: "Amas Elite Special Mix of NonVeg Pizza", section: "pizzas", group: "PIZZAS", diet: "nonveg", price: 599, image: IMG.amasPizza, note: "Chicken \u00b7 Fish \u00b7 Prawns" },
 
     /* ---- rice-noodles ---- */
     "rice": {
@@ -282,10 +339,105 @@
     "bbq-chicken-sandwich": { id: "bbq-chicken-sandwich", name: "BBQ Chicken Sandwich", section: "sandwiches", group: "NON-VEG SANDWICHES", diet: "nonveg", price: 349, image: IMG.hamSandwich },
   };
 
+  /* ————————————————————————————————————————————————————————————————————————
+     DO NOT EDIT BELOW — normalization + shared helpers
+     ———————————————————————————————————————————————————————————————————————— */
+
+  const toPrice = (value) => {
+    if (value === null || value === undefined || value === "") return null;
+    const n = Number(value);
+    return Number.isFinite(n) && n >= 0 ? Math.round(n) : null;
+  };
+
+  const normalizeItem = (key, src) => {
+    if (!src || src.available === false) return null;
+    const id = String(src.id || key || "").trim();
+    const name = String(src.name || "").trim();
+    if (!id || !name) return null;
+
+    let variants = null;
+    if (Array.isArray(src.variants) && src.variants.length) {
+      const list = [];
+      src.variants.forEach((variant, index) => {
+        if (!variant) return;
+        const variantId = String(variant.id || `option-${index + 1}`).trim();
+        const price = toPrice(variant.price);
+        if (!variantId || price === null) return;
+        list.push({
+          id: variantId,
+          label: String(variant.label || variantId),
+          price,
+          diet: String(variant.diet || src.diet || "veg"),
+        });
+      });
+      if (list.length) variants = list;
+    }
+
+    const price = variants ? Math.min(...variants.map((v) => v.price)) : toPrice(src.price);
+    if (price === null) return null;
+
+    const item = {
+      id,
+      name,
+      section: String(src.section || "menu"),
+      group: String(src.group || "MENU"),
+      diet: String(src.diet || (variants && variants[0] ? variants[0].diet : "veg")),
+      price,
+      image: String(src.image || ""),
+    };
+    if (src.note) item.note = String(src.note);
+    if (variants) item.variants = variants;
+    return item;
+  };
+
+  const items = {};
+  Object.keys(rawItems).forEach((key) => {
+    const item = normalizeItem(key, rawItems[key]);
+    if (item) items[item.id] = item;
+  });
+
+  const formatINR = (amount) => {
+    const n = Number(amount);
+    return `₹${(Number.isFinite(n) ? n : 0).toLocaleString("en-IN")}`;
+  };
+
+  const getItem = (itemId) => items[itemId] || null;
+
+  const findVariant = (item, variantId) => {
+    if (!item || !Array.isArray(item.variants) || !item.variants.length) return null;
+    return item.variants.find((v) => v.id === variantId) || null;
+  };
+
+  const resolveItem = (itemOrId) => (typeof itemOrId === "string" ? items[itemOrId] || null : itemOrId || null);
+
+  const getUnitPrice = (itemOrId, variantId = "") => {
+    const item = resolveItem(itemOrId);
+    if (!item) return null;
+    if (Array.isArray(item.variants) && item.variants.length) {
+      const variant =
+        findVariant(item, variantId) || (item.variants.length === 1 && !variantId ? item.variants[0] : null);
+      return variant ? variant.price : null;
+    }
+    return Number.isFinite(item.price) ? item.price : null;
+  };
+
+  const getItemLabel = (itemOrId, variantId = "") => {
+    const item = resolveItem(itemOrId);
+    if (!item) return "";
+    const variant = findVariant(item, variantId);
+    return variant ? `${item.name} (${variant.label})` : item.name;
+  };
+
   window.A2_MENU = {
     currency: "INR",
     whatsapp: "918143078777",
     maxQtyPerLine: 20,
+    sections,
     items,
+    formatINR,
+    getItem,
+    findVariant,
+    getUnitPrice,
+    getItemLabel,
   };
 })();

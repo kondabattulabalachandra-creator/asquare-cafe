@@ -1,10 +1,11 @@
 /* ==========================================================================
-   A² CAFÉ — Checkout page
-   - Renders the order summary from the cart stored by cart.js (localStorage).
-   - Validates the customer details form in the browser.
-   - Confirm Order builds a pre-filled WhatsApp click-to-chat message and
-     opens it in a new tab. The customer must press Send in WhatsApp — this
-     page never marks an order as submitted by itself.
+   A² CAFÉ — Checkout logic
+   --------------------------------------------------------------------------
+   • Reads the order from window.A2Cart (which is backed by menu-data.js).
+   • Prices and line totals are always recalculated from the current menu, so
+     price edits or deleted items in menu-data.js reflect here automatically.
+   • Validates customer details, then opens WhatsApp with a pre-filled order.
+     The order is only confirmed once the customer presses Send in WhatsApp.
    ========================================================================== */
 
 (() => {
@@ -22,26 +23,26 @@
       "'": "&#39;",
     }[ch]));
 
+  const menu = window.A2_MENU || {};
   const cart = window.A2Cart;
-  const formatINR = (amount) =>
-    cart && typeof cart.formatINR === "function"
-      ? cart.formatINR(amount)
-      : `₹${Number(amount || 0).toLocaleString("en-IN")}`;
   const STORAGE_KEY = (cart && cart.storageKey) || "a2_cart_v1";
-  const WHATSAPP = String((window.A2_MENU && window.A2_MENU.whatsapp) || "918143078777").replace(/\D/g, "");
+
+  const formatINR =
+    cart && typeof cart.formatINR === "function"
+      ? cart.formatINR
+      : (amount) => `₹${Number(amount || 0).toLocaleString("en-IN")}`;
+
+  const WHATSAPP = String(menu.whatsapp || "918143078777").replace(/\D/g, "");
 
   const getSnapshot = () => {
     if (cart && typeof cart.getSnapshot === "function") return cart.getSnapshot();
     return { lines: [], count: 0, subtotal: 0 };
   };
 
-  /* ————————————————————————————— ORDER SUMMARY ————————————————————————————— */
+  /* ————————————————————————— ORDER SUMMARY ————————————————————————— */
 
   const summaryEl = $("[data-co-summary]");
   const countEl = $("[data-co-count]");
-
-  const thumbHTML = (line) =>
-    `<span class="co-thumb" aria-hidden="true"><img src="${esc(line.image)}" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>`;
 
   const summaryLineHTML = (line) => {
     const nameHTML = line.variantLabel
@@ -49,7 +50,7 @@
       : esc(line.name);
     return (
       `<article class="co-sline">` +
-      thumbHTML(line) +
+      `<span class="co-thumb" aria-hidden="true"><img src="${esc(line.image)}" alt="" width="48" height="48" loading="lazy" decoding="async" referrerpolicy="no-referrer"></span>` +
       `<div class="co-sline-main">` +
       `<h3 class="co-sline-name">${nameHTML}</h3>` +
       `<p class="co-sline-meta">${line.qty} × ${formatINR(line.unitPrice)}</p>` +
@@ -89,23 +90,25 @@
       `<a class="co-summary-edit" href="menu.html">EDIT CART IN MENU <span aria-hidden="true">→</span></a>`;
   };
 
-  /* ————————————————————————————— CHECKOUT FORM ————————————————————————————— */
+  /* ————————————————————————— FORM ————————————————————————— */
 
   const form = $("#checkoutForm");
-  const nameInput = $("#coName", form);
-  const phoneInput = $("#coPhone", form);
-  const notesInput = $("#coNotes", form);
-  const addressField = $("[data-co-address-field]", form);
-  const addressInput = $("#coAddress", form);
-  const typeInputs = $$('input[name="orderType"]', form);
-  const statusEl = $("[data-co-status]", form);
+  const nameInput = $("#coName", form || document);
+  const phoneInput = $("#coPhone", form || document);
+  const notesInput = $("#coNotes", form || document);
+  const addressField = $("[data-co-address-field]", form || document);
+  const addressInput = $("#coAddress", form || document);
+  const typeInputs = $$('input[name="orderType"]', form || document);
+  const statusEl = $("[data-co-status]", form || document);
 
-  const fields = {
-    name: { input: nameInput, error: $("#coNameError", form) },
-    orderType: { inputs: typeInputs, error: $("#coOrderTypeError", form) },
-    phone: { input: phoneInput, error: $("#coPhoneError", form) },
-    address: { input: addressInput, error: $("#coAddressError", form) },
-  };
+  const fields = form
+    ? {
+        name: { input: nameInput, error: $("#coNameError", form) },
+        orderType: { inputs: typeInputs, error: $("#coOrderTypeError", form) },
+        phone: { input: phoneInput, error: $("#coPhoneError", form) },
+        address: { input: addressInput, error: $("#coAddressError", form) },
+      }
+    : {};
 
   const MESSAGES = {
     nameEmpty: "Please enter your name.",
@@ -126,7 +129,7 @@
   const selectedOrderType = () => (typeInputs.find((el) => el.checked) || {}).value || "";
 
   const validateName = () => {
-    const value = nameInput.value.trim();
+    const value = nameInput ? nameInput.value.trim() : "";
     if (!value) return MESSAGES.nameEmpty;
     if (value.length < 2) return MESSAGES.nameShort;
     return "";
@@ -134,11 +137,12 @@
 
   const validateOrderType = () => (typeInputs.some((el) => el.checked) ? "" : MESSAGES.orderType);
 
-  const validatePhone = () => (/^[6-9]\d{9}$/.test(normalizePhoneDigits(phoneInput.value)) ? "" : MESSAGES.phone);
+  const validatePhone = () =>
+    /^[6-9]\d{9}$/.test(normalizePhoneDigits(phoneInput ? phoneInput.value : "")) ? "" : MESSAGES.phone;
 
   const validateAddress = () => {
     if (selectedOrderType() !== "delivery") return "";
-    const value = addressInput.value.trim().replace(/\s+/g, " ");
+    const value = addressInput ? addressInput.value.trim().replace(/\s+/g, " ") : "";
     if (!value) return MESSAGES.addressEmpty;
     if (value.length < 10) return MESSAGES.addressShort;
     return "";
@@ -172,8 +176,6 @@
     statusEl.className = `co-status${tone ? ` ${tone}` : ""}`;
   };
 
-  /* ——————————————————————— DELIVERY ADDRESS VISIBILITY ——————————————————————— */
-
   const syncAddressField = () => {
     if (!addressField || !addressInput) return;
     const isDelivery = selectedOrderType() === "delivery";
@@ -182,7 +184,7 @@
     if (!isDelivery) setFieldError("address", "");
   };
 
-  /* —————————————————————— WHATSAPP HAND-OFF PANEL —————————————————————— */
+  /* ————————————————————————— WHATSAPP HAND-OFF PANEL ————————————————————————— */
 
   const waPanel = $("[data-co-wa-panel]");
   const waKicker = $("[data-co-wa-kicker]", waPanel || document);
@@ -223,7 +225,7 @@
     }
   };
 
-  /* ——————————————————————— WHATSAPP ORDER MESSAGE ——————————————————————— */
+  /* ————————————————————————— WHATSAPP ORDER MESSAGE ————————————————————————— */
 
   const orderTypeLabel = (value) =>
     value === "delivery" ? "Home Delivery" : value === "dine-in" ? "Eat at Restaurant (Dine-in)" : "";
@@ -260,20 +262,26 @@
   const buildWhatsAppUrl = (snapshot, details) =>
     `https://wa.me/${WHATSAPP}?text=${encodeURIComponent(buildWhatsAppMessage(snapshot, details))}`;
 
+  /* ————————————————————————— FORM EVENTS ————————————————————————— */
+
   const initForm = () => {
     if (!form) return;
 
     syncAddressField();
 
-    nameInput.addEventListener("blur", () => setFieldError("name", validateName()));
-    nameInput.addEventListener("input", () => {
-      if (nameInput.getAttribute("aria-invalid") === "true") setFieldError("name", validateName());
-    });
+    if (nameInput) {
+      nameInput.addEventListener("blur", () => setFieldError("name", validateName()));
+      nameInput.addEventListener("input", () => {
+        if (nameInput.getAttribute("aria-invalid") === "true") setFieldError("name", validateName());
+      });
+    }
 
-    phoneInput.addEventListener("blur", () => setFieldError("phone", validatePhone()));
-    phoneInput.addEventListener("input", () => {
-      if (phoneInput.getAttribute("aria-invalid") === "true") setFieldError("phone", validatePhone());
-    });
+    if (phoneInput) {
+      phoneInput.addEventListener("blur", () => setFieldError("phone", validatePhone()));
+      phoneInput.addEventListener("input", () => {
+        if (phoneInput.getAttribute("aria-invalid") === "true") setFieldError("phone", validatePhone());
+      });
+    }
 
     if (addressInput) {
       addressInput.addEventListener("blur", () => {
@@ -363,7 +371,7 @@
     });
   };
 
-  /* ————————————————————————————— INIT ————————————————————————————— */
+  /* ————————————————————————— INIT ————————————————————————— */
 
   const init = () => {
     renderSummary();
@@ -383,6 +391,7 @@
     window.addEventListener("storage", (event) => {
       if (event.key !== STORAGE_KEY) return;
       renderSummary();
+      clearStaleOffer();
     });
   };
 
