@@ -3561,8 +3561,9 @@ ul {
   .section-meta span:last-child { text-align: right; }
 
   .hero { min-height: 100svh; }
-  .hero-media img { object-position: 58% center; }
-  .hero-content { padding-top: 118px; }
+  .hero-media { top: 0; bottom: -16%; }
+  .hero-media img { object-position: 38% center; }
+  .hero-content { padding-top: 92px; }
   .hero-title { font-size: clamp(2.35rem, 10.4vw, 4rem); line-height: 0.94; }
   .hero-title .line { padding-bottom: 0.05em; }
   .hero-eyebrow { font-size: 8px; letter-spacing: 0.18em; margin-bottom: 22px; }
