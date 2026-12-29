@@ -820,6 +820,11 @@ ul {
   to { opacity: 1; transform: translateY(0); }
 }
 
+@keyframes heroFade {
+  from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
 .hero-title .line {
   display: block;
   overflow: hidden;
@@ -3902,4 +3907,113 @@ body.nav-open .whatsapp-float {
   opacity: 0;
   visibility: hidden;
   pointer-events: none;
+}
+
+/* ==========================================================================
+   Prominent Explore Menu CTA (hero + homepage menu section)
+   ========================================================================== */
+
+.btn.explore-menu-btn {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  gap: 12px;
+  border: 1px solid rgba(255, 248, 230, 0.42);
+  border-radius: 999px;
+  background: linear-gradient(110deg, #b98a43 0%, #e9cb8e 28%, #c9a262 50%, #f3dcaa 72%, #bd924b 100%);
+  background-size: 220% 100%;
+  color: #17120a;
+  font-weight: 700;
+  letter-spacing: 0.17em;
+  box-shadow: 0 16px 38px rgba(0, 0, 0, 0.32), 0 10px 26px rgba(197, 163, 106, 0.26),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5), inset 0 -1px 0 rgba(90, 60, 26, 0.25);
+  transition: transform 0.35s var(--ease), box-shadow 0.35s var(--ease),
+    background-position 0.7s var(--ease);
+}
+
+.btn.explore-menu-btn::before {
+  content: "";
+  position: absolute;
+  top: -20%;
+  bottom: -20%;
+  left: -45%;
+  width: 34%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.55), transparent);
+  transform: skewX(-22deg);
+  transition: left 0.75s var(--ease);
+  pointer-events: none;
+  z-index: 0;
+}
+
+.btn.explore-menu-btn:hover {
+  background-position: 100% 0;
+  color: #17120a;
+  transform: translateY(-3px);
+  box-shadow: 0 22px 48px rgba(0, 0, 0, 0.36), 0 14px 34px rgba(197, 163, 106, 0.36),
+    inset 0 1px 0 rgba(255, 255, 255, 0.5);
+}
+
+.btn.explore-menu-btn:hover::before {
+  left: 120%;
+}
+
+.btn.explore-menu-btn > * {
+  position: relative;
+  z-index: 1;
+}
+
+.btn.explore-menu-btn .explore-menu-icon {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  flex: 0 0 auto;
+  width: 28px;
+  height: 28px;
+  margin-left: -6px;
+  border-radius: 50%;
+  background: #17130c;
+  color: #f1d9a6;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25), inset 0 1px 0 rgba(255, 255, 255, 0.18);
+}
+
+.btn.explore-menu-btn .arrow {
+  font-size: 14px;
+  line-height: 1;
+}
+
+.btn.explore-menu-btn:focus-visible {
+  outline: 2px solid #f4e1b8;
+  outline-offset: 4px;
+}
+
+@media (max-width: 720px) {
+  .hero-actions .btn.btn-gold.explore-menu-btn {
+    width: 100%;
+    min-height: 58px;
+    padding: 0 20px;
+    gap: 11px;
+    font-size: 9.5px;
+    letter-spacing: 0.17em;
+  }
+
+  .hero-actions .btn.explore-menu-btn .explore-menu-icon {
+    width: 30px;
+    height: 30px;
+    margin-left: -2px;
+  }
+
+  .menu-foot {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 12px;
+  }
+
+  .menu-foot .btn.explore-menu-btn {
+    width: 100%;
+    min-height: 56px;
+  }
+
+  .menu-note {
+    text-align: center;
+  }
 }
