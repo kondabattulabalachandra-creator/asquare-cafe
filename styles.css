@@ -3822,10 +3822,11 @@ ul {
 .photo-grid {
   display: grid;
   grid-template-columns: repeat(4, minmax(0, 1fr));
-  grid-template-rows: repeat(3, clamp(180px, 19vw, 250px));
+  grid-template-rows: repeat(4, clamp(150px, 16vw, 210px));
   grid-template-areas:
-    "hero hero blue wide"
-    "neon tour tour wide"
+    "tour tour tour tour"
+    "tour tour tour tour"
+    "hero blue wide neon"
     "burger wrap pasta chicken";
   gap: clamp(12px, 1.5vw, 20px);
   margin-top: clamp(34px, 4vw, 56px);
@@ -3880,26 +3881,40 @@ ul {
   .photo-grid {
     grid-template-columns: repeat(2, minmax(0, 1fr));
     grid-template-rows: none;
-    grid-auto-rows: clamp(160px, 24vw, 220px);
+    grid-auto-rows: clamp(150px, 20.5vw, 190px);
     grid-template-areas:
-      "hero hero"
-      "blue neon"
       "tour tour"
-      "wide wrap"
-      "burger pasta"
-      "chicken chicken";
+      "tour tour"
+      "hero blue"
+      "wide neon"
+      "burger wrap"
+      "pasta chicken";
   }
 }
 
 @media (max-width: 720px) {
   .photo-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-rows: none;
+    grid-auto-rows: auto;
+    grid-template-areas:
+      "tour tour"
+      "hero blue"
+      "wide neon"
+      "burger wrap"
+      "pasta chicken";
     gap: 10px;
-    grid-auto-rows: clamp(132px, 38vw, 180px);
     margin-top: 26px;
   }
 
   .photo-grid .gallery-item {
+    aspect-ratio: 1 / 1.04;
     border-radius: 10px;
+  }
+
+  .photo-grid .pt-tour {
+    aspect-ratio: 16 / 10;
+    grid-column: 1 / -1;
   }
 }
 
@@ -4016,5 +4031,78 @@ body.nav-open .whatsapp-float {
 
   .menu-note {
     text-align: center;
+  }
+}
+
+/* ==========================================================================
+   Featured 360° panorama tile — the centrepiece of the gallery
+   ========================================================================== */
+
+.photo-grid .pt-tour {
+  border: 1px solid rgba(185, 138, 67, 0.55);
+  box-shadow: 0 24px 55px rgba(71, 53, 26, 0.22), inset 0 0 0 1px rgba(255, 255, 255, 0.28);
+}
+
+.photo-grid .pt-tour:hover {
+  box-shadow: 0 30px 70px rgba(71, 53, 26, 0.3), inset 0 0 0 1px rgba(255, 255, 255, 0.35);
+}
+
+.photo-grid .pt-tour .gallery-shade {
+  background: linear-gradient(180deg, rgba(5, 5, 5, 0.08) 0%, transparent 35%, rgba(5, 5, 5, 0.22) 58%, rgba(5, 5, 5, 0.88) 100%);
+}
+
+.photo-grid .pt-tour .gallery-360-badge {
+  top: clamp(16px, 2vw, 26px);
+  left: clamp(16px, 2vw, 26px);
+  width: clamp(48px, 4.4vw, 68px);
+  height: clamp(48px, 4.4vw, 68px);
+  font-size: clamp(9px, 0.85vw, 12px);
+  font-weight: 600;
+  color: #f3dcaa;
+  border-color: rgba(243, 220, 170, 0.75);
+  background: rgba(5, 5, 5, 0.42);
+  backdrop-filter: blur(8px);
+}
+
+.photo-grid .pt-tour .gallery-360-copy {
+  left: clamp(18px, 2.4vw, 30px);
+  bottom: clamp(16px, 2.2vw, 28px);
+  gap: 6px;
+  font-size: clamp(8px, 0.75vw, 10px);
+  letter-spacing: 0.24em;
+}
+
+.photo-grid .pt-tour .gallery-360-copy span:first-child {
+  color: rgba(245, 240, 231, 0.86);
+}
+
+.photo-grid .pt-tour .gallery-360-copy span:last-child {
+  font-size: clamp(1.5rem, 2.4vw, 2.35rem);
+  color: #f1d9a6;
+  text-shadow: 0 2px 14px rgba(0, 0, 0, 0.45);
+}
+
+@media (max-width: 720px) {
+  .photo-grid .pt-tour .gallery-360-badge {
+    top: 12px;
+    left: 12px;
+    width: 42px;
+    height: 42px;
+    font-size: 8px;
+  }
+
+  .photo-grid .pt-tour .gallery-360-copy {
+    left: 14px;
+    bottom: 12px;
+    gap: 3px;
+  }
+
+  .photo-grid .pt-tour .gallery-360-copy span:first-child {
+    font-size: 7px;
+    letter-spacing: 0.2em;
+  }
+
+  .photo-grid .pt-tour .gallery-360-copy span:last-child {
+    font-size: clamp(1.25rem, 5vw, 1.6rem);
   }
 }
