@@ -84,6 +84,10 @@
         {
           "name": "PLATTERS",
           "layout": "full"
+        },
+        {
+          "name": "SIZZLERS",
+          "layout": "full"
         }
       ]
     },
@@ -99,7 +103,7 @@
     },
     {
       "id": "sandwiches",
-      "name": "SANDWICHES",
+      "name": "SANDWICHES & WRAPS",
       "groups": [
         {
           "name": "VEG SANDWICH'S",
@@ -108,12 +112,42 @@
         {
           "name": "NON VEG SANDWICH'S",
           "layout": "full"
+        },
+        {
+          "name": "BURRITOS",
+          "layout": "full"
+        },
+        {
+          "name": "QUESADILLAS",
+          "layout": "full"
+        }
+      ]
+    },
+    {
+      "id": "south-indian",
+      "name": "SOUTH INDIAN",
+      "groups": [
+        {
+          "name": "SOUTH INDIAN STARTERS – VEG",
+          "layout": "full"
+        },
+        {
+          "name": "SOUTH INDIAN STARTERS – NON VEG",
+          "layout": "full"
+        },
+        {
+          "name": "SOUTH INDIAN PULAO'S",
+          "layout": "full"
+        },
+        {
+          "name": "SOUTH INDIAN RICE",
+          "layout": "full"
         }
       ]
     },
     {
       "id": "shakes-juices",
-      "name": "SHAKES & JUICES",
+      "name": "SHAKES, JUICES & MOCKTAILS",
       "groups": [
         {
           "name": "THICKSHAKES",
@@ -121,6 +155,14 @@
         },
         {
           "name": "FRESH FRUIT JUICES",
+          "layout": "full"
+        },
+        {
+          "name": "MOCKTAILS",
+          "layout": "full"
+        },
+        {
+          "name": "MOJITOS",
           "layout": "full"
         }
       ]
@@ -234,9 +276,9 @@
         { id: "manch-tossed", label: "Manch. Tossed", price: 329, diet: "veg" }
       ], image: "https://images.unsplash.com/photo-1626074353765-517a681e40be?auto=format&fit=crop&w=160&h=160&q=55" },
     "chicken-momos": { id: "chicken-momos", name: "Chicken Momos (6 pieces)", section: "soups-salads", group: "DIMSUM MOMO'S VEG/NON-VEG", diet: "nonveg", variants: [
-        { id: "steamed", label: "Steamed", price: 279, diet: "veg" },
-        { id: "fried", label: "Fried", price: 299, diet: "veg" },
-        { id: "manch-tossed", label: "Manch. Tossed", price: 329, diet: "veg" }
+        { id: "steamed", label: "Steamed", price: 279, diet: "nonveg" },
+        { id: "fried", label: "Fried", price: 299, diet: "nonveg" },
+        { id: "manch-tossed", label: "Manch. Tossed", price: 329, diet: "nonveg" }
       ], image: "https://images.unsplash.com/photo-1563245372-f21724e3856d?auto=format&fit=crop&w=160&h=160&q=55" },
     /* CHOPSUEY */
     "american-chopsuey": { id: "american-chopsuey", name: "American Chopsuey", section: "small-plates", group: "CHOPSUEY", diet: "veg", variants: [
@@ -365,10 +407,10 @@
     /* FRESH FRUIT JUICES */
     "black-grape": { id: "black-grape", name: "Black Grape", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 149, image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=160&h=160&q=55" },
     "muskmelon": { id: "muskmelon", name: "Muskmelon", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 149, image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=160&h=160&q=55" },
-    "pineapple": { id: "pineapple", name: "Pineapple", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 149, image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=160&h=160&q=55" },
+    "pineapple": { id: "pineapple", name: "Pineapple", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 149, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/15-09-26-RalfR-WLC-0067.jpg/500px-15-09-26-RalfR-WLC-0067.jpg" },
     "watermelon": { id: "watermelon", name: "Watermelon", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 149, image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=160&h=160&q=55" },
     "beetroot": { id: "beetroot", name: "Beetroot", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 129, image: "https://images.unsplash.com/photo-1600271886742-f049cd451bba?auto=format&fit=crop&w=160&h=160&q=55" },
-    "avocado": { id: "avocado", name: "Avocado", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 179, image: "https://images.unsplash.com/photo-1546173159-315724a31696?auto=format&fit=crop&w=160&h=160&q=55" },
+    "avocado": { id: "avocado", name: "Avocado", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 179, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/15-09-26-RalfR-WLC-0067.jpg/500px-15-09-26-RalfR-WLC-0067.jpg" },
     "abc": { id: "abc", name: "ABC", section: "shakes-juices", group: "FRESH FRUIT JUICES", diet: "veg", price: 179, image: "https://images.unsplash.com/photo-1613478223719-2ab802602423?auto=format&fit=crop&w=160&h=160&q=55" },
     /* HOT TEA */
     "regular-chai": { id: "regular-chai", name: "Regular Chai", section: "coffee-chocolate", group: "HOT TEA", diet: "veg", price: 109, image: "https://images.unsplash.com/photo-1576092768241-dec231879fc3?auto=format&fit=crop&w=160&h=160&q=55" },
@@ -452,6 +494,81 @@
     "strawberry-pancake": { id: "strawberry-pancake", name: "Strawberry Pancake", section: "desserts", group: "PANCAKES", diet: "veg", price: 199, image: "https://images.unsplash.com/photo-1484723091739-30a097e8f929?auto=format&fit=crop&w=160&h=160&q=55" },
     "blueberry-pancake": { id: "blueberry-pancake", name: "Blueberry Pancake", section: "desserts", group: "PANCAKES", diet: "veg", price: 229, image: "https://images.unsplash.com/photo-1506084868230-bb9d95c24759?auto=format&fit=crop&w=160&h=160&q=55" },
     "chocolate-pancake": { id: "chocolate-pancake", name: "Chocolate Pancake", section: "desserts", group: "PANCAKES", diet: "veg", price: 229, image: "https://images.unsplash.com/photo-1528207776546-365bb710ee93?auto=format&fit=crop&w=160&h=160&q=55" },
+    /* SOUTH INDIAN STARTERS – VEG */
+    "nalla-karam-paneer": { id: "nalla-karam-paneer", name: "Nalla Karam Paneer", section: "south-indian", group: "SOUTH INDIAN STARTERS – VEG", diet: "veg", price: 299, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Paneer_Fry_03062015.jpg/500px-Paneer_Fry_03062015.jpg" },
+    "paneer-ghee-roast": { id: "paneer-ghee-roast", name: "Paneer Ghee Roast", section: "south-indian", group: "SOUTH INDIAN STARTERS – VEG", diet: "veg", price: 299, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Paneer_Fry_03062015.jpg/500px-Paneer_Fry_03062015.jpg" },
+    "karivepaku-mushroom": { id: "karivepaku-mushroom", name: "Karivepaku Mushroom", section: "south-indian", group: "SOUTH INDIAN STARTERS – VEG", diet: "veg", price: 349, image: "https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+    "mushroom-vepudu": { id: "mushroom-vepudu", name: "Mushroom Vepudu", section: "south-indian", group: "SOUTH INDIAN STARTERS – VEG", diet: "veg", price: 349, image: "https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+    "mushroom-ghee-roast": { id: "mushroom-ghee-roast", name: "Mushroom Ghee Roast", section: "south-indian", group: "SOUTH INDIAN STARTERS – VEG", diet: "veg", price: 349, image: "https://images.pexels.com/photos/2474661/pexels-photo-2474661.jpeg?auto=compress&cs=tinysrgb&w=160&h=160&fit=crop" },
+    "pachi-mirchi-paneer": { id: "pachi-mirchi-paneer", name: "Pachi Mirchi Paneer", section: "south-indian", group: "SOUTH INDIAN STARTERS – VEG", diet: "veg", price: 349, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/4/45/Paneer_Fry_03062015.jpg/500px-Paneer_Fry_03062015.jpg" },
+    /* SOUTH INDIAN STARTERS – NON VEG */
+    "telangana-kodi-vepudu": { id: "telangana-kodi-vepudu", name: "Telangana Kodi Vepudu", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 349, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chicken_65_%28Dish%29.jpg/330px-Chicken_65_%28Dish%29.jpg" },
+    "vellipaya-kodi-vepudu": { id: "vellipaya-kodi-vepudu", name: "Vellipaya Kodi Vepudu", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 349, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chicken_65_%28Dish%29.jpg/330px-Chicken_65_%28Dish%29.jpg" },
+    "kaju-chicken-pakodi": { id: "kaju-chicken-pakodi", name: "Kaju Chicken Pakodi", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 349, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/2/2b/Chicken_Pakoda.jpg/500px-Chicken_Pakoda.jpg" },
+    "telangana-chicken-fry": { id: "telangana-chicken-fry", name: "Telangana Chicken Fry", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chicken_65_%28Dish%29.jpg/330px-Chicken_65_%28Dish%29.jpg" },
+    "chicken-ghee-roast": { id: "chicken-ghee-roast", name: "Chicken Ghee Roast", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://images.unsplash.com/photo-1604908176997-125f25cc6f3d?auto=format&fit=crop&w=160&h=160&q=55" },
+    "karivepaku-mirchi-kodi-vepudu": { id: "karivepaku-mirchi-kodi-vepudu", name: "Karivepaku Mirchi Kodi Vepudu", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chicken_65_%28Dish%29.jpg/330px-Chicken_65_%28Dish%29.jpg" },
+    "a2-special-mutton-ghee-roast": { id: "a2-special-mutton-ghee-roast", name: "A² Special Mutton Ghee Roast", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/be/Mutton_Dry-Fry.jpg/500px-Mutton_Dry-Fry.jpg" },
+    "telangana-mutton-fry": { id: "telangana-mutton-fry", name: "Telangana Mutton Fry", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/44/2_Mutton_Fry.jpg/330px-2_Mutton_Fry.jpg" },
+    "royyala-vepudu": { id: "royyala-vepudu", name: "Royyala Vepudu", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://images.unsplash.com/photo-1559737558-2f5a35f4523b?auto=format&fit=crop&w=160&h=160&q=55" },
+    "fish-vepudu": { id: "fish-vepudu", name: "Fish Vepudu", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://images.unsplash.com/photo-1579208030886-b937da0925dc?auto=format&fit=crop&w=160&h=160&q=55" },
+    "natu-kodi-fry": { id: "natu-kodi-fry", name: "Natu Kodi Fry", section: "south-indian", group: "SOUTH INDIAN STARTERS – NON VEG", diet: "nonveg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/5/5d/Chicken_65_%28Dish%29.jpg/330px-Chicken_65_%28Dish%29.jpg" },
+    /* SOUTH INDIAN PULAO'S */
+    "paneer-pulao": { id: "paneer-pulao", name: "Paneer Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "veg", price: 279, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg/500px-Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg" },
+    "mushroom-pulao": { id: "mushroom-pulao", name: "Mushroom Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "veg", price: 279, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg/500px-Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg" },
+    "kaju-paneer-pulao": { id: "kaju-paneer-pulao", name: "Kaju Paneer Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "veg", price: 329, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg/500px-Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg" },
+    "a2-special-veg-pulao": { id: "a2-special-veg-pulao", name: "A² Special Veg Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "veg", price: 349, image: "https://upload.wikimedia.org/wikipedia/commons/thumb/6/69/Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg/500px-Homemade_Indian_vegetarian_vegetable_pulao_garnished_with_coriander_on_a_steel_plate_in_Hyderabad%2C_India.jpg" },
+    "kodi-pulao": { id: "kodi-pulao", name: "Kodi Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "nonveg", price: 349, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Andhra_Chicken_Pulao.jpg/500px-Andhra_Chicken_Pulao.jpg" },
+    "chicken-ghee-roast-pulao": { id: "chicken-ghee-roast-pulao", name: "Chicken Ghee Roast Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "nonveg", price: 379, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Andhra_Chicken_Pulao.jpg/500px-Andhra_Chicken_Pulao.jpg" },
+    "kaju-chicken-pulao": { id: "kaju-chicken-pulao", name: "Kaju Chicken Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "nonveg", price: 499, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Andhra_Chicken_Pulao.jpg/500px-Andhra_Chicken_Pulao.jpg" },
+    "a2-special-mutton-pulao": { id: "a2-special-mutton-pulao", name: "A² Special Mutton Pulao", section: "south-indian", group: "SOUTH INDIAN PULAO'S", diet: "nonveg", price: 549, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/7/7f/Ambur_Mutton_Briyani.jpg/500px-Ambur_Mutton_Briyani.jpg" },
+    /* SOUTH INDIAN RICE */
+    "sambar-rice": { id: "sambar-rice", name: "Sambar Rice", section: "south-indian", group: "SOUTH INDIAN RICE", diet: "veg", price: 249, image: "https://live.staticflickr.com/109/303071888_05b391e9bd_z.jpg" },
+    "chicken-sambar-rice": { id: "chicken-sambar-rice", name: "Chicken Sambar Rice", section: "south-indian", group: "SOUTH INDIAN RICE", diet: "nonveg", price: 299, image: "https://live.staticflickr.com/109/303071888_05b391e9bd_z.jpg" },
+    "mutton-sambar-rice": { id: "mutton-sambar-rice", name: "Mutton Sambar Rice", section: "south-indian", group: "SOUTH INDIAN RICE", diet: "nonveg", price: 379, image: "https://live.staticflickr.com/109/303071888_05b391e9bd_z.jpg" },
+    "a2-special-mutton-keema-pulao-sambar-rice": { id: "a2-special-mutton-keema-pulao-sambar-rice", name: "A² Special Mutton Keema Pulao Sambar Rice", section: "south-indian", group: "SOUTH INDIAN RICE", diet: "nonveg", price: 399, image: "https://live.staticflickr.com/109/303071888_05b391e9bd_z.jpg" },
+    /* SIZZLERS */
+    "grilled-veg-sizzler": { id: "grilled-veg-sizzler", name: "Grilled Veg Sizzler", section: "small-plates", group: "SIZZLERS", diet: "veg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Sizzler_with_cheese_balls_and_spaghetti_pasta.jpg/500px-Sizzler_with_cheese_balls_and_spaghetti_pasta.jpg" },
+    "cottage-cheese-sizzler": { id: "cottage-cheese-sizzler", name: "Cottage Cheese Sizzler", section: "small-plates", group: "SIZZLERS", diet: "veg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/cb/Sizzler_with_cheese_balls_and_spaghetti_pasta.jpg/500px-Sizzler_with_cheese_balls_and_spaghetti_pasta.jpg" },
+    "peri-peri-chicken-sizzler": { id: "peri-peri-chicken-sizzler", name: "Peri Peri Chicken Sizzler", section: "small-plates", group: "SIZZLERS", diet: "nonveg", price: 429, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Grilled_Chicken_Tikka_served_on_a_sizzling_platter_with_vegetables.jpg/500px-Grilled_Chicken_Tikka_served_on_a_sizzling_platter_with_vegetables.jpg" },
+    "seasoning-fish-prawns-sizzler": { id: "seasoning-fish-prawns-sizzler", name: "Seasoning Fish & Prawns Sizzler", section: "small-plates", group: "SIZZLERS", diet: "nonveg", price: 449, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/94/Grilled_Chicken_Tikka_served_on_a_sizzling_platter_with_vegetables.jpg/500px-Grilled_Chicken_Tikka_served_on_a_sizzling_platter_with_vegetables.jpg" },
+    /* BURRITOS */
+    "crispy-veg-burrito-baked-beans": { id: "crispy-veg-burrito-baked-beans", name: "Crispy Veg Burrito with Baked Beans", section: "sandwiches", group: "BURRITOS", diet: "veg", price: 349, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bean_and_cheese_burrito.jpg/500px-Bean_and_cheese_burrito.jpg" },
+    "grilled-veg-burrito-baked-beans": { id: "grilled-veg-burrito-baked-beans", name: "Grilled Veg Burrito with Baked Beans", section: "sandwiches", group: "BURRITOS", diet: "veg", price: 349, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bean_and_cheese_burrito.jpg/500px-Bean_and_cheese_burrito.jpg" },
+    "paneer-tikka-burrito-baked-beans": { id: "paneer-tikka-burrito-baked-beans", name: "Paneer Tikka Burrito with Baked Beans", section: "sandwiches", group: "BURRITOS", diet: "veg", price: 379, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f9/Bean_and_cheese_burrito.jpg/500px-Bean_and_cheese_burrito.jpg" },
+    "grilled-chicken-burrito-baked-beans": { id: "grilled-chicken-burrito-baked-beans", name: "Grilled Chicken Burrito with Baked Beans", section: "sandwiches", group: "BURRITOS", diet: "nonveg", price: 399, image: "assets/photos/food-wrap.webp" },
+    "crispy-chicken-burrito-baked-beans": { id: "crispy-chicken-burrito-baked-beans", name: "Crispy Chicken Burrito with Baked Beans", section: "sandwiches", group: "BURRITOS", diet: "nonveg", price: 399, image: "assets/photos/food-wrap.webp" },
+    /* QUESADILLAS */
+    "grilled-veggies-quesadilla": { id: "grilled-veggies-quesadilla", name: "Grilled Veggies Quesadilla", section: "sandwiches", group: "QUESADILLAS", diet: "veg", price: 299, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/01_Quesadillas_con_guacamole.jpg/500px-01_Quesadillas_con_guacamole.jpg" },
+    "corn-cheese-quesadilla": { id: "corn-cheese-quesadilla", name: "Corn Cheese Quesadilla", section: "sandwiches", group: "QUESADILLAS", diet: "veg", price: 299, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/01_Quesadillas_con_guacamole.jpg/500px-01_Quesadillas_con_guacamole.jpg" },
+    "mushroom-onion-quesadilla": { id: "mushroom-onion-quesadilla", name: "Mushroom Onion Quesadilla", section: "sandwiches", group: "QUESADILLAS", diet: "veg", price: 329, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/01_Quesadillas_con_guacamole.jpg/500px-01_Quesadillas_con_guacamole.jpg" },
+    "paneer-tikka-quesadilla": { id: "paneer-tikka-quesadilla", name: "Paneer Tikka Quesadilla", section: "sandwiches", group: "QUESADILLAS", diet: "veg", price: 329, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/1/1b/01_Quesadillas_con_guacamole.jpg/500px-01_Quesadillas_con_guacamole.jpg" },
+    "grilled-chicken-quesadilla": { id: "grilled-chicken-quesadilla", name: "Grilled Chicken Quesadilla", section: "sandwiches", group: "QUESADILLAS", diet: "nonveg", price: 399, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/f/f5/2019-02-25_19_29_02_Chicken_quesadilla_at_the_Applebee%27s_in_Fair_Lakes%2C_Fairfax_County%2C_Virginia.jpg/500px-2019-02-25_19_29_02_Chicken_quesadilla_at_the_Applebee%27s_in_Fair_Lakes%2C_Fairfax_County%2C_Virginia.jpg" },
+    /* MOCKTAILS */
+    "fresh-lime-soda": { id: "fresh-lime-soda", name: "Fresh Lime Soda", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 149, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Lemon_lime_soda.jpg/500px-Lemon_lime_soda.jpg" },
+    "ginger-lime-lemonade": { id: "ginger-lime-lemonade", name: "Ginger Lime Lemonade", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 249, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/88/Lemon_lime_soda.jpg/500px-Lemon_lime_soda.jpg" },
+    "tropical-cooler": { id: "tropical-cooler", name: "Tropical Cooler", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=160&h=160&q=55" },
+    "pink-panther": { id: "pink-panther", name: "Pink Panther", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Assorted_Mocktails.jpg/500px-Assorted_Mocktails.jpg" },
+    "sweet-and-sour": { id: "sweet-and-sour", name: "Sweet & Sour", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=160&h=160&q=55" },
+    "chilli-guava": { id: "chilli-guava", name: "Chilli Guava", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Guava_juice_%283110765359%29.jpg/500px-Guava_juice_%283110765359%29.jpg" },
+    "berry-delight": { id: "berry-delight", name: "Berry Delight", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Assorted_Mocktails.jpg/500px-Assorted_Mocktails.jpg" },
+    "kiwi-delight": { id: "kiwi-delight", name: "Kiwi Delight", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/15-09-26-RalfR-WLC-0067.jpg/500px-15-09-26-RalfR-WLC-0067.jpg" },
+    "strawberry-basil": { id: "strawberry-basil", name: "Strawberry & Basil", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/92/Assorted_Mocktails.jpg/500px-Assorted_Mocktails.jpg" },
+    "kala-khatta-jaljeera": { id: "kala-khatta-jaljeera", name: "Kala Khatta Jaljeera", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/b/b8/Jal_Zeera.jpg/500px-Jal_Zeera.jpg" },
+    "cool-n-cooler": { id: "cool-n-cooler", name: "Cool N Cooler", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 289, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Blueberry_Lime_Mocktail_-_Savory_Sea_Shell_Restaurant_-_Chennai_-_Tamil_Nadu_-_20191013.jpg/500px-Blueberry_Lime_Mocktail_-_Savory_Sea_Shell_Restaurant_-_Chennai_-_Tamil_Nadu_-_20191013.jpg" },
+    "devil-drink": { id: "devil-drink", name: "Devil Drink", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 289, image: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=160&h=160&q=55" },
+    "point-blank-raspberry": { id: "point-blank-raspberry", name: "Point Blank Raspberry", section: "shakes-juices", group: "MOCKTAILS", diet: "veg", price: 289, image: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=160&h=160&q=55" },
+    /* MOJITOS */
+    "wild-blueberry-mojito": { id: "wild-blueberry-mojito", name: "Wild Blueberry Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 229, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Blueberry_Lime_Mocktail_-_Savory_Sea_Shell_Restaurant_-_Chennai_-_Tamil_Nadu_-_20191013.jpg/500px-Blueberry_Lime_Mocktail_-_Savory_Sea_Shell_Restaurant_-_Chennai_-_Tamil_Nadu_-_20191013.jpg" },
+    "virgin-mojito": { id: "virgin-mojito", name: "Virgin Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 229, image: "https://live.staticflickr.com/1201/634286271_eae85a3af9_z.jpg" },
+    "blue-curacao-mojito": { id: "blue-curacao-mojito", name: "Blue Curacao Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 229, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/84/Blueberry_Lime_Mocktail_-_Savory_Sea_Shell_Restaurant_-_Chennai_-_Tamil_Nadu_-_20191013.jpg/500px-Blueberry_Lime_Mocktail_-_Savory_Sea_Shell_Restaurant_-_Chennai_-_Tamil_Nadu_-_20191013.jpg" },
+    "sunset-mojito": { id: "sunset-mojito", name: "Sunset Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/ad/Colourful_cocktails_%282879198548%29.jpg/500px-Colourful_cocktails_%282879198548%29.jpg" },
+    "green-apple-mojito": { id: "green-apple-mojito", name: "Green Apple Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/15-09-26-RalfR-WLC-0067.jpg/500px-15-09-26-RalfR-WLC-0067.jpg" },
+    "strawberry-mojito": { id: "strawberry-mojito", name: "Strawberry Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 269, image: "https://images.unsplash.com/photo-1499638673689-79a0b5115d87?auto=format&fit=crop&w=160&h=160&q=55" },
+    "mango-mojito": { id: "mango-mojito", name: "Mango Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/4/40/Mango_mojito.jpg/500px-Mango_mojito.jpg" },
+    "lychee-mojito": { id: "lychee-mojito", name: "Lychee Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 269, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/c/c4/Cocktail_Mojito.jpg/500px-Cocktail_Mojito.jpg" },
+    "kiwi-mojito": { id: "kiwi-mojito", name: "Kiwi Mojito", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 279, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/87/15-09-26-RalfR-WLC-0067.jpg/500px-15-09-26-RalfR-WLC-0067.jpg" },
+    "mojito-jar": { id: "mojito-jar", name: "Mojito Jar", section: "shakes-juices", group: "MOJITOS", diet: "veg", price: 799, image: "https://thumb.wikimedia.org/wikipedia/commons/thumb/a/a9/Blueberry_Mojito.jpg/500px-Blueberry_Mojito.jpg" },
   };
 
   /* ————————————————————————————————————————————————————————————————————————

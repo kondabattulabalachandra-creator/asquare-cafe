@@ -175,6 +175,7 @@
     "small-plates": "assets/photos/food-chicken.webp",
     "pizzas": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&h=800&q=80",
     "sandwiches": "assets/photos/food-wrap.webp",
+    "south-indian": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/32/Andhra_Chicken_Pulao.jpg/500px-Andhra_Chicken_Pulao.jpg",
     "shakes-juices": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&h=800&q=80",
     "coffee-chocolate": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&h=800&q=80",
     "desserts": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&h=800&q=80",
@@ -185,6 +186,7 @@
     "small-plates": "menu.html#small-plates",
     "pizzas": "menu.html#pizzas",
     "sandwiches": "menu.html#sandwiches",
+    "south-indian": "menu.html#south-indian",
     "shakes-juices": "menu.html#shakes-juices",
     "coffee-chocolate": "menu.html#coffee-chocolate",
     "desserts": "menu.html#desserts",
@@ -194,8 +196,9 @@
     "soups-salads": "SOUPS & SALADS",
     "small-plates": "SMALL PLATES",
     "pizzas": "PIZZAS",
-    "sandwiches": "SANDWICHES",
-    "shakes-juices": "SHAKES & JUICES",
+    "sandwiches": "SANDWICHES & WRAPS",
+    "south-indian": "SOUTH INDIAN",
+    "shakes-juices": "SHAKES, JUICES & MOCKTAILS",
     "coffee-chocolate": "TEA, COFFEE & CHOCOLATE",
     "desserts": "DESSERTS",
   };
@@ -203,7 +206,7 @@
   const renderAllMenu = () => {
     if (!menuGrid) return;
 
-    const order = ["soups-salads", "small-plates", "pizzas", "sandwiches", "shakes-juices", "coffee-chocolate", "desserts"];
+    const order = ["soups-salads", "small-plates", "pizzas", "sandwiches", "south-indian", "shakes-juices", "coffee-chocolate", "desserts"];
     let html = "";
 
     order.forEach((key) => {

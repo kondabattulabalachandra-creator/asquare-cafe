@@ -26,13 +26,13 @@ Then open `http://localhost:8000/`. A local server is recommended so the 360° t
 - Address: 2nd Floor, SR Towers, Hi-Tension Road, Eshwaripuri Colony, Kapra, Secunderabad, Hyderabad, Telangana 500094
 - Hours: Monday–Sunday, 11:00 AM–11:30 PM
 - Services: dine-in, drive-through, delivery
-- Menu prices are transcribed from the café’s printed menu photos on its Google Business Profile (soups, salads, momos, small plates, pizzas, sandwiches, shakes, juices, tea, coffee, hot chocolate and desserts). No dishes or prices were invented.
+- Menu prices are transcribed from the café’s printed menu photos on its Google Business Profile (soups, salads, momos, small plates, sizzlers, pizzas, sandwiches, burritos, quesadillas, South Indian starters, pulaos and rice, shakes, juices, mocktails, mojitos, tea, coffee, hot chocolate and desserts). No dishes or prices were invented.
 - Reviews are short authentic excerpts from the Google profile. The 360° panorama is the café’s published equirectangular photo.
 
 ## Interactions to show
 
 1. Scroll the homepage — reveals, parallax and section transitions.
-2. Browse the seven menu categories on the homepage.
+2. Browse the eight menu categories on the homepage.
 3. Click **STEP INSIDE A²** — drag/scroll in the 360° room.
 4. Open any gallery image — arrows, keyboard arrows, Escape, swipe on mobile.
 5. Open the full menu, use the sticky category bar, and add items to the cart.
