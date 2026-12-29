@@ -1,0 +1,540 @@
+/* ==========================================================================
+   A² CAFÉ — Clean menu page
+   Loaded on menu.html only, after styles.css and order.css.
+   ========================================================================== */
+
+.menu-page {
+  background: var(--ivory);
+  color: var(--ink);
+}
+
+.menu-page .mobile-menu {
+  grid-template-columns: 1fr;
+}
+
+/* Solid dark header so the logo, nav and CTA stay high-contrast over ivory. */
+.menu-page .site-header {
+  background: rgba(4, 4, 4, 0.94);
+}
+
+.menu-page .site-header.is-scrolled {
+  background: rgba(4, 4, 4, 0.98);
+}
+
+/* ————————————————————————————— PAGE HEADER ————————————————————————————— */
+
+.cm-page {
+  padding-top: var(--header-h);
+}
+
+.cm-top {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 12px 24px;
+  flex-wrap: wrap;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(28px, 4.5vw, 52px) var(--pad) clamp(18px, 2.4vw, 26px);
+}
+
+.cm-top h1 {
+  font-family: var(--serif);
+  font-size: clamp(2.2rem, 4.6vw, 3.4rem);
+  font-weight: 500;
+  line-height: 1;
+  letter-spacing: 0.04em;
+  color: var(--ink);
+}
+
+.cm-top p {
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 600;
+  letter-spacing: 0.18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.cm-top p span {
+  margin: 0 6px;
+  color: var(--champagne);
+}
+
+/* ————————————————————————————— CATEGORY NAV ————————————————————————————— */
+
+.cm-nav {
+  position: sticky;
+  top: 72px;
+  z-index: 850;
+  background: rgba(244, 239, 225, 0.94);
+  backdrop-filter: blur(14px);
+  -webkit-backdrop-filter: blur(14px);
+  border-top: 1px solid var(--line-soft);
+  border-bottom: 1px solid var(--line);
+}
+
+.cm-nav-inner {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: 10px var(--pad);
+  overflow-x: auto;
+  scrollbar-width: none;
+  -webkit-overflow-scrolling: touch;
+}
+
+.cm-nav-inner::-webkit-scrollbar {
+  display: none;
+}
+
+.cm-nav a {
+  flex: none;
+  display: inline-flex;
+  align-items: center;
+  height: 34px;
+  padding: 0 14px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.55);
+  font-family: var(--sans);
+  font-size: 9px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--ink);
+  white-space: nowrap;
+  transition: background 0.25s var(--ease), border-color 0.25s var(--ease), color 0.25s var(--ease);
+}
+
+.cm-nav a:hover {
+  border-color: var(--champagne);
+  background: #fff;
+}
+
+.cm-nav a.is-active {
+  border-color: var(--forest);
+  background: var(--forest);
+  color: var(--ivory);
+}
+
+/* ————————————————————————————— SECTIONS ————————————————————————————— */
+
+.cm-shell {
+  max-width: 1120px;
+  margin: 0 auto;
+  padding: clamp(22px, 3vw, 32px) var(--pad) clamp(56px, 8vw, 96px);
+  display: flex;
+  flex-direction: column;
+  gap: clamp(18px, 2.6vw, 26px);
+}
+
+.cm-section {
+  padding: clamp(20px, 3vw, 30px);
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  background: #fffdf8;
+  box-shadow: 0 1px 0 rgba(23, 26, 22, 0.02);
+  scroll-margin-top: 130px;
+}
+
+.cm-section-head {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  margin-bottom: clamp(14px, 2vw, 20px);
+}
+
+.cm-section-head::after {
+  content: "";
+  flex: 1;
+  height: 1px;
+  background: var(--line);
+}
+
+.cm-section-head h2 {
+  margin: 0;
+  font-family: var(--serif);
+  font-size: clamp(1.55rem, 2.8vw, 2.05rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: 0.045em;
+  color: var(--ink);
+}
+
+/* ————————————————————————————— GROUPS ————————————————————————————— */
+
+.cm-groups {
+  display: flex;
+  flex-direction: column;
+  gap: clamp(22px, 3vw, 30px);
+}
+
+.cm-groups .menu-group {
+  display: flex;
+  flex-direction: column;
+}
+
+.cm-groups .menu-group-head {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 14px;
+  margin: 0 0 4px;
+  padding: 0 0 9px;
+  border-bottom: 1px solid var(--line);
+}
+
+.cm-groups .menu-group-head h3 {
+  margin: 0;
+  font-family: var(--sans);
+  font-size: 10.5px;
+  font-weight: 700;
+  line-height: 1.4;
+  letter-spacing: 0.16em;
+  color: var(--ink);
+}
+
+.cm-groups .menu-group-head span {
+  font-family: var(--sans);
+  font-size: 7.5px;
+  font-weight: 600;
+  letter-spacing: 0.16em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.cm-groups .menu-two-col {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: clamp(22px, 3vw, 30px);
+}
+
+/* ————————————————————————————— ROWS ————————————————————————————— */
+
+.cm-groups .menu-row,
+.cm-groups .menu-variant-row {
+  margin: 0;
+  padding: 9px 0;
+  border-bottom: 1px solid var(--line-soft);
+  transition: background 0.2s ease;
+}
+
+.cm-groups .menu-row:last-child,
+.cm-groups .menu-variant-row:last-child {
+  border-bottom: 0;
+}
+
+.cm-groups .menu-row:hover,
+.cm-groups .menu-variant-row:hover {
+  background: rgba(201, 168, 110, 0.05);
+}
+
+.cm-groups .menu-row-name,
+.cm-groups .menu-variant-name {
+  font-size: 13px;
+  line-height: 1.45;
+  color: var(--ink);
+}
+
+.cm-groups .menu-variant-name h4 {
+  margin: 0;
+  font-size: 13px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0;
+  color: var(--ink);
+}
+
+.cm-groups .menu-row-name small,
+.cm-groups .menu-variant-name small {
+  display: block;
+  margin-top: 2px;
+  font-family: var(--sans);
+  font-size: 9.5px;
+  font-weight: 500;
+  line-height: 1.45;
+  letter-spacing: 0.02em;
+  color: var(--muted);
+}
+
+.cm-groups .menu-row-price {
+  font-family: var(--sans);
+  font-size: 12px;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--ink);
+  font-variant-numeric: tabular-nums;
+}
+
+.cm-groups .menu-variants {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.cm-groups .menu-variants span {
+  padding: 3px 8px;
+  border: 1px solid var(--line);
+  border-radius: 999px;
+  background: rgba(244, 239, 225, 0.5);
+  font-family: var(--sans);
+  font-size: 8px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+/* diet markers */
+
+.diet {
+  position: relative;
+  display: inline-block;
+  flex: none;
+  width: 12px;
+  height: 12px;
+  border: 1.5px solid #2e7d32;
+  border-radius: 2px;
+  background: #fff;
+}
+
+.diet::after {
+  content: "";
+  position: absolute;
+  inset: 2px;
+  border-radius: 50%;
+  background: #2e7d32;
+}
+
+.diet.nonveg {
+  border-color: #a3342a;
+}
+
+.diet.nonveg::after {
+  background: #a3342a;
+}
+
+.diet.egg {
+  border-color: #b7811f;
+}
+
+.diet.egg::after {
+  background: #b7811f;
+}
+
+/* ————————————————————————————— RESPONSIVE ————————————————————————————— */
+
+@media (max-width: 1024px) {
+  .cm-nav {
+    top: 72px;
+  }
+
+  .cm-section {
+    scroll-margin-top: 124px;
+  }
+}
+
+@media (max-width: 720px) {
+  .cm-top {
+    padding: 22px 16px 14px;
+    gap: 6px 14px;
+  }
+
+  .cm-top h1 {
+    font-size: 2.1rem;
+  }
+
+  .cm-top p {
+    font-size: 8px;
+    letter-spacing: 0.14em;
+  }
+
+  .cm-nav {
+    top: 62px;
+  }
+
+  .cm-nav-inner {
+    padding: 8px 16px;
+    gap: 6px;
+  }
+
+  .cm-nav a {
+    display: inline-flex;
+    align-items: center;
+    height: 36px;
+    padding: 0 13px;
+    font-size: 8px;
+    letter-spacing: 0.1em;
+  }
+
+  .cm-shell {
+    padding: 14px 14px calc(96px + env(safe-area-inset-bottom, 0px));
+    gap: 14px;
+  }
+
+  .cm-section {
+    padding: 16px 12px;
+    border-radius: 12px;
+    scroll-margin-top: 124px;
+  }
+
+  .cm-section-head {
+    margin-bottom: 12px;
+  }
+
+  .cm-section-head h2 {
+    font-size: 1.45rem;
+  }
+
+  .cm-groups {
+    gap: 20px;
+  }
+
+  .cm-groups .menu-group-head {
+    gap: 10px;
+    padding-bottom: 8px;
+  }
+
+  .cm-groups .menu-group-head h3 {
+    font-size: 9.5px;
+    letter-spacing: 0.13em;
+  }
+
+  .cm-groups .menu-group-head span {
+    font-size: 7px;
+    letter-spacing: 0.12em;
+  }
+
+  /* Comfortable touch rows */
+  .cm-groups .menu-row,
+  .cm-groups .menu-variant-row {
+    padding: 10px 0;
+  }
+
+  .cm-groups .menu-row-name,
+  .cm-groups .menu-variant-name h4 {
+    font-size: 13px;
+  }
+
+  .cm-groups .menu-row-price {
+    font-size: 12px;
+  }
+
+  .cm-groups .menu-variants {
+    gap: 4px;
+  }
+
+  .cm-groups .menu-variants span {
+    padding: 3px 8px;
+    font-size: 8px;
+    letter-spacing: 0.06em;
+  }
+
+  /* Bigger tap targets for ADD / steppers (loaded after order.css) */
+  .cm-groups .a2-add-btn {
+    min-width: 58px;
+    height: 40px;
+    padding: 0 13px;
+    font-size: 8.5px;
+    letter-spacing: 0.13em;
+  }
+
+  .cm-groups .a2-step-btn {
+    width: 34px;
+    height: 38px;
+    font-size: 16px;
+  }
+
+  .cm-groups .a2-stepper-qty {
+    min-width: 20px;
+    font-size: 12px;
+  }
+
+  .cm-groups .a2-add-count {
+    min-width: 17px;
+    height: 17px;
+    font-size: 8px;
+  }
+
+  .cm-groups .menu-row.a2-order-row,
+  .cm-groups .menu-variant-row.a2-order-row {
+    grid-template-columns: 48px minmax(0, 1fr) auto auto;
+    column-gap: 9px;
+    row-gap: 8px;
+  }
+
+  .cm-groups .menu-row.a2-order-row > .a2-thumb,
+  .cm-groups .menu-variant-row.a2-order-row > .a2-thumb {
+    width: 48px;
+    height: 48px;
+  }
+
+  /* Cart drawer / option picker bottom sheets: comfortable tap targets */
+  .menu-page .a2-picker .a2-add-btn,
+  .menu-page .a2-cart-drawer .a2-add-btn {
+    min-width: 60px;
+    height: 40px;
+    padding: 0 12px;
+    font-size: 8px;
+    letter-spacing: 0.13em;
+  }
+
+  .menu-page .a2-picker .a2-step-btn,
+  .menu-page .a2-cart-drawer .a2-step-btn {
+    width: 34px;
+    height: 36px;
+    font-size: 16px;
+  }
+
+  .menu-page .a2-picker .a2-stepper-qty,
+  .menu-page .a2-cart-drawer .a2-stepper-qty {
+    min-width: 22px;
+    font-size: 12px;
+  }
+
+  .menu-page .a2-picker .a2-option {
+    gap: 8px;
+    padding: 12px 0;
+  }
+
+  .menu-page .a2-picker .a2-option-id {
+    font-size: 11px;
+  }
+
+  .menu-page .a2-icon-btn {
+    width: 40px;
+    height: 40px;
+  }
+
+  .menu-page .a2-line-remove {
+    padding: 8px 0;
+    font-size: 8px;
+  }
+
+  .menu-page .a2-cart-continue {
+    padding: 12px 8px;
+    min-height: 44px;
+  }
+}
+
+@media (max-width: 380px) {
+  .cm-groups .menu-row.a2-order-row,
+  .cm-groups .menu-variant-row.a2-order-row {
+    grid-template-columns: 44px minmax(0, 1fr) auto auto;
+    column-gap: 7px;
+  }
+
+  .cm-groups .menu-row.a2-order-row > .a2-thumb,
+  .cm-groups .menu-variant-row.a2-order-row > .a2-thumb {
+    width: 44px;
+    height: 44px;
+  }
+
+  .cm-groups .a2-add-btn {
+    min-width: 54px;
+    padding: 0 11px;
+  }
+}

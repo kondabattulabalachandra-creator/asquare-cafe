@@ -34,12 +34,13 @@
       const variantTags = variants
         .map((v) => {
           const label = esc(String(v.label).toUpperCase());
-          return variants.length > 1 ? `<span>${label} ${v.price}</span>` : `<span>${label}</span>`;
+          return variants.length > 1 ? `<span>${label} ${formatINR(v.price)}</span>` : `<span>${label}</span>`;
         })
         .join("");
+      const note = item.note ? `<small>${esc(item.note)}</small>` : "";
       return (
         `<div class="menu-variant-row" data-item-id="${esc(item.id)}">` +
-        `<div class="menu-variant-name"><span class="diet ${esc(item.diet)}" aria-hidden="true"></span><h4>${esc(item.name)}</h4></div>` +
+        `<div class="menu-variant-name"><span class="diet ${esc(item.diet)}" aria-hidden="true"></span><h4>${esc(item.name)}${note}</h4></div>` +
         `<span class="menu-row-price">${formatINR(price)}</span>` +
         `<div class="menu-variants">${variantTags}</div>` +
         `</div>`
@@ -96,7 +97,7 @@
     });
 
     const groupHTML = (group) =>
-      `<div class="menu-group" data-reveal>` +
+      `<div class="menu-group">` +
       `<div class="menu-group-head"><h3>${esc(group.name)}</h3><span>${esc(group.note)}</span></div>` +
       group.items.map(rowHTML).join("") +
       `</div>`;
@@ -133,25 +134,73 @@
   });
 
   // Any brand-new section added in menu-data.js (not yet in menu.html) is
-  // appended here automatically so new sections still show up on the menu.
+  // appended automatically at the end of the menu so new sections still show.
   const extraSections = sectionConfigs.filter((section) => !knownSections.has(section.id));
   extraSections.forEach((section) => {
     if (!items.some((item) => item.section === section.id)) return;
-    const anchor = document.querySelector("#printed-menu");
+    const host = document.querySelector("#menuSections") || document.querySelector("#main") || document.body;
     const wrapper = document.createElement("section");
-    wrapper.className = "menu-editorial";
+    wrapper.className = "cm-section";
     wrapper.id = section.id;
     wrapper.innerHTML =
-      `<div class="menu-editorial-head" data-reveal>` +
-      `<span class="menu-sec-no">NEW</span>` +
-      `<div><p class="eyebrow"><span class="rule"></span> FROM THE MENU</p><h2 class="display-lg">${esc(section.name || section.id)}</h2></div>` +
-      `</div>` +
-      `<div class="menu-editorial-body"><div class="menu-lists" data-menu-section="${esc(section.id)}"></div></div>`;
-    if (anchor && anchor.parentNode) anchor.parentNode.insertBefore(wrapper, anchor);
-    else {
-      const main = document.querySelector("#main") || document.body;
-      main.appendChild(wrapper);
-    }
+      `<header class="cm-section-head"><h2>${esc(section.name || section.id)}</h2></header>` +
+      `<div class="menu-lists cm-groups" data-menu-section="${esc(section.id)}"></div>`;
+    host.appendChild(wrapper);
     renderSection(wrapper.querySelector("[data-menu-section]"), section);
+
+    const nav = document.querySelector("[data-menu-nav]");
+    if (nav) {
+      const link = document.createElement("a");
+      link.href = `#${section.id}`;
+      link.textContent = section.name || section.id;
+      nav.appendChild(link);
+    }
   });
+
+  // Highlight the category currently in view in the sticky category bar.
+  const nav = document.querySelector("[data-menu-nav]");
+  if (!nav) return;
+  const links = Array.from(nav.querySelectorAll('a[href^="#"]'));
+  const targets = links
+    .map((link) => document.getElementById(link.getAttribute("href").slice(1)))
+    .filter(Boolean);
+
+  let activeId = "";
+  const setActive = (id) => {
+    if (id === activeId) return;
+    activeId = id;
+    let activeLink = null;
+    links.forEach((link) => {
+      const active = link.getAttribute("href") === `#${id}`;
+      link.classList.toggle("is-active", active);
+      if (active) {
+        link.setAttribute("aria-current", "true");
+        activeLink = link;
+      } else {
+        link.removeAttribute("aria-current");
+      }
+    });
+    // Keep the active pill visible on narrow screens without scrolling the page.
+    if (activeLink && nav.scrollWidth > nav.clientWidth) {
+      const targetLeft = activeLink.offsetLeft - (nav.clientWidth - activeLink.offsetWidth) / 2;
+      const maxLeft = nav.scrollWidth - nav.clientWidth;
+      const left = Math.max(0, Math.min(maxLeft, targetLeft));
+      if (typeof nav.scrollTo === "function") nav.scrollTo({ left, behavior: "smooth" });
+      else nav.scrollLeft = left;
+    }
+  };
+
+  if ("IntersectionObserver" in window && targets.length) {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        const visible = entries
+          .filter((entry) => entry.isIntersecting)
+          .sort((a, b) => a.boundingClientRect.top - b.boundingClientRect.top);
+        if (visible.length) setActive(visible[0].target.id);
+      },
+      { rootMargin: "-22% 0px -68% 0px", threshold: 0 }
+    );
+    targets.forEach((target) => observer.observe(target));
+  }
+  if (targets.length) setActive(targets[0].id);
 })();

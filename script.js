@@ -166,102 +166,44 @@
 
   /* ————————————————————————————— SIGNATURE MENU ————————————————————————————— */
 
-  const menuData = {
-    "small-plates": {
-      title: "SMALL PLATES",
-      note: "Bites for the table — made to share, or not.",
-      image: "assets/photos/food-chicken.webp",
-    },
-    pizzas: {
-      title: "PIZZAS",
-      note: "From the oven — classic combinations and a crust worth finishing.",
-      image: "assets/photos/food-pasta-red.webp",
-    },
-    rice: {
-      title: "RICE & NOODLES",
-      note: "Wok-tossed comfort, with veg, paneer, egg, chicken or mix.",
-      image: "assets/photos/menu-card-rice.webp",
-    },
-    sandwiches: {
-      title: "SANDWICHES",
-      note: "Generous filling, good bread — no need for cutlery.",
-      image: "assets/photos/food-wrap.webp",
-    },
-  };
-
-  const items = {
-    "small-plates": [
-      { name: "Chicken Nuggets", price: "₹349", diet: "nonveg" },
-      { name: "Crispy Chicken Strips", price: "₹349", diet: "nonveg" },
-      { name: "Chicken Wings / Drums", price: "₹379", diet: "nonveg" },
-      { name: "Mexican Cheesy Chicken Fries", price: "₹399", diet: "nonveg" },
-      { name: "Chicken Tender", price: "₹399", diet: "nonveg" },
-      { name: "Fish & Chips", price: "₹399", diet: "nonveg" },
-      { name: "Veg Platter", price: "₹699", diet: "veg" },
-    ],
-    pizzas: [
-      { name: "Margherita Pizza", price: "₹349", diet: "veg" },
-      { name: "Onion Mushroom Pizza", price: "₹379", diet: "veg" },
-      { name: "Paneer Tikka Pizza", price: "₹399", diet: "veg" },
-      { name: "BBQ Chicken Pizza", price: "₹399", diet: "nonveg" },
-      { name: "Chicken Pepperoni Pizza", price: "₹449", diet: "nonveg" },
-      { name: "Prawn's Pizza", price: "₹449", diet: "nonveg" },
-    ],
-    rice: [
-      { name: "Veg Fried Rice", price: "₹229", diet: "veg" },
-      { name: "Schezwan Rice", price: "₹249", diet: "veg" },
-      { name: "Hakka Noodles", price: "₹249", diet: "veg" },
-      { name: "Schezwan Noodles", price: "₹249", diet: "veg" },
-      { name: "Chilli Garlic Noodles", price: "₹279", diet: "veg" },
-      { name: "Curd Rice", price: "₹279", diet: "veg" },
-      { name: "Chicken Fried Rice", price: "₹299", diet: "nonveg" },
-      { name: "Manchurian Gravy", price: "₹279", diet: "veg" },
-    ],
-    sandwiches: [
-      { name: "Veg Club Sandwich", price: "₹279", diet: "veg" },
-      { name: "Corn Cheese Sandwich", price: "₹299", diet: "veg" },
-      { name: "Egg & Mayo Sandwich", price: "₹299", diet: "egg" },
-      { name: "Chicken Club Sandwich", price: "₹349", diet: "nonveg" },
-      { name: "Peri Peri Chicken Sandwich", price: "₹349", diet: "nonveg" },
-      { name: "BBQ Chicken Sandwich", price: "₹349", diet: "nonveg" },
-    ],
-  };
-
   const menuGrid = $("#menuGrid");
 
   const dietLabel = (d) => (d === "veg" ? "VEG" : d === "egg" ? "EGG" : "NON-VEG");
 
   const categoryImages = {
+    "soups-salads": "https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=800&h=800&q=80",
     "small-plates": "assets/photos/food-chicken.webp",
     "pizzas": "https://images.unsplash.com/photo-1513104890138-7c749659a591?auto=format&fit=crop&w=800&h=800&q=80",
-    "fried-rice": "https://images.pexels.com/photos/723198/pexels-photo-723198.jpeg?auto=compress&cs=tinysrgb&w=800&h=800&fit=crop",
-    "noodles": "assets/photos/food-pasta.webp",
-    "veg-sandwiches": "https://images.unsplash.com/photo-1553909489-cd47e0907980?auto=format&fit=crop&w=800&h=800&q=80",
-    "non-veg-sandwiches": "https://images.unsplash.com/photo-1550507992-eb63ffee0847?auto=format&fit=crop&w=800&h=800&q=80",
+    "sandwiches": "assets/photos/food-wrap.webp",
+    "shakes-juices": "https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=800&h=800&q=80",
+    "coffee-chocolate": "https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=800&h=800&q=80",
+    "desserts": "https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=800&h=800&q=80",
   };
 
   const categoryLinks = {
+    "soups-salads": "menu.html#soups-salads",
     "small-plates": "menu.html#small-plates",
     "pizzas": "menu.html#pizzas",
-    "fried-rice": "menu.html#rice-noodles",
-    "noodles": "menu.html#rice-noodles",
-    "veg-sandwiches": "menu.html#sandwiches",
-    "non-veg-sandwiches": "menu.html#sandwiches",
+    "sandwiches": "menu.html#sandwiches",
+    "shakes-juices": "menu.html#shakes-juices",
+    "coffee-chocolate": "menu.html#coffee-chocolate",
+    "desserts": "menu.html#desserts",
   };
 
   const categoryTitles = {
+    "soups-salads": "SOUPS & SALADS",
     "small-plates": "SMALL PLATES",
     "pizzas": "PIZZAS",
-    "fried-rice": "FRIED RICE",
-    "noodles": "NOODLES",
-    "veg-sandwiches": "VEG SANDWICHES",
-    "non-veg-sandwiches": "NON-VEG SANDWICHES",
+    "sandwiches": "SANDWICHES",
+    "shakes-juices": "SHAKES & JUICES",
+    "coffee-chocolate": "TEA, COFFEE & CHOCOLATE",
+    "desserts": "DESSERTS",
   };
 
   const renderAllMenu = () => {
     if (!menuGrid) return;
 
-    const order = ["small-plates", "pizzas", "fried-rice", "noodles", "veg-sandwiches", "non-veg-sandwiches"];
+    const order = ["soups-salads", "small-plates", "pizzas", "sandwiches", "shakes-juices", "coffee-chocolate", "desserts"];
     let html = "";
 
     order.forEach((key) => {

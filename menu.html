@@ -4,24 +4,22 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#050505">
-  <title>The Menu — A² CAFÉ · Kapra, Hyderabad</title>
-  <meta name="description" content="The A² Café menu — soups, salads, starters, pizzas, rice and noodles, sandwiches, shakes, coffee and desserts at A² Café, Kapra, Hyderabad.">
-  <meta property="og:title" content="The Menu — A² CAFÉ">
-  <meta property="og:description" content="Soups, salads, starters, pizzas, rice and noodles, sandwiches, shakes, coffee and desserts. All prices in INR.">
+  <title>Menu — A² CAFÉ · Kapra, Hyderabad</title>
+  <meta name="description" content="A² Café menu — soups, salads, starters, pizzas, sandwiches, shakes, juices, tea, coffee and desserts. Order online for dine-in or home delivery.">
+  <meta property="og:title" content="Menu — A² CAFÉ">
+  <meta property="og:description" content="Soups, salads, starters, pizzas, sandwiches, shakes, juices, tea, coffee and desserts. All prices in INR.">
   <meta property="og:type" content="website">
-  <meta property="og:image" content="assets/photos/food-wrap.webp">
   <link rel="icon" href="assets/favicon.png" type="image/png" sizes="128x128">
-  <link rel="preload" href="assets/photos/food-wrap.webp" as="image">
   <link rel="preload" href="assets/fonts/cormorant-garamond-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="preload" href="assets/fonts/manrope-400-normal-latin.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="assets/fonts/fonts.css">
-  <link rel="stylesheet" href="assets/vendor/pannellum.css">
   <link rel="stylesheet" href="styles.css">
   <link rel="stylesheet" href="order.css">
+  <link rel="stylesheet" href="menu-clean.css">
   <script>document.documentElement.classList.add('js')</script>
 </head>
 
-<body class="menu-page">
+<body class="menu-page" id="top">
   <a class="skip-link" href="#main">Skip to content</a>
   <div class="scroll-progress" aria-hidden="true"><span id="scrollProgress"></span></div>
   <div class="grain" aria-hidden="true"></div>
@@ -65,324 +63,62 @@
         </div>
       </div>
     </div>
-    <figure class="mobile-menu-image">
-      <img src="assets/photos/interior-neon.webp" alt="The green interior of A² Café at night" width="1800" height="1350" loading="lazy" decoding="async">
-      <figcaption>THE GREEN ROOM · A²</figcaption>
-    </figure>
   </div>
 
-  <main id="main">
-    <!-- MENU HERO -->
-    <section class="menu-hero-page" id="top">
-      <div class="menu-hero-copy">
-        <p class="eyebrow eyebrow-light"><span class="rule"></span> THE MENU / CURRENT SELECTION</p>
-        <h1 class="menu-hero-title">GOOD FOOD.<br><em>NO SHORTCUTS.</em></h1>
-        <p class="menu-hero-lead">Soups and salads to begin, small plates and pizzas for the table, noodles worth twirling, stacked sandwiches and something sweet to finish. This is what’s cooking at A².</p>
-        <div class="menu-hero-meta">
-          <span>ALL PRICES IN INR</span>
-          <span>VEG &amp; NON-VEG</span>
-          <span>MADE TO ORDER</span>
-        </div>
-        <a class="scroll-cue" href="#menuIndex"><span class="scroll-line" aria-hidden="true"></span> SCROLL THE MENU</a>
-      </div>
-      <figure class="menu-hero-visual">
-        <img src="assets/photos/food-wrap.webp" alt="A wrap made in the A² Café kitchen" width="1200" height="1800" fetchpriority="high" decoding="async">
-        <span class="menu-hero-shade" aria-hidden="true"></span>
-        <figcaption>
-          <span class="micro champagne">FROM THE KITCHEN</span>
-          <p>Made with care.<br>Best eaten slowly.</p>
-        </figcaption>
-        <span class="menu-hero-index">A² / MENU / 01</span>
-      </figure>
-    </section>
+  <main id="main" class="cm-page">
+    <header class="cm-top">
+      <h1>MENU</h1>
+      <p>All prices in INR <span aria-hidden="true">·</span> Veg &amp; Non-Veg</p>
+    </header>
 
-    <nav class="menu-index" id="menuIndex" aria-label="Menu sections">
-      <span class="menu-index-label">THE MENU</span>
-      <a href="#soups-salads"><span>01</span> SOUPS &amp; SALADS</a>
-      <a href="#small-plates"><span>02</span> SMALL PLATES</a>
-      <a href="#pizzas"><span>03</span> PIZZAS</a>
-      <a href="#rice-noodles"><span>04</span> RICE &amp; NOODLES</a>
-      <a href="#sandwiches"><span>05</span> SANDWICHES</a>
-      <a href="#shakes-juices"><span>06</span> SHAKES &amp; JUICES</a>
-      <a href="#coffee-chocolate"><span>07</span> COFFEE &amp; CHOCOLATE</a>
-      <a href="#desserts"><span>08</span> DESSERTS</a>
-      <a href="#printed-menu"><span>09</span> THE PRINTED MENU</a>
+    <nav class="cm-nav" aria-label="Menu categories">
+      <div class="cm-nav-inner" data-menu-nav>
+        <a href="#soups-salads">Soups &amp; Salads</a>
+        <a href="#small-plates">Small Plates</a>
+        <a href="#pizzas">Pizzas</a>
+        <a href="#sandwiches">Sandwiches</a>
+        <a href="#shakes-juices">Shakes &amp; Juices</a>
+        <a href="#coffee-chocolate">Tea, Coffee &amp; Chocolate</a>
+        <a href="#desserts">Desserts</a>
+      </div>
     </nav>
 
-    <div class="menu-note-bar">
-      <p>A selection from the current A² menu. <span>Prices as listed at the café · Availability may vary.</span></p>
-      <a href="https://maps.app.goo.gl/T8zkK22Eqjpj7yd88?g_st=iw" target="_blank" rel="noopener">VISIT A² <span>↗</span></a>
+    <div class="cm-shell" id="menuSections">
+      <section class="cm-section" id="soups-salads">
+        <header class="cm-section-head"><h2>SOUPS &amp; SALADS</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="soups-salads"></div>
+      </section>
+
+      <section class="cm-section" id="small-plates">
+        <header class="cm-section-head"><h2>SMALL PLATES</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="small-plates"></div>
+      </section>
+
+      <section class="cm-section" id="pizzas">
+        <header class="cm-section-head"><h2>PIZZAS</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="pizzas"></div>
+      </section>
+
+      <section class="cm-section" id="sandwiches">
+        <header class="cm-section-head"><h2>SANDWICHES</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="sandwiches"></div>
+      </section>
+
+      <section class="cm-section" id="shakes-juices">
+        <header class="cm-section-head"><h2>SHAKES &amp; JUICES</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="shakes-juices"></div>
+      </section>
+
+      <section class="cm-section" id="coffee-chocolate">
+        <header class="cm-section-head"><h2>TEA, COFFEE &amp; CHOCOLATE</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="coffee-chocolate"></div>
+      </section>
+
+      <section class="cm-section" id="desserts">
+        <header class="cm-section-head"><h2>DESSERTS</h2></header>
+        <div class="menu-lists cm-groups" data-menu-section="desserts"></div>
+      </section>
     </div>
-
-    <!-- 01 SOUPS & SALADS. -->
-    <section class="menu-editorial" id="soups-salads">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">01</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> TO BEGIN</p>
-          <h2 class="display-lg">SOUPS &amp;<br><em>SALADS.</em></h2>
-        </div>
-        <p class="menu-sec-intro">Clear, creamy, crisp and steamed — lighter plates and fresh bowls to open the meal.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal" data-reveal>
-            <div class="img-wrap">
-              <img src="https://images.unsplash.com/photo-1547592180-85f173990554?auto=format&fit=crop&w=700&h=770&q=70" alt="A steaming bowl of soup" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>FROM THE POT</span><span>A² KITCHEN</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">VEG &amp; NON-VEG</span>
-            <p>Soups, salads and momos are made fresh to order. Ask the team about spice levels and today’s favourites.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="soups-salads">
-        </div>
-      </div>
-    </section>
-    <!-- 02 SMALL PLATES. -->
-    <section class="menu-editorial menu-editorial-alt" id="small-plates">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">02</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> TO START, TO SHARE</p>
-          <h2 class="display-lg">SMALL<br><em>PLATES.</em></h2>
-        </div>
-        <p class="menu-sec-intro">The middle of the table is the best seat in the house. Start here, stay a while.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal" data-reveal>
-            <div class="img-wrap">
-              <img src="assets/photos/food-chicken.webp" alt="Chilli chicken at A² Café" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>FROM THE WOK</span><span>A² KITCHEN</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">A SMALL NOTE</span>
-            <p>Plates are made to order. Ask the team about spice levels and today’s favourites.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="small-plates">
-        </div>
-      </div>
-    </section>
-    <!-- 03 A LITTLE ROUNDER. -->
-    <section class="menu-editorial" id="pizzas">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">03</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> FROM THE OVEN</p>
-          <h2 class="display-lg">A LITTLE<br><em>ROUNDER.</em></h2>
-        </div>
-        <p class="menu-sec-intro">Classic combinations, a good amount of cheese and a crust worth finishing.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal menu-print-card" data-reveal>
-            <div class="img-wrap">
-              <img src="assets/photos/menu-card-pizza.webp" alt="The A² Café printed menu page for appetisers, platters and pizzas" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>THE PRINTED MENU</span><span>PAGE 02 / 15</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">VEG &amp; NON-VEG</span>
-            <p>All pizzas are available as listed below. The printed menu is the final word.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="pizzas">
-        </div>
-      </div>
-    </section>
-    <!-- 04 RICE, NOODLES & GRAVIES. -->
-    <section class="menu-editorial menu-editorial-alt" id="rice-noodles">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">04</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> THE COMFORT BOWL</p>
-          <h2 class="display-lg">RICE, NOODLES<br><em>&amp; GRAVIES.</em></h2>
-        </div>
-        <p class="menu-sec-intro">Wok-tossed, generously portioned and made for sharing — or not.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal menu-print-card" data-reveal>
-            <div class="img-wrap">
-              <img src="assets/photos/menu-card-rice.webp" alt="The A² Café printed menu page for rice, noodles and gravies" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>THE PRINTED MENU</span><span>PAGE 08 / 15</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">CHOOSE YOUR STYLE</span>
-            <p>Veg, paneer, egg, chicken or mix — and chopsuey in veg, non-veg or mix. Prices vary by your choice.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="rice-noodles">
-        </div>
-      </div>
-    </section>
-    <!-- 05 THE GOOD SANDWICH. -->
-    <section class="menu-editorial" id="sandwiches">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">05</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> BETWEEN TWO SLICES</p>
-          <h2 class="display-lg">THE GOOD<br><em>SANDWICH.</em></h2>
-        </div>
-        <p class="menu-sec-intro">A proper sandwich: generous filling, good bread and no need for cutlery.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal" data-reveal>
-            <div class="img-wrap">
-              <img src="assets/photos/food-wrap.webp" alt="A wrap from the A² Café kitchen" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>FROM THE KITCHEN</span><span>A²</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">MADE TO ORDER</span>
-            <p>Ask for yours toasted, or keep it simple. The kitchen will take care of the rest.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="sandwiches">
-        </div>
-      </div>
-    </section>
-    <!-- 06 SIP, SLURP, REPEAT. -->
-    <section class="menu-editorial menu-editorial-alt" id="shakes-juices">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">06</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> COLD &amp; CREAMY</p>
-          <h2 class="display-lg">SIP, SLURP,<br><em>REPEAT.</em></h2>
-        </div>
-        <p class="menu-sec-intro">Thick shakes blended to order and fresh fruit juices pressed cold — the cool side of the menu.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal" data-reveal>
-            <div class="img-wrap">
-              <img src="https://images.unsplash.com/photo-1572490122747-3968b75cc699?auto=format&fit=crop&w=700&h=770&q=70" alt="A tall glass of thick chocolate shake" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>FRESH &amp; BLENDED</span><span>A² BAR</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">THICKSHAKES · FRESH JUICES</span>
-            <p>Made fresh to order. Ask the team about seasonal fruit availability.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="shakes-juices">
-        </div>
-      </div>
-    </section>
-    <!-- 07 COFFEE & CHOCOLATE. -->
-    <section class="menu-editorial" id="coffee-chocolate">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">07</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> ICED, HOT &amp; BREWED</p>
-          <h2 class="display-lg">COFFEE &amp;<br><em>CHOCOLATE.</em></h2>
-        </div>
-        <p class="menu-sec-intro">Slow-sipped coffee and rich hot chocolate, from classic favourites to brownie and hazelnut blends.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal" data-reveal>
-            <div class="img-wrap">
-              <img src="https://images.unsplash.com/photo-1542990253-0d0f5be5f0ed?auto=format&fit=crop&w=700&h=770&q=70" alt="A cup of rich hot chocolate" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>BREWED TO ORDER</span><span>A²</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">ICED · COLD · HOT</span>
-            <p>Ask for your coffee hot or iced, and about today’s dessert pairings.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="coffee-chocolate">
-        </div>
-      </div>
-    </section>
-    <!-- 08 SAVE ROOM FOR SWEET. -->
-    <section class="menu-editorial menu-editorial-alt" id="desserts">
-      <div class="menu-editorial-head" data-reveal>
-        <span class="menu-sec-no">08</span>
-        <div>
-          <p class="eyebrow"><span class="rule"></span> SUNDAES, WAFFLES &amp; PANCAKES</p>
-          <h2 class="display-lg">SAVE ROOM<br><em>FOR SWEET.</em></h2>
-        </div>
-        <p class="menu-sec-intro">Warm waffles, soft pancakes and old-school sundaes — the sweet finish to the meal.</p>
-      </div>
-
-      <div class="menu-editorial-body">
-        <aside class="menu-aside" data-reveal>
-          <figure class="img-reveal" data-reveal>
-            <div class="img-wrap">
-              <img src="https://images.unsplash.com/photo-1504754524776-8f4f37790ca0?auto=format&fit=crop&w=700&h=770&q=70" alt="A plate of warm waffles" width="700" height="770" loading="lazy" decoding="async">
-            </div>
-            <figcaption><span>FRESH OFF THE IRON</span><span>A² KITCHEN</span></figcaption>
-          </figure>
-          <div class="menu-aside-note">
-            <span class="micro champagne">SWEET FINISH</span>
-            <p>Served fresh to order. Extra ice cream available.</p>
-          </div>
-        </aside>
-
-        <div class="menu-lists" data-menu-section="desserts">
-        </div>
-      </div>
-    </section>
-
-    <!-- 09 PRINTED MENU -->
-    <section class="printed-menu" id="printed-menu">
-      <div class="printed-head" data-reveal>
-        <p class="eyebrow light"><span class="rule"></span> THE PRINTED MENU</p>
-        <h2 class="display-lg">THE REAL THING.<br><em>ON PAPER.</em></h2>
-        <p>A few pages from the menu in the café. Same food, same prices — no digital invention.</p>
-      </div>
-      <div class="printed-grid">
-        <button class="printed-card img-reveal" type="button" data-lightbox data-src="assets/photos/menu-card-pizza.webp" data-caption="The printed menu — appetisers, platters &amp; pizza" data-note="Page 02 / 15 · A² Café" data-reveal aria-label="Open the printed menu page for appetisers, platters and pizza">
-          <span class="img-wrap"><img src="assets/photos/menu-card-pizza.webp" alt="Printed A² Café menu page for appetisers, platters and pizzas" width="1200" height="1696" loading="lazy" decoding="async"></span>
-          <span class="printed-num">02 / 15</span>
-        </button>
-        <button class="printed-card img-reveal" type="button" data-lightbox data-src="assets/photos/menu-card-sandwich.webp" data-caption="The printed menu — sandwiches" data-note="Page 04 / 15 · A² Café" data-reveal aria-label="Open the printed menu page for sandwiches">
-          <span class="img-wrap"><img src="assets/photos/menu-card-sandwich.webp" alt="Printed A² Café menu page for sandwiches" width="1200" height="1696" loading="lazy" decoding="async"></span>
-          <span class="printed-num">04 / 15</span>
-        </button>
-        <button class="printed-card img-reveal" type="button" data-lightbox data-src="assets/photos/menu-card-rice.webp" data-caption="The printed menu — rice, noodles &amp; gravies" data-note="Page 08 / 15 · A² Café" data-reveal aria-label="Open the printed menu page for rice, noodles and gravies">
-          <span class="img-wrap"><img src="assets/photos/menu-card-rice.webp" alt="Printed A² Café menu page for rice, noodles and gravies" width="1200" height="1696" loading="lazy" decoding="async"></span>
-          <span class="printed-num">08 / 15</span>
-        </button>
-      </div>
-      <p class="printed-note" data-reveal>Menu and prices as displayed at A² Café. Items may change; please confirm with the team when you visit.</p>
-    </section>
-
-    <!-- CTA -->
-    <section class="menu-cta">
-      <div class="menu-cta-inner" data-reveal>
-        <p class="eyebrow light"><span class="rule"></span> THE TABLE IS SET</p>
-        <h2 class="display-xl">COME FIND<br><em>YOUR FAVOURITE.</em></h2>
-        <div class="menu-cta-actions">
-          <a class="btn btn-gold" href="https://www.google.com/maps/dir/?api=1&destination=A%20SQUARE%20CAFE%2C%20SR%20Towers%2C%20Hi-Tension%20Road%2C%20Kapra%2C%20Secunderabad%2C%20Telangana%20500094" target="_blank" rel="noopener">GET DIRECTIONS <span>↗</span></a>
-          <a class="text-link light" href="index.html#inside">STEP INSIDE THE 360° ROOM <span>↗</span></a>
-        </div>
-        <span class="menu-cta-coords">17°29′N / 78°33′E · KAPRA, HYDERABAD</span>
-      </div>
-    </section>
   </main>
 
   <footer class="footer">
@@ -408,28 +144,6 @@
     </div>
   </footer>
 
-  <!-- LIGHTBOX -->
-  <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Menu images" aria-hidden="true">
-    <div class="lightbox-backdrop" data-close-lightbox></div>
-    <div class="lightbox-shell">
-      <div class="lightbox-topbar">
-        <span class="lightbox-count" id="lightboxCount">01 / 03</span>
-        <span class="lightbox-brand">A² CAFÉ · THE PRINTED MENU</span>
-        <button class="lightbox-close" type="button" data-close-lightbox>CLOSE <span aria-hidden="true">✕</span></button>
-      </div>
-      <div class="lightbox-stage">
-        <button class="lightbox-arrow lightbox-prev" type="button" data-lightbox-prev aria-label="Previous image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
-        <div class="lightbox-image-wrap"><img id="lightboxImage" src="" alt=""></div>
-        <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="Next image"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
-      </div>
-      <div class="lightbox-foot">
-        <p class="lightbox-caption" id="lightboxCaption"></p>
-        <p class="lightbox-note" id="lightboxNote"></p>
-      </div>
-    </div>
-  </div>
-
-  <script src="assets/vendor/pannellum.js" defer></script>
   <script src="script.js" defer></script>
   <script src="menu-data.js" defer></script>
   <script src="menu.js" defer></script>
@@ -438,7 +152,5 @@
   <a class="whatsapp-float" href="https://wa.me/918143078777?text=Hi%20I%20would%20like%20to%20know%20more." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" title="Chat on WhatsApp">
     <img src="assets/images/whatsapp-logo.svg" alt="" aria-hidden="true" width="34" height="34">
   </a>
-
 </body>
-
 </html>

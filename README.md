@@ -13,7 +13,7 @@ python3 -m http.server 8000
 Then open `http://localhost:8000/`. A local server is recommended so the 360° tour and Google Maps embed load normally.
 
 - `index.html` — hero, interactive signature menu, 360° interior tour, story, gallery/lightbox, Google reviews, visit/map
-- `menu.html` — full verified menu, printed menu pages, CTA
+- `menu.html` — clean, mobile-first menu page grouped by category with cart ordering (rendered from `menu-data.js`)
 - `styles.css` — complete responsive design system
 - `script.js` — navigation, reveals, signature menu switching, Pannellum tour, lightbox, open/closed status
 - `assets/photos/` — optimised café and food photography
@@ -26,23 +26,23 @@ Then open `http://localhost:8000/`. A local server is recommended so the 360° t
 - Address: 2nd Floor, SR Towers, Hi-Tension Road, Eshwaripuri Colony, Kapra, Secunderabad, Hyderabad, Telangana 500094
 - Hours: Monday–Sunday, 11:00 AM–11:30 PM
 - Services: dine-in, drive-through, delivery
-- Menu prices are transcribed from the café’s printed menu photos on its Google Business Profile (appetisers, platters, pizza, rice, noodles, gravies and sandwiches). No dishes or prices were invented.
+- Menu prices are transcribed from the café’s printed menu photos on its Google Business Profile (soups, salads, momos, small plates, pizzas, sandwiches, shakes, juices, tea, coffee, hot chocolate and desserts). No dishes or prices were invented.
 - Reviews are short authentic excerpts from the Google profile. The 360° panorama is the café’s published equirectangular photo.
 
 ## Interactions to show
 
 1. Scroll the homepage — reveals, parallax and section transitions.
-2. Switch the four signature menu categories.
+2. Browse the seven menu categories on the homepage.
 3. Click **STEP INSIDE A²** — drag/scroll in the 360° room.
 4. Open any gallery image — arrows, keyboard arrows, Escape, swipe on mobile.
-5. Open the full menu, then the printed menu cards.
+5. Open the full menu, use the sticky category bar, and add items to the cart.
 6. Check the live open/closed line and the Google Maps directions.
 
 ## Updating the menu (prices / items)
 
 All menu content and online-ordering logic read from **`menu-data.js`** — the single source of truth. You do not need to edit HTML to change the menu.
 
-- **Change a price:** edit `price` on the item (or each variant's `price` for variant items like rice/noodles). The menu page, cart, checkout total and WhatsApp message all use the new price.
+- **Change a price:** edit `price` on the item (or each variant's `price` for variant items like soups, momos, chopsuey or French fries). The menu page, cart, checkout total and WhatsApp message all use the new price.
 - **Add an item:** copy an item block in `rawItems`, give it a new unique key + matching `id`, and set `name`, `section`, `group`, `diet`, `price`, `image`. It appears automatically on `menu.html` (rendered by `menu.js`), in the cart drawer and at checkout.
 - **Delete an item:** remove its block, or set `available: false`. Saved carts automatically drop removed items on next load.
 - **Add option/variant items:** include `variants: [{ id, label, price, diet }]` (the picker opens automatically when there are 2+ variants).
